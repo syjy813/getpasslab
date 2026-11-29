@@ -27,7 +27,12 @@ const base=process.env.QA_BASE_URL||'http://127.0.0.1:4321';
    assert.equal(await thumbnail.getAttribute('src'),storyPreviewSrc(row.slug));
   }
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  await page.goto(base+'/facility-management/');assert.equal(await page.locator('#facility-group-stories').count(),1);assert.equal(await page.locator('.facility-feed .facility-card[href*="/sasugoldae-"]').count(),4);
+  await page.goto(base+'/facility-management/');
+  assert.equal(await page.locator('#facility-group-stories').count(),1);
+  const homeStories=page.locator('section[aria-labelledby="facility-group-stories"] .facility-feed .facility-card');
+  assert.equal(await homeStories.count(),4);
+  assert.equal(await homeStories.and(page.locator('[href*="/sasugoldae-"]')).count(),3);
+  assert.equal(await homeStories.first().getAttribute('href'),'/facility-management/stories/wastewater-treatment-facilities/');
   assert.equal(await page.locator('select[data-sort], [data-view-sort]').count(),0,'view sorting excluded');
   assert.deepEqual(errors,[]);await context.close();
  }
