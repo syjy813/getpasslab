@@ -7,9 +7,12 @@ import { parse } from 'parse5';
 const component = 'src/components/FacilityCard.astro';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
-// Approved listing-only thumbnails for career, entry, and qualification articles.
+// Approved listing-only thumbnails for career and standalone facility articles.
 // The older publication guards still compare against their original exact source bytes.
 export const careerThumbnailRows = [
+  { id: 'daegonggong', category: 'intro', publishedAt: '2026-11-29', relatedFrom: '/facility-management/stories/wastewater-treatment-facilities/', hash: '2ff36bf3f0a92445219706910f098535f5dde7c8cfec60c7835629b2f5f9539a' },
+  { id: 'wastewater-treatment-facilities', category: 'stories', publishedAt: '2026-11-29', relatedFrom: '/facility-management/intro/daegonggong/', assetDirectory: 'images/facility-series/list-thumbnails-3x2', hash: '8dc6953e2ff5fc9a664d9b6856913adcd951f4a18fc18afbc3325992ad304bed' },
+  { id: 'appointment-allowance', category: 'qualifications', publishedAt: '2026-11-29', relatedFrom: '/facility-management/stories/wastewater-treatment-facilities/', assetDirectory: 'images/facility-qualifications/list-thumbnails', hash: '914a1f7df17ee21e5e60b6e9b47caf6b8d08fe576ad7d6eed9f5371c2f2a2dd1' },
   { id: 'gaeawigong', category: 'intro', relatedFrom: '/facility-management/intro/musugi/', hash: '48679a2d8cf8009ec8811add1514eb0a09710c360b90baafc088de978ec2197e' },
   { id: 'gamdan-work', category: 'intro', relatedFrom: '/facility-management/intro/musugi/', hash: 'd857f4b0ad082b23eb3a9e0601af317270814392184d931babd5ff7321ed80a1' },
   { id: 'what-is-facility-management', category: 'career', listingCategory: 'intro', relatedFrom: '/facility-management/career/first-job/', hash: 'a63821cbe49185131975367e468fbd6130c1417cf6c7cb351662649f95669863' },
@@ -34,6 +37,7 @@ export const careerThumbnailRows = [
 }));
 export const careerThumbnailPublicFiles = careerThumbnailRows.map(row => row.publicFile);
 export const careerThumbnailOutputFiles = careerThumbnailRows.map(row => row.outputFile);
+export const communityReleaseArticles = careerThumbnailRows.filter(row => row.publishedAt);
 
 // Reconstruct only the approved mapping lines before checking historical
 // exact file hashes. Missing or modified mappings still fail the guards.

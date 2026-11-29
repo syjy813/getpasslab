@@ -18,7 +18,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { facilityReview, beforeFacilityLaunch } from './read-before-facility-launch.mjs';
 import {thumbnailPublicFiles, thumbnailMasterFiles, assertHobyeongbaekmaListThumbnails} from './read-hobyeongbaekma-list-thumbnails.mjs';
-import {careerThumbnailPublicFiles, assertFacilityCareerThumbnails} from './read-facility-career-thumbnails.mjs';
+import {careerThumbnailPublicFiles, communityReleaseArticles, assertFacilityCareerThumbnails} from './read-facility-career-thumbnails.mjs';
 import {storyThumbnail3x2PublicFiles, storyThumbnail3x2MasterFiles, assertStoryThumbnails3x2} from './read-story-thumbnails-3x2.mjs';
 import { publicSectorVisuals, visualDerivativeFiles, beforePublicSectorVisuals, assertPublicSectorVisuals, visualOutput } from './read-public-sector-visuals.mjs';
 import { electricSourceAdditions, electricOutputAdditions, assertElectricRelease } from './read-electric-release.mjs';
@@ -119,6 +119,7 @@ for (const [file, sha] of Object.entries({...draftManifest.source, ...publicatio
   assert.equal(hash(beforeBulkVisuals(file,fs.readFileSync(file))), sha, file + ': pinned reviewed draft');
 }
 const newlyPublishedContent = new Set([
+  ...communityReleaseArticles.flatMap(({id, route}) => [`src/content/facility/${id}.md`, `dist${route}index.html`]),
   'src/content/facility/gaeawigong.md',
   'dist/facility-management/intro/gaeawigong/index.html',
   'src/content/facility/gamdan-work.md',
