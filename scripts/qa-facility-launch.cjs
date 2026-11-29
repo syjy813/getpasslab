@@ -30,9 +30,12 @@ for(const [file,row] of Object.entries(bulkImages.source)) {const slug=file.spli
 const articleCategory = id => id === 'public-sector-comparison' ? 'jobs' : id === 'electric-unlimited' ? 'intro' : id === 'electric-license-appointment-comparison' ? 'qualifications' : 'career';
 const pages = ['/facility-management/', ...['intro','career','stories','jobs','practice','qualifications'].map(x=>`/facility-management/${x}/`), ...Object.keys(imageCounts).map(x=>`/facility-management/${articleCategory(x)}/${x}/`), '/certifications/', '/computer-literacy/written/computer-basics/computer-classification/', '/energy-management/', '/energy-management/written/', '/computer-literacy/written/computer-basics/', '/about/'];
 (async () => {
-  const { careerThumbnailRows } = await import('./read-facility-career-thumbnails.mjs');
+  const { careerThumbnailRows, communityReleaseArticles } = await import('./read-facility-career-thumbnails.mjs');
   const entryRows = careerThumbnailRows.filter(row => row.category);
-  const storyPreviewRows = (await import('./read-story-thumbnails-3x2.mjs')).storyThumbnail3x2Rows;
+  const storyPreviewRows = [
+    ...(await import('./read-story-thumbnails-3x2.mjs')).storyThumbnail3x2Rows,
+    ...communityReleaseArticles.filter(row => row.category === 'stories'),
+  ];
   const replacedStoryIds = new Set(storyPreviewRows.map(row=>row.id));
   const listingThumbnails = (await import('./read-hobyeongbaekma-list-thumbnails.mjs')).thumbnailRows
     .filter(row=>!replacedStoryIds.has(row.id)).map(({id,name})=>[id,name]);
@@ -52,7 +55,7 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
         const expected = Object.hasOwn(imageCounts, slug) ? imageCounts[slug] - Number(Object.hasOwn(bodyThumbnailRemovals, slug)) : undefined;
         if (path === '/facility-management/stories/') {
           assert.equal(await page.locator('.facility-card img[src*="/list-thumbnails/"]').count(),listingThumbnails.length,'original list thumbnails retained except approved previews');
-          assert.equal(await page.locator('.facility-card img[src*="/list-thumbnails-3x2/"]').count(),storyPreviewRows.length,'all nineteen updated 3:2 story images');
+          assert.equal(await page.locator('.facility-card img[src*="/list-thumbnails-3x2/"]').count(),storyPreviewRows.length,'all approved 3:2 story images');
           for (const [id,name] of listingThumbnails) {
             const card=page.locator(`a.facility-card[href="/facility-management/career/${id}/"]`);
             assert.equal(await card.count(),1,id+': existing article link retained');
@@ -158,7 +161,7 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
             assert.equal(categoryHeader.breadcrumbGap,'24px','subject-list breadcrumb spacing');
             assert.equal(categoryHeader.bottomRule,'1px','header separator retained');
             assert.equal(categoryHeader.listGap,'32px','article cards retain a clear 32px gap');
-            const counts = {intro:5,career:9,stories:19,jobs:5,practice:0,qualifications:8};
+            const counts = {intro:6,career:9,stories:20,jobs:5,practice:0,qualifications:9};
             assert.equal(await page.locator('.facility-category-list .facility-card').count(),
               counts[slug], 'existing article cards retained by category');
             if (slug === 'stories') assert.equal(await page.locator('.facility-category-list .facility-card[href="/facility-management/career/hobyeongbaekma-hospital-large-university/"]').count(),1,'hospital ep.2-3 category card');
