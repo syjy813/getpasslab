@@ -10,6 +10,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 // Approved listing-only thumbnails for career and standalone facility articles.
 // The older publication guards still compare against their original exact source bytes.
 export const careerThumbnailRows = [
+  { id: 'facility-utility-factory-maintenance', category: 'career', publishedAt: '2026-11-30', relatedFrom: '/facility-management/career/facility-career-start/', hash: '156c1314ba6ab2f5184ce7a1cdd709668f9da97a9b95d7fae35d7773749f267c' },
   { id: 'daegonggong', category: 'intro', publishedAt: '2026-11-29', relatedFrom: '/facility-management/stories/wastewater-treatment-facilities/', hash: '2ff36bf3f0a92445219706910f098535f5dde7c8cfec60c7835629b2f5f9539a' },
   { id: 'wastewater-treatment-facilities', category: 'stories', publishedAt: '2026-11-29', relatedFrom: '/facility-management/intro/daegonggong/', assetDirectory: 'images/facility-series/list-thumbnails-3x2', hash: '8dc6953e2ff5fc9a664d9b6856913adcd951f4a18fc18afbc3325992ad304bed' },
   { id: 'appointment-allowance', category: 'qualifications', publishedAt: '2026-11-29', relatedFrom: '/facility-management/stories/wastewater-treatment-facilities/', assetDirectory: 'images/facility-qualifications/list-thumbnails', hash: '914a1f7df17ee21e5e60b6e9b47caf6b8d08fe576ad7d6eed9f5371c2f2a2dd1' },
