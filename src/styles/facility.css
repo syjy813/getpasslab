@@ -46,6 +46,9 @@
 .facility-body table{display:block;width:max-content;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:var(--space-6) 0}
 .facility-body table :is(th,td){min-width:140px}
 .facility-body th[scope="row"]{width:120px}
+.facility-table-full-width>table{display:table;width:100%;table-layout:fixed}
+.facility-table-full-width>table :is(th,td){min-width:0;overflow-wrap:anywhere}
+.facility-table-full-width>table thead th:first-child{width:28%}
 .facility-info{padding:var(--space-4) var(--space-6);border-left:3px solid var(--primary-600);background:var(--primary-50);border-radius:var(--radius-md);margin:var(--space-6) 0}
 .facility-sources{border-top:1px solid var(--gray-200);margin-top:var(--space-12);padding-top:var(--space-6)}
 .facility-sources ol{padding-left:24px}
