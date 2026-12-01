@@ -35,7 +35,13 @@ certifications: []
 
 ## 세 직무는 출근해서 무슨 일을 할까?
 
-<div class="facility-table-full-width">
+<style>
+  #facility-job-comparison > table { display: table; width: 100%; table-layout: fixed; }
+  #facility-job-comparison :is(th, td) { min-width: 0; overflow-wrap: anywhere; }
+  #facility-job-comparison thead th:first-child { width: 28%; }
+</style>
+
+<div id="facility-job-comparison">
 
 | 직무 | 실제 업무 예시 |
 |---|---|
