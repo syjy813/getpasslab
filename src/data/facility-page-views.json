@@ -10,14 +10,14 @@
   ],
   "period": {
     "startDate": "2026-07-30",
-    "endDate": "2026-11-29",
+    "endDate": "2026-11-30",
     "requestedEndDate": "yesterday",
     "timeZone": "Asia/Seoul"
   },
-  "fetchedAt": "2026-11-30T06:58:48.632Z",
+  "fetchedAt": "2026-12-01T14:58:21.360Z",
   "articleCount": 45,
-  "recordedArticleCount": 18,
-  "totalArticleViews": 76,
+  "recordedArticleCount": 19,
+  "totalArticleViews": 77,
   "articles": {
     "/facility-management/qualifications/appointment-allowance/": {
       "views": 0,
@@ -307,8 +307,8 @@
       "category": "career"
     },
     "/facility-management/qualifications/statutory-appointment-overlap/": {
-      "views": 0,
-      "recorded": false,
+      "views": 1,
+      "recorded": true,
       "title": "시설관리 법정선임 겸직 기준｜소방·전기·가스·보일러",
       "publishedAt": "2026-11-24",
       "category": "qualifications"
@@ -459,7 +459,8 @@
       "2026-11-26",
       "2026-11-27",
       "2026-11-28",
-      "2026-11-29"
+      "2026-11-29",
+      "2026-11-30"
     ],
     "totals": [
       0,
@@ -584,7 +585,8 @@
       0,
       2,
       4,
-      0
+      0,
+      1
     ],
     "articles": {
       "/facility-management/qualifications/appointment-allowance/": [
@@ -710,6 +712,7 @@
         null,
         null,
         null,
+        0,
         0
       ],
       "/facility-management/qualifications/boiler-inspection-manager/": [
@@ -826,6 +829,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -960,6 +964,7 @@
         null,
         null,
         null,
+        0,
         0
       ],
       "/facility-management/qualifications/electric-license-appointment-comparison/": [
@@ -1080,6 +1085,7 @@
         0,
         0,
         2,
+        0,
         0,
         0,
         0,
@@ -1210,6 +1216,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/employment-types/": [
@@ -1313,6 +1320,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -1460,6 +1468,7 @@
         0,
         0,
         1,
+        0,
         0
       ],
       "/facility-management/career/facility-utility-factory-maintenance/": [
@@ -1585,7 +1594,8 @@
         null,
         null,
         null,
-        null
+        null,
+        0
       ],
       "/facility-management/career/first-job/": [
         null,
@@ -1685,6 +1695,7 @@
         null,
         null,
         4,
+        0,
         0,
         0,
         0,
@@ -1835,6 +1846,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/intro/gamdan-work/": [
@@ -1960,6 +1972,7 @@
         0,
         0,
         1,
+        0,
         0
       ],
       "/facility-management/jobs/hanfms/": [
@@ -2061,6 +2074,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -2210,6 +2224,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma-department-store-hope/": [
@@ -2335,6 +2350,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma-hospital-despair/": [
@@ -2442,6 +2458,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -2585,6 +2602,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma-hospital-large-university/": [
@@ -2710,6 +2728,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma-hotel-despair/": [
@@ -2816,6 +2835,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -2960,6 +2980,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma-mart-despair/": [
@@ -3068,6 +3089,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -3210,6 +3232,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma/": [
@@ -3315,6 +3338,7 @@
         null,
         2,
         2,
+        0,
         0,
         0,
         0,
@@ -3460,6 +3484,7 @@
         0,
         1,
         0,
+        0,
         0
       ],
       "/facility-management/jobs/korailtech/": [
@@ -3561,6 +3586,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -3710,6 +3736,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/qualifications/mechanical-maintainer-grace-period/": [
@@ -3832,6 +3859,7 @@
         null,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -3960,6 +3988,7 @@
         0,
         0,
         1,
+        0,
         0
       ],
       "/facility-management/intro/musugi/": [
@@ -4085,6 +4114,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/jobs/postal-facilities/": [
@@ -4186,6 +4216,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -4335,6 +4366,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/qualifications/refrigeration-safety-manager/": [
@@ -4460,6 +4492,7 @@
         0,
         0,
         1,
+        0,
         0
       ],
       "/facility-management/career/sasugoldae-golf-course-despair/": [
@@ -4574,6 +4607,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -4710,6 +4744,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/sasugoldae-sauna-despair/": [
@@ -4824,6 +4859,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -4960,6 +4996,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/sasugoldae-swimming-pool-despair/": [
@@ -5074,6 +5111,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -5210,6 +5248,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/sasugoldae-university-despair/": [
@@ -5324,6 +5363,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -5460,6 +5500,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/sasugoldae/": [
@@ -5585,6 +5626,7 @@
         0,
         1,
         0,
+        0,
         0
       ],
       "/facility-management/career/shifts-and-pay/": [
@@ -5686,6 +5728,7 @@
         null,
         4,
         1,
+        0,
         0,
         0,
         0,
@@ -5835,7 +5878,8 @@
         0,
         0,
         0,
-        0
+        0,
+        1
       ],
       "/facility-management/qualifications/statutory-appointments/": [
         null,
@@ -5936,6 +5980,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -6085,6 +6130,7 @@
         null,
         null,
         null,
+        0,
         0
       ],
       "/facility-management/career/what-is-facility-management/": [
@@ -6210,6 +6256,7 @@
         0,
         0,
         0,
+        0,
         0
       ]
     }
@@ -6219,5 +6266,5 @@
     "hour": 9,
     "minute": 0
   },
-  "sourceCommit": "e6ae98bfee7cdc50ce4f7d794145f518e8343819"
+  "sourceCommit": "d6ad5dda8fb5cd7da7cea92ca4138367b80d7fd6"
 }
