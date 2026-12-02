@@ -7,11 +7,16 @@ on:
       - '.github/workflows/ga4-analytics.yml'
       - 'scripts/*ga4*.mjs'
       - 'scripts/lib/facility-page-views.mjs'
+      - 'scripts/lib/certificate-page-views.mjs'
   pull_request:
     paths:
       - '.github/workflows/ga4-analytics.yml'
       - 'scripts/*ga4*.mjs'
       - 'scripts/lib/facility-page-views.mjs'
+      - 'scripts/lib/certificate-page-views.mjs'
+      - 'src/config/certifications.ts'
+      - 'src/config/subjects.ts'
+      - 'src/content/chapters/**'
       - 'src/config/facility.ts'
       - 'src/content/facility/**'
   workflow_dispatch:
@@ -44,6 +49,7 @@ jobs:
       - run: node scripts/test-ga4-page-views.mjs
       - run: node scripts/test-ga4-collection.mjs
       - run: node scripts/test-ga4-daily.mjs
+      - run: node scripts/test-ga4-certificates.mjs
   authenticate-and-query:
     needs: validate
     if: github.repository_id == '1292439277' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
