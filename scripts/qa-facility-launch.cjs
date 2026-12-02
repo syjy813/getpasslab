@@ -196,7 +196,7 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
               assert((await more.evaluate(el => el.getBoundingClientRect().height)) >= 44, `${category}: touch target`);
             }
             assert.equal(await page.locator('.facility-card--lead').count(),1,'one featured article');
-            assert.equal(await page.locator('.facility-category-link').count(),4,'only four populated categories are linked');
+            assert.equal(await page.locator('.facility-category-link').count(),5,'all five populated categories are linked');
             const routes = await page.locator('.facility-card').evaluateAll(links => links.map(link => new URL(link.href).pathname));
             assert.equal(new Set(routes).size,routes.length,'no repeated home articles');
             const leadCover = page.locator('.facility-card--lead img');
