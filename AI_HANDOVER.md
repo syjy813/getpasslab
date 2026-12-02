@@ -2,6 +2,13 @@
 
 실행 지침은 [AGENTS.md](AGENTS.md). 과거 작업은 Git·PR·[audits](docs/audits/), 이전 인계는 [레거시 문서](docs/archives/AI_HANDOVER.legacy-2026-11-08.md)를 참조한다.
 
+## 최근 완료 — 자격증 조회수 분석 및 2단계 메뉴
+
+- **2026-12-02 배포 완료.** 기존 분석실 좌측을 커뮤니티 / 자격증으로 나누고 각 아래 운영 개요·일별 조회수·게시글 조회수를 제공한다. 자격증·과목 필터는 요약·순위·일별 그래프·날짜별 레이어·표에 동일하게 적용된다.
+- [PR #333](https://github.com/syjy813/getpasslab/pull/333), 실제 GA4 수집/Pages 및 분석실 배포 success. 공개 완료 챕터 530개·5,773회, 커뮤니티 45개·82회, 12-01까지 반영. 기존 09:00 KST 예약·WIF·원자적 단일 JSON 저장 유지. 챕터 발행일은 추정하지 않는다.
+- 소스 `63e4d721288ca00efb1a246ff54938a29f9fe7fc` / 배포 `appgdep_6b0f635de4b0819187bc1c14179ec768`, 소유자 전용 접근 유지. fixture·실데이터 대조·데스크톱 메뉴/필터/일별 레이어·커뮤니티 회귀 PASS. 별도 모바일 브라우저 QA 미수행.
+- 수동 실제 수집 권한 연결은 기존 미완료 상태다. 현재 버튼은 저장 데이터 재조회이며 자동 일일 수집은 두 영역 모두 활성화. [상세 검증과 근거](docs/audits/2026-12-02-certificate-analytics/README.md).
+
 ## 최근 완료 — 시리즈 회차 오름차순
 
 - **2026-11-18 Production 확인 완료.** [PR #298](https://github.com/syjy813/getpasslab/pull/298) 병합 `e37759a33695aab38e43019f981ad197bcfe2683`, 검증/병합 tree `4d4c03332f553afafa9b58ea4c6288e86f5181b0` 동일.
