@@ -10,6 +10,10 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 // Approved listing-only thumbnails for career and standalone facility articles.
 // The older publication guards still compare against their original exact source bytes.
 export const careerThumbnailRows = [
+  { id: 'electromechanical-vs-facility-technician', category: 'career', publishedAt: '2026-12-02', relatedFrom: '/facility-management/practice/apartment-water-leak/', hash: '36d1ef40c379655dd29dea64aa5f1efd26a14147cc544bc985492dadc63538bd' },
+  { id: 'apartment-water-leak', category: 'practice', publishedAt: '2026-12-02', relatedFrom: '/facility-management/career/electromechanical-vs-facility-technician/', assetDirectory: 'images/facility-practice/list-thumbnails', hash: '592400d22364488bd9c885e2b9a87c076ecfd0344b021f825e5dea7655a4e055' },
+  { id: 'electrical-safety-manager-dismissal', category: 'qualifications', publishedAt: '2026-12-02', relatedFrom: '/facility-management/qualifications/fire-safety-manager-appointment-after-hire/', assetDirectory: 'images/facility-qualifications/list-thumbnails', hash: 'fa470b710980564f0eb2bd8d496701a923efdc65cb053c9da6e3b77e0ffd2abf' },
+  { id: 'fire-safety-manager-appointment-after-hire', category: 'qualifications', publishedAt: '2026-12-02', relatedFrom: '/facility-management/qualifications/electrical-safety-manager-dismissal/', assetDirectory: 'images/facility-qualifications/list-thumbnails', hash: '380a4de42ae7584ca006ed3d725becb4cb5c82dc0b000cd3b6b9a74869564b1e' },
   { id: 'facility-utility-factory-maintenance', category: 'career', publishedAt: '2026-11-30', relatedFrom: '/facility-management/career/facility-career-start/', hash: '156c1314ba6ab2f5184ce7a1cdd709668f9da97a9b95d7fae35d7773749f267c' },
   { id: 'daegonggong', category: 'intro', publishedAt: '2026-11-29', relatedFrom: '/facility-management/stories/wastewater-treatment-facilities/', hash: '2ff36bf3f0a92445219706910f098535f5dde7c8cfec60c7835629b2f5f9539a' },
   { id: 'wastewater-treatment-facilities', category: 'stories', publishedAt: '2026-11-29', relatedFrom: '/facility-management/intro/daegonggong/', assetDirectory: 'images/facility-series/list-thumbnails-3x2', hash: '8dc6953e2ff5fc9a664d9b6856913adcd951f4a18fc18afbc3325992ad304bed' },
@@ -28,8 +32,8 @@ export const careerThumbnailRows = [
   { id: 'musugi', category: 'intro', relatedFrom: '/facility-management/career/facility-career-start/', hash: 'cee2416bbdebb87a52d3bf78c928d4e6bf38444cb06dc3c7f702957f7defef59' },
   { id: 'facility-career-start', category: 'career', relatedFrom: '/facility-management/intro/musugi/', hash: '44fa62e219a65406e87723c52b8f88fec906e1a86d292d5e147614951db0e684' },
   { id: 'mechanical-maintainer-grace-period', category: 'qualifications', assetDirectory: 'images/facility-qualifications/list-thumbnails', hash: '14301d635cb00e930aa90fddca5215f2eea951ea484ab7677ed34b1049da48dc' },
-  { id: 'refrigeration-safety-manager', category: 'qualifications', assetDirectory: 'images/facility-qualifications/list-thumbnails', hash: '0c0226a612cc600809ccf71cda7e19974ddc7133ae3bd13d217f78cd4323c829' },
-  { id: 'statutory-appointment-overlap', category: 'qualifications', assetDirectory: 'images/facility-qualifications/list-thumbnails', hash: 'e743c2ee056efc1a867b639d2dc8314e16671450578a261ea652f401790b965c' },
+  { id: 'refrigeration-safety-manager', category: 'qualifications', onHome: false, assetDirectory: 'images/facility-qualifications/list-thumbnails', hash: '0c0226a612cc600809ccf71cda7e19974ddc7133ae3bd13d217f78cd4323c829' },
+  { id: 'statutory-appointment-overlap', category: 'qualifications', onHome: false, assetDirectory: 'images/facility-qualifications/list-thumbnails', hash: 'e743c2ee056efc1a867b639d2dc8314e16671450578a261ea652f401790b965c' },
 ].map(row => ({
   ...row,
   publicFile: `public/${row.assetDirectory ?? 'images/facility-career/list-thumbnails'}/${row.id}.webp`,

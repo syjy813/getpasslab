@@ -8,6 +8,16 @@ import {beforeStoryThumbnails3x2} from './read-story-thumbnails-3x2.mjs';
 const delta = JSON.parse(fs.readFileSync('docs/audits/2026-11-15-facility-feed/delta.json'));
 const feedA = JSON.parse(fs.readFileSync('docs/audits/2026-11-20-facility-feed-a/delta.json'));
 const searchMetadataSource = JSON.parse(fs.readFileSync('docs/audits/2026-11-25-facility-search/source-delta.json'));
+const practiceMetadataSource = {
+  'src/pages/facility-management/[category]/index.astro': {
+    beforeSha256: '2ca9d9a6e7515136c8ab4373cf072106c33049b21af537badcdaf42131c72b04',
+    afterSha256: '1269471b59e8f18195bd2ab707c9ee885e23f4760548cfb49beea2d98c611945',
+    changes: [{
+      before: '시설관리 설비의 구조와 점검·운전·기록 업무를 다루는 실무 콘텐츠를 준비하고 있습니다. 현재 공개된 시설관리 입문 안내와 관련 자격증 학습 페이지를 먼저 살펴보세요.',
+      after: '아파트 누수 민원의 접수와 현장 확인, 공용·전유부분 구분, 교대 인수인계 등 시설관리 실무를 사례로 알아봅니다.',
+    }],
+  },
+};
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 // The home-only category footer is a reviewed addition to the A-feed layout.
 // Strip precisely this delta before running the immutable historical feed guards.
@@ -69,6 +79,7 @@ export function beforeFacilityFeed(file, bytes) {
 }
 
 export function beforeFacilityFeedA(file, bytes) {
+  bytes = restoreSource(file, bytes, practiceMetadataSource[file]);
   bytes = restoreSource(file, bytes, searchMetadataSource[file]);
   return restoreSource(file, beforeFacilityCareerThumbnails(file, beforeStoryThumbnails3x2(file, beforeHomeFooter(file, beforeCareerJobsCTA(file, bytes)))), feedA.source[file]);
 }

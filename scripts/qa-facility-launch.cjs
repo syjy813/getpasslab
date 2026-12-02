@@ -131,7 +131,6 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
         }
 
         if (path.startsWith('/facility-management/')) {
-          const empty = slug === 'practice';
           assert.equal(await page.locator('.gnb-logo').getAttribute('href'),'/facility-management/','facility logo destination');
           assert.equal(await page.locator('summary[aria-label="시설 카테고리"]').count(),1,'facility-first navigation');
           assert.equal((await page.locator('summary[aria-label="시설 카테고리"]').innerText()).trim(),'카테고리','same visible facility label at every viewport');
@@ -161,7 +160,7 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
             assert.equal(categoryHeader.breadcrumbGap,'24px','subject-list breadcrumb spacing');
             assert.equal(categoryHeader.bottomRule,'1px','header separator retained');
             assert.equal(categoryHeader.listGap,'32px','article cards retain a clear 32px gap');
-            const counts = {intro:6,career:10,stories:20,jobs:5,practice:0,qualifications:9};
+            const counts = {intro:6,career:11,stories:20,jobs:5,practice:1,qualifications:11};
             assert.equal(await page.locator('.facility-category-list .facility-card').count(),
               counts[slug], 'existing article cards retained by category');
             if (slug === 'stories') assert.equal(await page.locator('.facility-category-list .facility-card[href="/facility-management/career/hobyeongbaekma-hospital-large-university/"]').count(),1,'hospital ep.2-3 category card');
@@ -171,7 +170,7 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
             assert.equal(await page.locator('.facility-featured .facility-section-head .gpl-caption').count(),0,'redundant facility-intro caption removed');
             assert.equal(await page.locator('.facility-learning').count(),0,'home cross-service promotion removed');
             assert.equal(await page.locator('.facility-intro .facility-actions').count(),0,'hero CTA buttons removed');
-            const counts = { intro: 4, career: 4, stories: 4, qualifications: 4 };
+            const counts = { intro: 4, career: 4, stories: 4, qualifications: 4, practice: 1 };
             for (const [category, count] of Object.entries(counts)) {
               const section = page.locator(`section[aria-labelledby="facility-group-${category}"]`);
               assert.equal(await section.locator('.facility-feed > .facility-card').count(), count, `${category}: home cards`);
@@ -197,14 +196,14 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
               assert((await more.evaluate(el => el.getBoundingClientRect().height)) >= 44, `${category}: touch target`);
             }
             assert.equal(await page.locator('.facility-card--lead').count(),1,'one featured article');
-            assert.equal(await page.locator('.facility-category-link').count(),4,'only four populated categories are linked');
+            assert.equal(await page.locator('.facility-category-link').count(),5,'all five populated categories are linked');
             const routes = await page.locator('.facility-card').evaluateAll(links => links.map(link => new URL(link.href).pathname));
             assert.equal(new Set(routes).size,routes.length,'no repeated home articles');
             const leadCover = page.locator('.facility-card--lead img');
             await decodeVisibleImage(leadCover);
             assert(await leadCover.evaluate(img => img.naturalWidth > 0),'lead uses existing article image');
           }
-          assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), preview ? 'noindex, nofollow' : empty ? 'noindex, follow' : 'index, follow');
+          assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), preview ? 'noindex, nofollow' : 'index, follow');
           assert.equal(await page.locator('.service-switch [data-service-link="facility"]').getAttribute('aria-current'),'page');
           assert.equal(await page.locator('.facility-card-action').count(),0,'redundant read-more text removed; entire card remains linked');
           assert.equal(await page.locator('.facility-card .card-label, .facility-card time').count(),0,'list badges and publication dates removed');
