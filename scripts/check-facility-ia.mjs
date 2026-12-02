@@ -5,9 +5,10 @@ import { parse } from 'parse5';
 const root = 'dist/facility-management';
 const expected = [
   ['intro', '시설 사전', 6],
-  ['career', '취업·커리어', 10],
+  ['career', '취업·커리어', 11],
   ['stories', '시설 이야기', 20],
-  ['qualifications', '법정선임·자격 활용', 9],
+  ['qualifications', '법정선임·자격 활용', 11],
+  ['practice', '시설관리 실무', 1],
 ];
 const walk = node => [node, ...(node.childNodes ?? []).flatMap(walk)];
 const attr = (node, key) => node.attrs?.find(item => item.name === key)?.value;
@@ -41,7 +42,7 @@ const publishedUrls = fs.readdirSync('src/content/facility').filter(file => file
   assert(route, `${file}: route category`);
   return [`/facility-management/${route}/${file.slice(0, -3)}/`];
 });
-assert.equal(publishedUrls.length, 45, 'approved published article count');
+assert.equal(publishedUrls.length, 49, 'approved published article count');
 assert.deepEqual(allCategoryUrls.sort(), publishedUrls.sort(), 'five-category IA covers all published articles once, at their original URLs');
 for (const url of publishedUrls) {
   const nodes = load(url.replace('/facility-management/', ''));
@@ -72,7 +73,6 @@ for (const [nodes, labels] of [
 }
 
 assert.equal(cardUrls(load('jobs/')).length, 5, 'legacy /jobs/ listing is retained');
-assert(fs.existsSync(`${root}/practice/index.html`), 'empty practice page is retained');
 for (const [articlePath, categoryPath, categoryName] of [
   ['career/what-is-facility-management/', '/facility-management/intro/', '시설 사전'],
   ['career/hobyeongbaekma/', '/facility-management/stories/', '시설 이야기'],

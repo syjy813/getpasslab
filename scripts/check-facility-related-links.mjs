@@ -122,13 +122,14 @@ for(const path of ['/facility-management/','/facility-management/career/','/faci
   assert(articles[0].citation.length>0,path+': Article citations');
  }
 }
-for(const category of ['practice','qualifications']){
+const categoryCounts = { practice: 1, qualifications: publication ? 11 : 2 };
+for(const [category,count] of Object.entries(categoryCounts)){
  const path=`/facility-management/${category}/`;
- const list=assertMetadata(path,publication&&category==='qualifications'?'index, follow':'noindex, follow');
- assert(text(list.find(node=>node.tagName==='main')).includes(category === 'qualifications' ? '공개 콘텐츠 9개' : '공개 콘텐츠 0개'),path+': category count');
+ const list=assertMetadata(path,'index, follow');
+ assert(text(list.find(node=>node.tagName==='main')).includes(`공개 콘텐츠 ${count}개`),path+': category count');
 }
 const sitemap=fs.readdirSync('dist').filter(file=>/^sitemap.*\.xml$/.test(file)).map(file=>fs.readFileSync('dist/'+file,'utf8')).join('');
-for(const path of ['/facility-management/','/facility-management/career/','/facility-management/jobs/',...urls,...appointmentRoutes,...communityRoutes])assert.equal(sitemap.includes(`<loc>${origin+path}</loc>`),!preview,path+': sitemap publication eligibility');
+for(const path of ['/facility-management/','/facility-management/career/','/facility-management/jobs/','/facility-management/practice/','/facility-management/qualifications/',...urls,...appointmentRoutes,...communityRoutes])assert.equal(sitemap.includes(`<loc>${origin+path}</loc>`),!preview,path+': sitemap publication eligibility');
 for(const {route,publishedAt} of communityReleaseArticles){
  const schemas=load(route).filter(node=>node.tagName==='script'&&attrs(node,'type')==='application/ld+json').flatMap(node=>JSON.parse(text(node))).filter(row=>row['@type']==='Article');
  assert.equal(schemas.length,preview?0:1,route+': public Article only');
@@ -157,7 +158,6 @@ for(const {route,date,related} of glossaryArticles){
   assert(fs.existsSync(`dist${path}index.html`),path+': related article exists');
  }
 }
-for(const category of (publication&&!preview?['practice']:['practice','qualifications']))assert(!sitemap.includes(`<loc>${origin}/facility-management/${category}/</loc>`),'empty category excluded from sitemap');
 assert(fs.readFileSync('dist/computer-literacy/index.html','utf8').includes(origin+'/og-default.png'),'certificate sharing image preserved');
 for(const excluded of ['01/04-qualifications-vs-appointment.webp','05/03-recruitment-patterns.webp'])assert(!fs.existsSync('dist/images/facility-drafts/'+excluded),'unreferenced figure must not be shipped');
-console.log('[Facility publication] PASS',JSON.stringify({mode:preview?'private-preview':'published-candidate',articles:published.length,internalLinks:checked,emptyCategories:publication?1:2,canonicalAndDates:'PASS'}));
+console.log('[Facility publication] PASS',JSON.stringify({mode:preview?'private-preview':'published-candidate',articles:published.length,internalLinks:checked,canonicalAndDates:'PASS'}));
