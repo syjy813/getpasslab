@@ -19,8 +19,10 @@ try {
   await mkdir(join(temp, 'src/content/facility'), { recursive: true });
   await mkdir(join(temp, 'src/config'), { recursive: true });
   await mkdir(join(temp, 'src/data'), { recursive: true });
-  for (const script of ['scripts/lib/facility-page-views.mjs', 'scripts/sync-ga4-page-views.mjs', 'scripts/commit-ga4-page-views.mjs', 'src/config/facility.ts'])
+  await mkdir(join(temp, 'src/content/chapters'), { recursive: true });
+  for (const script of ['scripts/lib/facility-page-views.mjs','scripts/lib/certificate-page-views.mjs', 'scripts/sync-ga4-page-views.mjs', 'scripts/commit-ga4-page-views.mjs', 'src/config/facility.ts','src/config/certifications.ts','src/config/subjects.ts'])
     await cp(join(root, script), join(temp, script));
+  await writeFile(join(temp,'src/content/chapters/fixture.md'),'---\nstatus: 완료\ncert_id: energy-management\nexam: written\nsubject_id: 1\nslug: fixture\ntitle: 시험 챕터\n---\n');
   await writeFile(join(temp, 'src/content/facility/fixture-new.md'), "---\nstatus: published\ncategory: career\nnavigationCategory: stories\ntitle: '새 글의 ''제목'''\npublishedAt: 2026-11-17\n---\n");
   await writeFile(join(temp, 'src/content/facility/fixture-draft.md'), '---\nstatus: draft\ncategory: career\n---\n');
   const output = join(temp, 'src/data/facility-page-views.json');
@@ -42,6 +44,10 @@ try {
   assert.equal(snapshot.articles[path].views, 6);
   assert.equal(snapshot.collectionSchedule.hour, 9);
   assert.equal(snapshot.sourceCommit, 'fixture-source');
+  assert.equal(snapshot.certifications.scope,'published-certificate-chapters');
+  assert.equal(snapshot.certifications.articleCount,1);
+  assert.equal(snapshot.certifications.totalArticleViews,0);
+  assert.equal(snapshot.certifications.fetchedAt,snapshot.fetchedAt);
   assert.equal(snapshot.daily.totals.reduce((a,b)=>a+b,0),6);
   const reportDay=snapshot.daily.dates.indexOf('2026-11-17');
   assert(reportDay>=0,'fixture report date is present');
