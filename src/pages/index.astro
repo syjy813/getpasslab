@@ -18,12 +18,11 @@ const questionCountByCertification: Record<string, number> = {
   'energy-management': energyManagementQuestions.length,
 };
 questionCountByCertification['computer-literacy'] = new Set(chapters.filter(c => c.data.cert_id === 'computer-literacy').flatMap(c => c.data.questions)).size;
-const totalQuestionCount = Object.values(questionCountByCertification).reduce((sum, count) => sum + count, 0);
 const formatCount = (count: number) => count.toLocaleString('ko-KR');
 ---
 <BaseLayout
-  title="GetPassLab - 시설의 모든 것"
-  description={`국가기술자격 필기 기출 ${formatCount(totalQuestionCount)}문항의 출제 이력을 챕터별로 연결해 핵심 개념, 계산 공식, 법령 기준과 반복 출제 포인트를 정리한 학습 서비스입니다.`}
+  title="겟패랩(GetPassLab) | 자격증·시설관리 정보 플랫폼"
+  description="겟패랩(GetPassLab, 겟패스랩)은 자격증 핵심 이론·기출문제 학습과 시설관리 취업·법정선임·실무 정보를 제공하는 플랫폼입니다."
   bodyClass="catalog-page certification-home"
 >
   <section class="hero">
@@ -61,7 +60,7 @@ const formatCount = (count: number) => count.toLocaleString('ko-KR');
 
   <section class="section container home-learning-method">
     <div class="section-heading">
-      <h2 class="gpl-h1">GetPassLab 학습 방식</h2>
+      <h2 class="gpl-h1">겟패랩(GetPassLab) 학습 방식</h2>
       <p class="gpl-body">기출에서 반복되는 핵심 개념을 먼저 익히고, 연결된 실제 기출로 확인합니다.</p>
     </div>
     <ol class="learning-steps">
