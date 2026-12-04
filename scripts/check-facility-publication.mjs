@@ -8,6 +8,7 @@ import {beforeIntegratedStyles} from './hobyeongbaekma-integrated-images.mjs';
 import {beforeFacilityListCompiled} from './read-facility-list-layout.mjs';
 assertEpisode00Release();
 import {bulkVisuals,beforeBulkVisuals,assertBulkVisuals,bulkOutput} from './read-facility-bulk-visuals.mjs';
+import { beforeBrandSeoOutput } from './before-brand-seo.mjs';
 import fs from 'node:fs';
 const hospitalRelease=JSON.parse(fs.readFileSync('docs/audits/2026-11-11-hospital-two-parter/manifest.json'));
 const hospitalOutputAdditions=hospitalRelease.articles.flatMap(row=>['dist'+row.route+'index.html',row.image.replace(/^public/,'dist')]);
@@ -169,7 +170,7 @@ for(const [file,sha] of Object.entries(baseline)){
  // Facility lists/related links and XML reflect the reviewed release. Native
  // guard separately pins old source files and the three PR245 SVG renders.
  if(file.startsWith('dist/facility-management/')||file.endsWith('.xml')||approvedRenders.has(file))continue;
- const protectedBytes=beforeSeoBreadcrumbs(file,beforeSearchBranding(file,beforeBulkVisuals(file,beforePendingOutput(file,fs.readFileSync(file)))));
+ const protectedBytes=beforeSeoBreadcrumbs(file,beforeSearchBranding(file,beforeBulkVisuals(file,beforePendingOutput(file,beforeBrandSeoOutput(file,fs.readFileSync(file))))));
  assert.equal(hash(protectedBytes),sha,file+': existing public bytes protected');unchanged++;
 }
 console.log('[Facility release] PASS',JSON.stringify({articles:8,images:40,links,mode:preview?'private-preview':'publication-candidate',publicFiles:files.length,unchangedPublicFiles:unchanged,date:release.plannedPublicationDate}));

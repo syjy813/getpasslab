@@ -7,15 +7,15 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   name: '겟패랩(GetPassLab) 소개 · 콘텐츠 작성 및 검수 기준',
-  description: '겟패랩(GetPassLab, 겟패스랩)의 자격증 학습 및 시설관리 정보 서비스와 콘텐츠 작성·검수 기준을 안내합니다.',
+  description: '겟패랩(GetPassLab, 겟패스랩)이 기출 데이터를 학습 챕터와 출제 이력으로 연결하고 콘텐츠를 작성·검수하는 기준을 안내합니다.',
   url: new URL('/about/', Astro.site ?? SITE.url).href,
   inLanguage: 'ko-KR',
 };
 ---
 
 <BaseLayout
-  title={structuredData.name}
-  description={structuredData.description}
+  title="겟패랩(GetPassLab) 소개 · 콘텐츠 작성 및 검수 기준"
+  description="겟패랩(GetPassLab, 겟패스랩)이 기출 데이터를 학습 챕터와 출제 이력으로 연결하고 핵심 개념·공식·법령 콘텐츠를 작성·검수하는 기준을 안내합니다."
   structuredData={structuredData}
 >
   <main class="policy-page">
@@ -31,15 +31,13 @@ const structuredData = {
 
     <div class="policy-summary">
       <p class="gpl-body">
-        겟패랩(GetPassLab, 겟패스랩)은 자격증 학습과 시설관리 정보를 제공하는 독립 서비스입니다.
-        자격증 학습에서는 국가기술자격 필기 기출을 단순히 회차별로 나열하는 대신, 각 문항을 학습 주제에 연결해
+        겟패랩(GetPassLab, 겟패스랩)은 자격증 학습과 시설관리 정보를 제공합니다. 자격증 학습에서는 국가기술자격 필기 기출을 단순히 회차별로 나열하는 대신, 각 문항을 학습 주제에 연결해
         어떤 개념이 언제 반복해서 출제됐는지 확인할 수 있도록 정리하는 독립 학습 서비스입니다. 기출 데이터와
         학습 본문을 분리해 관리하고, 학습 화면에서는 개념·공식·판별 기준과 출제 이력이 중심이 되도록 구성합니다.
       </p>
     </div>
 
     <article class="policy-content">
-      <p>시설관리 분야에서는 <a href={withBase('/facility-management/')}>시설의 모든 것</a>을 통해 취업·법정선임·실무 관련 정보를 제공합니다.</p>
       <h2>1. 무엇을 제공하나요?</h2>
       <p>
         학습의 기본 단위는 하나의 주제를 다루는 챕터입니다. 각 챕터에는 핵심 정의와 원리, 계산 공식과 단위,
