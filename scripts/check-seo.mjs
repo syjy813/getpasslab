@@ -87,6 +87,27 @@ for (const file of htmlFiles) {
     }
   }
 
+  if (url === `${SITE_ORIGIN}/`) {
+    const brandNames = ['GetPassLab', '겟패랩', '겟패스랩'];
+    if (!title.includes(brandNames[0]) || !title.includes(brandNames[1])) errors.push(`${url}: 브랜드 title 누락`);
+    if (!brandNames.every(name => description.includes(name))) errors.push(`${url}: 브랜드 description 누락`);
+    const websites = jsonLdBlocks.flatMap(([, rawJson]) => {
+      try {
+        const data = JSON.parse(rawJson);
+        return data['@type'] === 'WebSite' ? [data] : [];
+      } catch {
+        return [];
+      }
+    });
+    const website = websites[0];
+    if (websites.length !== 1 || website?.name !== brandNames[0] ||
+        !Array.isArray(website.alternateName) || !brandNames.slice(1).every(name => website.alternateName.includes(name)) ||
+        new URL(website.url, SITE_ORIGIN).href !== `${SITE_ORIGIN}/`) {
+      errors.push(`${url}: WebSite 브랜드 구조화 데이터 불일치`);
+    }
+    if (canonical !== `${SITE_ORIGIN}/` || robots.includes('noindex')) errors.push(`${url}: 브랜드 홈 색인 설정 불일치`);
+  }
+
   if (title && (title.length < 15 || title.length > 60)) warnings.push(`${url}: title 길이 ${title.length}자`);
   if (description && (description.length < 50 || description.length > 160)) warnings.push(`${url}: description 길이 ${description.length}자`);
 

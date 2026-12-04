@@ -13,6 +13,7 @@ import {bulkVisuals,beforeBulkVisuals,assertBulkVisuals,bulkOutput} from './read
 // inventory, and all original facility assets. Reviewed image derivatives are pinned separately. Generated HTML changes
 // globally when the common header and footer change; verify its semantics via
 // SEO/public-content checks and 4-width browser QA, not obsolete HTML hashes.
+import { beforeBrandSeoSource } from './before-brand-seo.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -36,6 +37,8 @@ const walk = dir => fs.existsSync(dir)
   ? fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
       entry.isDirectory() ? walk(dir + '/' + entry.name) : [dir + '/' + entry.name])
   : [];
+// The footer was already excluded from the historical IA guard; pin its pre-brand bytes explicitly.
+assert.equal(gitBlob(beforeBrandSeoSource('src/components/Footer.astro', fs.readFileSync('src/components/Footer.astro'))), '63bf1f5cbefc6cd2c281650624ac3a3e1ae8de8c', 'footer: only approved brand changes');
 const editorialBlobs = {
   'src/pages/[cert]/[exam]/[subject]/index.astro': '25ee38cc20c29e28d7542b70761c4d8b120e72f1',
   'src/pages/[cert]/[exam]/index.astro': '3e648acef59825aa1430431775e1226989605ab3',
@@ -146,7 +149,7 @@ assert.deepEqual(files, Object.keys(facilityReview.current).filter(file => !faci
 const reviewedEditorialPaths = [];
 let generated = 0;
 for (const file of files) {
-  const bytes = beforeSasugoldae(file, beforePublicSectorVisuals(file, beforeBulkVisuals(file, fs.readFileSync(file))));
+  const bytes = beforeSasugoldae(file, beforePublicSectorVisuals(file, beforeBulkVisuals(file, beforeBrandSeoSource(file, fs.readFileSync(file)))));
   if (Object.hasOwn(editorialBlobs, file)) {
     if (file === 'src/styles/facility.css') {
       const originalFacilityCss=fs.readFileSync(episode00Integration.previousStyle,'utf8')+integratedImageStyles;

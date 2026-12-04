@@ -1,3 +1,4 @@
+import { beforeBrandSeoOutput } from './before-brand-seo.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -95,7 +96,7 @@ if(!preview) {
       assert.equal(sha(bytes),'b78bfddaa9386745375ae07c5f1f18df6c9312643bd85caad72857c361c3a2c0',file+': approved navy brand favicon');
       continue;
     }
-    const reviewedBytes=expectedGenerated.has(file) ? bytes : normalizeApprovedSearchBranding(file,bytes);
+    const reviewedBytes=expectedGenerated.has(file) ? bytes : normalizeApprovedSearchBranding(file,beforeBrandSeoOutput(file,bytes));
     assert.equal(sha(reviewedBytes),expectedGenerated.get(file)??baseline[file],file+': approved public bytes');
   }
   console.log('Facility draft guard: 8 drafts and 40 assets excluded; '+(files.length-generated.size)+' public files byte-identical to PR242; 3 approved PR245 master renders verified');
