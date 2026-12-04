@@ -2,6 +2,28 @@
 
 실행 지침은 [AGENTS.md](AGENTS.md). 과거 작업은 Git·PR·[audits](docs/audits/), 이전 인계는 [레거시 문서](docs/archives/AI_HANDOVER.legacy-2026-11-08.md)를 참조한다.
 
+## 현재 상태 — 브랜드 검색 최적화
+
+- **기준 2026-12-04 22:37 KST · `main@71c8c5f3`.** [PR #335](https://github.com/syjy813/getpasslab/pull/335)의 HEAD `75969de7`에서 CI 8개 모두 통과. 당시 최신 main `346434b9`의 조회수 데이터 갱신을 포함한 GitHub 테스트 병합 tree와 squash 병합 tree `aedc40fb4fa168099fe2f90d15be14f93651abcf`가 동일하다. [SEO CI](https://github.com/syjy813/getpasslab/actions/runs/47343050374) 및 [광고 QA](https://github.com/syjy813/getpasslab/actions/runs/47343050426) 통과. [Pages 47344659365](https://github.com/syjy813/getpasslab/actions/runs/47344659365) build/deploy 성공.
+- **Production 검증 완료.** `/`, `/about/`, `/facility-management/`, `/certifications/` 모두 HTTP 200. 홈 title은 `겟패랩(GetPassLab) | 자격증·시설관리 정보 플랫폼`. 홈·소개 description에 세 브랜드 표기, 소개 본문과 공통 푸터에 한글명, WebSite JSON-LD에 `alternateName: ["겟패랩","겟패스랩"]` 반영. 각 canonical·robots·OG·네이버 확인 메타·로고·파비콘 확인. 사이트맵 색인과 하위 XML에 네 URL이 모두 있으며 실제 URL 수는 610개다. robots.txt는 Googlebot·Yeti의 네 URL 수집을 허용한다.
+- **화면·광고 확인 완료.** 네 페이지의 PC(1440~1920px) 및 모바일(390px)에서 푸터 브랜드와 소개 링크의 폭·잘림 확인. 시설·자격증 허브의 기존 링크 목록은 배포 전과 일치. AdFit iframe 생성 확인: 홈 PC 푸터와 좌우 배너, 홈 모바일 중단과 푸터, 에너지관리기능사 필기 모바일 상단과 푸터.
+- **Google Search Console 완료.** 홈·소개 모두 기존 색인 상태 확인. 홈 실제 URL 테스트는 22:33 KST에 ‘URL을 Google에 등록할 수 있음’. 두 URL 모두 ‘색인 생성 요청됨’과 우선순위 크롤링 대기열 추가 확인. 제출 사이트맵 `/sitemap-index.xml` 성공, 마지막 읽기 2026-11-25, 발견 605개(Google 보고서). 새 제목과 설명의 검색 결과 반영은 대기 중.
+- **네이버 서치어드바이저 대기.** 웹마스터 도구가 로그인 화면으로 이동. 실서버 소유확인 메타의 유지까지 확인했으며, 로그인 후 도구 내 소유확인·홈 URL 검사·홈/소개 수집 요청·사이트맵·검색 진단을 진행한다.
+- **모니터링 등록.** 7일차 2026-12-11, 14일차 2026-12-18, 30일차 2027-01-03, 각각 22:34 KST 전후. Google·네이버에서 동일 세 검색어를 확인한다.
+
+### 최초 검색 노출 · 2026-12-04 22:35~22:36 KST
+
+PC 통합검색 첫 화면에서 광고·AI 응답을 제외한 일반 웹 검색 결과 기준. Google은 한국어·한국 지역 설정으로 조회했다.
+
+| 검색엔진 | 검색어 | 공식 홈·순위 | 노출 URL | 제목 | 설명 |
+| --- | --- | --- | --- | --- | --- |
+| Google | GetPassLab | 노출 · 1위 | https://getpasslab.co.kr/ | GetPassLab — 기출 데이터 기반 국가기술자격 핵심요약 | 국가기술자격 필기 기출 3314문항의 출제 이력을 챕터별로 연결해 핵심 개념, 계산 공식, 법령 기준과 반복 출제 포인트를 정리한 학습 서비스입니다. |
+| Google | 겟패랩 | 첫 페이지 미노출 | — | — | — |
+| Google | 겟패스랩 | 첫 페이지 미노출 | — | — | — |
+| 네이버 | GetPassLab | 노출 · 웹문서 1위 | https://getpasslab.co.kr/ | GetPassLab - 시설의 모든 것 | 국가기술자격 필기 기출 3,601문항의 출제 이력을 챕터별로 연결해 핵심 개념, 계산 공식, 법령 기준과 반복 출제 포인트를 정리한 학습 서비스입니다. |
+| 네이버 | 겟패랩 | 결과 없음 | — | — | — |
+| 네이버 | 겟패스랩 | 결과 없음 | — | — | — |
+
 ## 최근 완료 — 자격증 조회수 분석 및 2단계 메뉴
 
 - **2026-12-02 배포 완료.** 기존 분석실 좌측을 커뮤니티 / 자격증으로 나누고 각 아래 운영 개요·일별 조회수·게시글 조회수를 제공한다. 자격증·과목 필터는 요약·순위·일별 그래프·날짜별 레이어·표에 동일하게 적용된다.
