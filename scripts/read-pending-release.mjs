@@ -13,9 +13,12 @@ export function beforePendingRelease(file,bytes){
  if(!row)return bytes;
  bytes=beforeBodyThumbnailRemoval(file, bytes);
  if(hash(bytes)===row.beforeSha256)return bytes;
- // ChapterLayout also carries the reviewed public-learning frequency summary.
+ // Accept the exact approved frequency summary and its information callout.
  const isLearningHeader=file==='src/layouts/ChapterLayout.astro'
-  && hash(bytes)==='f3c2104fbc70984817094c379e61b352f78713de5271be61b45dddd1b6cbe99b';
+  && [
+   'f3c2104fbc70984817094c379e61b352f78713de5271be61b45dddd1b6cbe99b',
+   '05804f44cb6f87ca732410ff22b5d14b248c9837d0487ab540f3e315352a8427',
+  ].includes(hash(bytes));
  if(!isLearningHeader)assert.equal(hash(bytes),row.sha256,file+': exact approved pending-release delta');
  const original=Buffer.from(row.before,'base64');
  assert.equal(hash(original),row.beforeSha256,file+': immutable predecessor');
