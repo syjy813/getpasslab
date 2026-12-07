@@ -150,6 +150,10 @@ const examFrequency = !questionPracticeEnabled && linked.length > 0 && firstYear
       totalSessions: badgeSummary.totalSessionCount,
     }
   : undefined;
+// The header already reports the frequency. Keep the authored test tip below.
+const examTip = chapter.data.examComment
+  ?.replace(/^(?:수록|연결) 기출 \d+문항이 (?:전체 \d+개 회차 중 )?\d+개 회차에서 확인되며,\s*/u, '')
+  .replace(/^(?:수록|연결) 기출 \d+문항은 /u, '수록 기출은 ');
 const subjectStartChapters = [...new Set(allChapters.map(candidate => candidate.data.subject_id))]
   .sort((a, b) => a - b)
   .map((candidateSubjectId) => {
@@ -204,10 +208,10 @@ const sideChapters = orderedSideChapters
 >
   <ReadableChapter slug={chapter.data.slug} certId={chapter.data.cert_id}><Content /></ReadableChapter>
   {advertisingEnabled && <AdFitResponsive />}
-  {!questionPracticeEnabled && examFrequency && chapter.data.examComment && (
+  {!questionPracticeEnabled && examFrequency && examTip && (
     <section class="chapter-exam-comment">
       <h2>출제 경향</h2>
-      <p>{chapter.data.examComment}</p>
+      <p>{examTip}</p>
     </section>
   )}
   {questionPracticeEnabled && chapter.data.cert_id !== 'fire-safety-manager-level2' && (linked.length > 0 || supporting.length === 0) && <QuestionHistory

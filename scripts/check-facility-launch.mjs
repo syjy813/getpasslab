@@ -49,7 +49,7 @@ const learningReleaseBlobs = {
   "src/content/chapters/safety-management/safety-education-hours.md": "b1ebf2b339f7484391a210842d57c0babb5633ca",
   "src/layouts/BaseLayout.astro": "3c4119f956f02782503321e6cd42a93c0c24093a",
   "src/layouts/ChapterLayout.astro": "8e9c9e182a19ed1ff6512ffd582121b143e9cd3a",
-  "src/pages/[cert]/[exam]/[subject]/[slug].astro": "9fd3e395037e4a1afc060dd73fa756e85410c9b4",
+  "src/pages/[cert]/[exam]/[subject]/[slug].astro": "4a1ec3a95454d1706d16441911a8d47aa40df77e",
   "src/pages/[cert]/[exam]/[subject]/index.astro": "23284f91dbf86a134932176fae603bc1c64ef01d",
   "src/pages/[cert]/[exam]/index.astro": "f65d7e97fd58d95e4b01d6802c6533e3aa2d76ed",
   "src/pages/[cert]/index.astro": "1b9fde42df998d3db3400824270f4a42ba8e5a53",
