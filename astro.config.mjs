@@ -69,6 +69,24 @@ const facilityAssets = {
   },
 };
 
+const omitQuestionImages = {
+  name: 'omit-unpublished-question-images',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      if (process.env.SITE_QUESTION_PRACTICE === 'true') return;
+      // The asset pipeline can emit server imports even when no page uses them.
+      const sourceIds = new Set(readdirSync('./src/assets/questions', { recursive: true })
+        .map(file => file.match(/(?:^|[\\/])(\d{8}_\d{3})\.[^.]+$/)?.[1])
+        .filter(Boolean));
+      const assetsDir = join(fileURLToPath(dir), '_astro');
+      if (!existsSync(assetsDir)) return;
+      for (const file of readdirSync(assetsDir)) {
+        if (sourceIds.has(file.split('.')[0])) rmSync(join(assetsDir, file), { force: true });
+      }
+    },
+  },
+};
+
 const permanentRedirects = {
   '/industrial-safety/written/mechanical/roller-surface-speed':
     '/industrial-safety/written/mechanical/roller-stopping-distance/',
@@ -82,7 +100,7 @@ export default defineConfig({
   site: 'https://getpasslab.co.kr',
   compressHTML: true,
   redirects: permanentRedirects,
-  integrations: [facilityAssets, sitemap({
+  integrations: [facilityAssets, omitQuestionImages, sitemap({
     filter: (page) =>
       !['career', 'jobs', 'practice', 'qualifications'].some(category => page.endsWith(`/facility-management/${category}/`) && !publishedFacilityCategories.has(category))
       &&       !(process.env.FACILITY_DRAFT_PREVIEW === '1' && page.includes('/facility-management/'))

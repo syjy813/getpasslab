@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { questionPracticeEnabled } from '../../config/publicFeatures';
 import industrialQuestions from '../../data/questions/industrial-safety.json';
 import energyQuestions from '../../data/questions/energy-management.json';
 import computerQuestions from '../../data/questions/computer-literacy.json';
@@ -12,7 +13,7 @@ const datasets = {
 } as const;
 
 export function getStaticPaths() {
-  return Object.keys(datasets).map(cert => ({ params: { cert } }));
+  return questionPracticeEnabled ? Object.keys(datasets).map(cert => ({ params: { cert } })) : [];
 }
 
 export const GET: APIRoute = ({ params }) => {

@@ -19,8 +19,13 @@ jobs:
       # All published facility images are reviewed WebP files copied by the build.
       # Font installation remains in image-generation QA, outside deployment.
       - uses: withastro/action@v6
+        env:
+          SITE_QUESTION_PRACTICE: "false"
+          SITE_ADVERTISING: "false"
         with:
           node-version: 24
+      - name: Verify public output before deployment
+        run: node scripts/check-public-learning-release.mjs
   deploy:
     needs: build
     runs-on: ubuntu-latest

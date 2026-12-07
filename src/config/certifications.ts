@@ -32,7 +32,7 @@ export const CERTIFICATIONS = {
     name: '소방안전관리자 2급',
     englishName: 'Fire Safety Manager Level 2',
     category: '소방안전관리자 자격 · 2급',
-    summary: '소방설비의 구조와 작동 순서를 그림으로 학습 · 일부 챕터 공개',
+    summary: '소방설비의 구조와 작동 순서를 그림으로 학습',
     description: '소방안전관리자 2급의 소방설비 구조와 작동 순서, 소방안전관리 이론과 점검·대응을 핵심 설명과 학습 그림으로 정리합니다.',
     exams: {
       written: {
@@ -49,14 +49,13 @@ export const CERTIFICATIONS = {
     name: '컴퓨터활용능력 2급',
     englishName: 'Computer Specialist in Spreadsheet Level 2',
     category: '국가기술자격 · 2급',
-    summary: '컴퓨터일반·스프레드시트 일반의 핵심 개념과 기출 적용 · 일부 챕터 공개',
-    description: '컴퓨터활용능력 2급 필기의 컴퓨터 구성과 동작, Windows 조작, Excel 수식·데이터 분석을 핵심 설명, 학습 그림과 연결 기출로 학습합니다.',
+    summary: '컴퓨터일반·스프레드시트 일반의 핵심 개념과 적용 방법',
+    description: '컴퓨터활용능력 2급 필기의 컴퓨터 구성과 동작, Windows 조작, Excel 수식·데이터 분석을 핵심 설명과 학습 그림으로 익힙니다.',
     exams: {
       written: {
         slug: 'written', name: '필기', title: '컴활 2급 필기 핵심요약',
-        description: '컴퓨터일반과 스프레드시트 일반의 공개 챕터를 학습하고 연결 기출에서 적용 방법을 확인합니다.',
+        description: '컴퓨터일반과 스프레드시트 일반의 공개 챕터에서 핵심 개념과 적용 방법을 학습합니다.',
         format: '컴퓨터일반 · 스프레드시트 일반',
-        releaseNotice: '일부 챕터 공개',
         subjects: COMPUTER_LITERACY_SUBJECTS,
       },
     },
@@ -67,7 +66,7 @@ export const CERTIFICATIONS = {
     englishName: 'Engineer Industrial Safety',
     category: '국가기술자격 · 기사',
     summary: '산업 현장의 재해 예방과 안전 관리를 위한 국가기술자격',
-    description: '산업안전기사 자격증의 필기 6과목 구성과 챕터별 핵심 개념, 계산 공식, 기출 학습 콘텐츠를 안내합니다.',
+    description: '산업안전기사 자격증의 필기 6과목 구성과 챕터별 핵심 개념, 계산 공식, 출제 경향을 안내합니다.',
     exams: {
       written: {
         slug: 'written',

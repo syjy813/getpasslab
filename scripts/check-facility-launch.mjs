@@ -37,8 +37,36 @@ const walk = dir => fs.existsSync(dir)
   ? fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
       entry.isDirectory() ? walk(dir + '/' + entry.name) : [dir + '/' + entry.name])
   : [];
+// This release changes the shared learning UI and pauses question delivery.
+// Accept only these exact source changes; keep the existing facility asset and URL guards.
+const learningReleaseBlobs = {
+  "src/components/Footer.astro": "b998df43b782363a3d8897c37137d6a3d4be5b57",
+  "src/components/GNB.astro": "ef5ceec58fbea3b189b04799c5342b011e8a29d5",
+  "src/config/certifications.ts": "562326e857473b752bea7f253f93662c494469c9",
+  "src/content/chapters/computer-literacy/written/computer-basics/computer-specifications.md": "1c54695809afa47bc9cb7ecdd8202977b875d601",
+  "src/content/chapters/computer-literacy/written/computer-basics/cpu-operations-control.md": "1d5aaf4d9ca15371be1b094dc2bc2906d31aa4df",
+  "src/content/chapters/energy-management/thermal-equipment/boiler-types-construction.md": "c67d7f31c6f1fc89371ce59c3a371450fd1cf01a",
+  "src/content/chapters/safety-management/safety-education-hours.md": "b1ebf2b339f7484391a210842d57c0babb5633ca",
+  "src/layouts/BaseLayout.astro": "3c4119f956f02782503321e6cd42a93c0c24093a",
+  "src/layouts/ChapterLayout.astro": "8e9c9e182a19ed1ff6512ffd582121b143e9cd3a",
+  "src/pages/[cert]/[exam]/[subject]/[slug].astro": "9fd3e395037e4a1afc060dd73fa756e85410c9b4",
+  "src/pages/[cert]/[exam]/[subject]/index.astro": "23284f91dbf86a134932176fae603bc1c64ef01d",
+  "src/pages/[cert]/[exam]/index.astro": "f65d7e97fd58d95e4b01d6802c6533e3aa2d76ed",
+  "src/pages/[cert]/index.astro": "1b9fde42df998d3db3400824270f4a42ba8e5a53",
+  "src/pages/about.astro": "40b3ee97d42b2b7eef46f4e329738edc306e4dd2",
+  "src/pages/certifications/index.astro": "92f25f7f54db8287733cb0f282e83fc557ac226e",
+  "src/pages/fire-safety-manager-level2/practice/index.astro": "b19cac99444a79423538f6dabd8c57107b8557d1",
+  "src/pages/index.astro": "36617dbeafefda5dfff8445118ec0e16cc897d85",
+  "src/pages/practice-data/[cert].json.ts": "f1b0ba79b4e1fa9a6a7e5084ae23c109c8ae1008",
+  "src/config/publicFeatures.ts": "48ff652f24263a36d9aa8b82ec5deda01801f500"
+};
+const isLearningReleaseSource = file =>
+  Object.hasOwn(learningReleaseBlobs, file) && gitBlob(fs.readFileSync(file)) === learningReleaseBlobs[file];
+if (fs.existsSync('src/config/publicFeatures.ts')) {
+  assert(isLearningReleaseSource('src/config/publicFeatures.ts'), 'approved learning release configuration');
+}
 // The footer was already excluded from the historical IA guard; pin its pre-brand bytes explicitly.
-assert.equal(gitBlob(beforeBrandSeoSource('src/components/Footer.astro', fs.readFileSync('src/components/Footer.astro'))), '63bf1f5cbefc6cd2c281650624ac3a3e1ae8de8c', 'footer: only approved brand changes');
+if (!isLearningReleaseSource('src/components/Footer.astro')) assert.equal(gitBlob(beforeBrandSeoSource('src/components/Footer.astro', fs.readFileSync('src/components/Footer.astro'))), '63bf1f5cbefc6cd2c281650624ac3a3e1ae8de8c', 'footer: only approved brand changes');
 const editorialBlobs = {
   'src/pages/[cert]/[exam]/[subject]/index.astro': '25ee38cc20c29e28d7542b70761c4d8b120e72f1',
   'src/pages/[cert]/[exam]/index.astro': '3e648acef59825aa1430431775e1226989605ab3',
@@ -144,11 +172,15 @@ const files = [
   ...walk('public'),
   ...walk('dist').filter(file => /\.(html|xml)$/.test(file)),
 // Daily GA4 snapshots are validated by their dedicated analytics workflow, not UI fingerprints.
-].filter(file => !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
+].filter(file => file !== 'src/config/publicFeatures.ts' && !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
 assert.deepEqual(files, Object.keys(facilityReview.current).filter(file => !facilityIAFiles.has(file)).sort(), 'same non-IA source and public URL inventory');
 const reviewedEditorialPaths = [];
 let generated = 0;
 for (const file of files) {
+  if (isLearningReleaseSource(file)) {
+    if (Object.hasOwn(editorialBlobs, file)) reviewedEditorialPaths.push(file);
+    continue;
+  }
   const bytes = beforeSasugoldae(file, beforePublicSectorVisuals(file, beforeBulkVisuals(file, beforeBrandSeoSource(file, fs.readFileSync(file)))));
   if (Object.hasOwn(editorialBlobs, file)) {
     if (file === 'src/styles/facility.css') {

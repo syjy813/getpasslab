@@ -7,7 +7,7 @@ import { withBase } from '../../config/url';
 const certifications = getFeaturedCertifications();
 const chapters = await getCollection('chapters', chapter => chapter.data.status === '완료');
 ---
-<BaseLayout title="자격증의 모든 것 — 이론·기출·모의고사 | GetPassLab" description="산업안전기사, 에너지관리기능사, 컴퓨터활용능력 2급, 소방안전관리자 2급의 핵심 이론과 학습 그림을 살펴보고, 연결된 문제풀이로 학습한 내용을 확인하세요." bodyClass="certifications-home">
+<BaseLayout title="자격증의 모든 것 — 핵심 이론·출제 경향 | GetPassLab" description="산업안전기사, 에너지관리기능사, 컴퓨터활용능력 2급, 소방안전관리자 2급의 핵심 이론과 학습 그림을 보며 시험에 필요한 개념을 익히세요." bodyClass="certifications-home">
   <main class="container certifications-home-main">
     <section class="certifications-home-intro" aria-labelledby="certifications-home-title">
       <h1 id="certifications-home-title" class="gpl-display">자격증의 모든 것</h1>

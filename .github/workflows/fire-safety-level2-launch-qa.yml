@@ -33,7 +33,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build isolated preview for existing feature tests
+        env:
+          SITE_QUESTION_PRACTICE: "true"
+          SITE_ADVERTISING: "true"
+        run: npm run build
       - name: Current, historical, canonical and SEO checks
         run: |
           node scripts/ci-archived-history.cjs 'for check in scripts/check-*.mjs; do node "$check"; done'

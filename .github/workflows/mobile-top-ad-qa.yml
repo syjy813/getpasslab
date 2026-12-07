@@ -25,7 +25,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build isolated preview for existing feature tests
+        env:
+          SITE_ADVERTISING: "true"
+        run: npm run build
       - name: Verify original mobile advertisement and chapter TOC releases
         run: |
           node scripts/ci-archived-history.cjs "node scripts/check-mobile-top-ad.mjs && node scripts/check-mobile-chapter-top-ad.mjs && node scripts/check-gnb-toc-height.mjs && node scripts/check-gnb-chapter-toc.mjs"

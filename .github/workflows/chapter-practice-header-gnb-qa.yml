@@ -24,7 +24,11 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build isolated preview for existing feature tests
+        env:
+          SITE_QUESTION_PRACTICE: "true"
+          SITE_ADVERTISING: "true"
+        run: npm run build
       - run: npm run check:seo
       - name: Install browser
         run: |

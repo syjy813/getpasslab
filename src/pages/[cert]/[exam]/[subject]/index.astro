@@ -1,4 +1,5 @@
 ---
+import { questionPracticeEnabled } from '../../../../config/publicFeatures';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import {
@@ -107,7 +108,7 @@ const sessionCount = new Set(linkedQuestions.map(question => question.date)).siz
     <div class="learning-summary">
       <dl class="learning-stats">
         <div class="learning-stat"><dt>공개 챕터</dt><dd>{chapters.length}개</dd></div>
-        {!isFireSafety && <div class="learning-stat"><dt>연결 기출</dt><dd>{linkedQuestions.length}문항</dd></div>}
+        {!isFireSafety && questionPracticeEnabled && <div class="learning-stat"><dt>연결 기출</dt><dd>{linkedQuestions.length}문항</dd></div>}
         {!isFireSafety && <div class="learning-stat"><dt>시험 회차</dt><dd>{sessionCount}개</dd></div>}
         <div class="learning-stat"><dt>학습 그룹</dt><dd>{groups.length}개</dd></div>
       </dl>
@@ -135,7 +136,7 @@ const sessionCount = new Set(linkedQuestions.map(question => question.date)).siz
             <a class="card" href={withBase(`/${certification.slug}/${examDefinition.slug}/${subject.slug}/${chapter.data.slug}/`)}>
               <ChapterBadges badges={badgeSummary.badges} class="card-badges" />
               <div class="card-title">{chapter.data.title}</div>
-              <div class="card-meta">수록 기출 {questionCount}문항 · {badgeSummary.sessionCount}개 시험 회차</div>
+              <div class="card-meta">{badgeSummary.sessionCount}개 시험 회차에서 출제</div>
             </a>
           ))}
         </div>
