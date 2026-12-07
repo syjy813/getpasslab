@@ -186,8 +186,9 @@ a{color:inherit}
 .chapter-wrap{max-width:var(--container-max);margin:0 auto;padding:var(--page-top-space) var(--space-6) var(--space-8);display:grid;gap:var(--space-8)}
 .chapter-side{display:none}
 @media (min-width:1024px){
-  .chapter-wrap{grid-template-columns:240px 1fr}
-  .chapter-side{display:block}
+  .chapter-wrap{grid-template-columns:240px 1fr;background:var(--white)}
+  .chapter-side{display:block;position:relative}
+  .chapter-side::after{content:'';position:absolute;inset-block:0;inset-inline-end:calc(-1 * var(--space-4));width:1px;background:var(--gray-200)}
 }
 .side-sticky{position:sticky;top:calc(var(--gnb-h) + var(--space-6))}
 .side-nav{display:flex;flex-direction:column;gap:2px;max-height:70vh;overflow-y:auto}

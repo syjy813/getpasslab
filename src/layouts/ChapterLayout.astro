@@ -212,11 +212,17 @@ const structuredData = [
       <h1 class="gpl-display">{title}</h1>
       <p class="gpl-body-lg" style={`color:var(--gray-600);margin:var(--space-2) 0 var(--space-${examFrequency ? 2 : 6})`}>{summary}</p>
       {examFrequency && (
-        <p class="gpl-body" style="margin:0 0 var(--space-6)">
-          {`${examFrequency.years}년 기출시험`}{' '}
-          {examFrequency.sessions === examFrequency.totalSessions
-            ? <strong style="color:var(--primary-700)">{examFrequency.totalSessions}번 모두 나왔어요.</strong>
-            : <>{examFrequency.totalSessions}번 중 <strong style="color:var(--primary-700)">{examFrequency.sessions}번 나왔어요.</strong></>}
+        <p class="gpl-body chapter-exam-frequency">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4m0-4h.01" />
+          </svg>
+          <span>
+            {`${examFrequency.years}년 기출시험`}{' '}
+            {examFrequency.sessions === examFrequency.totalSessions
+              ? <strong>{examFrequency.totalSessions}번 모두 나왔어요.</strong>
+              : <>{examFrequency.totalSessions}번 중 <strong>{examFrequency.sessions}번 나왔어요.</strong></>}
+          </span>
         </p>
       )}
       <article><slot /></article>
@@ -420,3 +426,30 @@ const structuredData = [
     }
   </script>
 </BaseLayout>
+
+<style is:global>
+  .chapter-exam-frequency {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 var(--space-6);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .chapter-exam-frequency svg {
+    flex: none;
+    margin-block-start: .3em;
+    color: var(--primary-600);
+  }
+
+  .chapter-exam-frequency strong {
+    color: var(--primary-700);
+  }
+</style>
