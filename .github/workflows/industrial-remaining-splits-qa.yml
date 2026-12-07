@@ -31,7 +31,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build isolated preview for practice regression checks
+        env:
+          SITE_QUESTION_PRACTICE: "true"
+        run: npm run build
       - name: Verify immutable industrial chapter history
         run: node scripts/ci-archived-history.cjs "node scripts/check-industrial-remaining-splits.mjs"
       - name: Prepare temporary browser tooling
@@ -42,16 +45,12 @@ jobs:
         env:
           QA_PLAYWRIGHT_MODULE: /tmp/getpasslab-browser-tools/node_modules/playwright
         run: |
-          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
-            export QA_BASE_URL=https://getpasslab.co.kr
-          else
-            npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/getpasslab-formula-preview.log 2>&1 &
-            for attempt in $(seq 1 30); do
-              if curl -fsS http://127.0.0.1:4321/ >/dev/null; then break; fi
-              sleep 1
-            done
-            export QA_BASE_URL=http://127.0.0.1:4321
-          fi
+          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/getpasslab-formula-preview.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4321/ >/dev/null; then break; fi
+            sleep 1
+          done
+          export QA_BASE_URL=http://127.0.0.1:4321
           node scripts/qa-industrial-remaining-splits.cjs
       - uses: actions/upload-artifact@v4
         if: always()

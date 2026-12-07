@@ -4,6 +4,33 @@ import { join } from 'node:path';
 
 const readPage = route => readFileSync(join('dist', route, 'index.html'), 'utf8');
 const issue = /data-(?:question-role|deferred-question|instant-practice|practice-src|fire-payload|fire-practice-entry|adfit-(?:unit|floating|responsive)|home-ad|footer-ad|mobile-top-ad)\b|kakaocdn\.net\/kas\/static\/ba\.min\.js|광고 영역 미리보기/;
+if (process.argv.includes('--production')) {
+  const base = 'https://getpasslab.co.kr';
+  for (const route of [
+    '/',
+    '/facility-management/',
+    '/energy-management/written/thermal-equipment/boiler-types-construction/',
+    '/industrial-safety/written/safety-management/safety-education-hours/',
+    '/fire-safety-manager-level2/practice/',
+  ]) {
+    const response = await fetch(base + route, { cache: 'no-store' });
+    assert.equal(response.status, 200, route);
+    const html = await response.text();
+    assert(!issue.test(html), `${route} renders a paused feature in production`);
+    if (route.includes('boiler-types-construction')) assert(html.includes('27번 모두 나왔어요.'));
+  }
+  for (const cert of ['industrial-safety', 'energy-management', 'computer-literacy']) {
+    const response = await fetch(`${base}/practice-data/${cert}.json`, { cache: 'no-store' });
+    assert.equal(response.status, 404, cert);
+  }
+  for (const file of ['ads.txt', 'robots.txt']) {
+    const response = await fetch(`${base}/${file}`);
+    assert.equal(response.status, 200, file);
+  }
+  console.log('[Public learning release] Production pause and learning pages verified.');
+  process.exit(0);
+}
+
 let pageCount = 0;
 for (const file of readdirSync('dist', { recursive: true })) {
   if (!file.endsWith('.html')) continue;

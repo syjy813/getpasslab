@@ -38,7 +38,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build isolated preview for practice regression checks
+        env:
+          SITE_QUESTION_PRACTICE: "true"
+        run: npm run build
       - name: Check split invariants and site regressions
         run: |
           node scripts/ci-archived-history.cjs "node scripts/check-historical-practice-guard.mjs && node scripts/check-industrial-safety-chapter-splits.mjs && node scripts/check-industrial-safety-machine-tools-split.mjs && npm run check:computer-literacy && npm run check:computer-literacy-c1 && npm run check:computer-literacy-001-081 && npm run check:computer-literacy-082-159"
@@ -55,9 +58,6 @@ jobs:
           QA_PLAYWRIGHT_MODULE: /tmp/getpasslab-browser-tools/node_modules/playwright
           REQUESTED_BASE_URL: ${{ inputs.base_url }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
-            REQUESTED_BASE_URL=https://getpasslab.co.kr
-          fi
           if [ -z "$REQUESTED_BASE_URL" ]; then
             npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/getpasslab-preview.log 2>&1 &
             for attempt in $(seq 1 30); do
