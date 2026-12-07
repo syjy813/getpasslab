@@ -1,4 +1,5 @@
 ---
+import { questionPracticeEnabled } from '../../config/publicFeatures';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { CERTIFICATIONS, getExamEntryPath } from '../../config/certifications';
@@ -50,8 +51,7 @@ const examScopes = exams.map((exam) => {
   return {
     exam,
     chapterCount: examChapters.length,
-    questionCount: examQuestions.length,
-    sessionCount: new Set(examQuestions.map(question => question.date)).size,
+      sessionCount: new Set(examQuestions.map(question => question.date)).size,
     publicSubjects,
   };
 });
@@ -70,12 +70,12 @@ const examScopes = exams.map((exam) => {
       <p class="gpl-body">시험별 공개 과목과 연결된 학습 데이터를 확인하고 원하는 범위부터 시작하세요.</p>
     </div>
     <div class="grid">
-      {examScopes.map(({ exam, chapterCount, questionCount, sessionCount: examSessionCount, publicSubjects }) => (
+      {examScopes.map(({ exam, chapterCount, sessionCount: examSessionCount, publicSubjects }) => (
         <a class="card" href={withBase(getExamEntryPath(certification.slug, exam.slug))}>
           <span class="card-label">{exam.name}</span>
           <div class="card-title">{exam.name} 핵심요약</div>
           <div class="card-description">{exam.format}</div>
-          <div class="scope-meta">공개 챕터 {chapterCount}개{!isFireSafety && ` · 연결 기출 ${questionCount}문항 · 시험 회차 ${examSessionCount}개`}</div>
+          <div class="scope-meta">공개 챕터 {chapterCount}개{!isFireSafety && ` · 출제 분석 ${examSessionCount}개 회차`}</div>
           {publicSubjects.length > 0 && <div class="scope-subjects">{publicSubjects.join(' · ')}</div>}
         </a>
       ))}
@@ -84,12 +84,12 @@ const examScopes = exams.map((exam) => {
   <section class="section container">
     <div class="section-heading">
       <h2 class="gpl-h1">현재 학습 데이터</h2>
-      <p class="gpl-body">{isFireSafety ? '현재 공개된 학습 콘텐츠의 범위를 확인하세요.' : '공개된 학습 콘텐츠와 연결 기출을 기준으로 현재 제공 범위를 요약했습니다.'}</p>
+      <p class="gpl-body">{isFireSafety ? '현재 공개된 학습 콘텐츠의 범위를 확인하세요.' : '공개된 학습 챕터와 출제 분석 범위를 확인하세요.'}</p>
     </div>
     <div class="learning-summary">
       <dl class="learning-stats">
         <div class="learning-stat"><dt>공개 챕터</dt><dd>{chapters.length}개</dd></div>
-        {!isFireSafety && <div class="learning-stat"><dt>연결 기출</dt><dd>{linkedQuestions.length}문항</dd></div>}
+        {!isFireSafety && questionPracticeEnabled && <div class="learning-stat"><dt>연결 기출</dt><dd>{linkedQuestions.length}문항</dd></div>}
         {!isFireSafety && <div class="learning-stat"><dt>시험 회차</dt><dd>{sessionCount}개</dd></div>}
         <div class="learning-stat"><dt>공개 과목</dt><dd>{publicSubjectCount}개</dd></div>
       </dl>

@@ -28,7 +28,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build isolated preview for existing feature tests
+        env:
+          SITE_QUESTION_PRACTICE: "true"
+        run: npm run build
       - name: Check canonical sources, protected content and published output
         run: |
           npm run check:contrast

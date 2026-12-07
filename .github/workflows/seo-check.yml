@@ -34,6 +34,14 @@ jobs:
       - name: Validate public content
         run: npm run check:public-content
 
+      - name: Validate the public learn-only build
+        run: node scripts/check-public-learning-release.mjs
+
+      - name: Build isolated preview for retained practice checks
+        env:
+          SITE_QUESTION_PRACTICE: "true"
+        run: npm run build
+
       - name: Validate computer literacy publication
         run: npm run check:computer-literacy
 

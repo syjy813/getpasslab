@@ -13,6 +13,7 @@ import { getSubject } from '../../../../config/certifications';
 import { getQuestionImage } from '../../../../config/questionImages';
 import { getQuestionCaution } from '../../../../config/questionCautions';
 import { withBase } from '../../../../config/url';
+import { advertisingEnabled, questionPracticeEnabled } from '../../../../config/publicFeatures';
 import {
   createChapterBadgeContext,
   getChapterBadgeSummary,
@@ -114,7 +115,7 @@ if (chapter.data.practiceChapter && (chapter.data.cert_id !== 'fire-safety-manag
   || !publishedFireQuestions.some(question => question.chapterId === practiceChapter.data.chapter_id))) {
   throw new Error(`Invalid linked practice chapter: ${chapter.data.slug}/${chapter.data.practiceChapter}`);
 }
-const supporting = chapter.data.supportingQuestions.map(reference => {
+const supporting = (questionPracticeEnabled ? chapter.data.supportingQuestions : []).map(reference => {
   const question = questionsById.get(reference.id);
   const target = reference.chapter
     ? allChapters.find(candidate => candidate.data.slug === reference.chapter)
@@ -139,6 +140,20 @@ const supporting = chapter.data.supportingQuestions.map(reference => {
     },
   };
 });
+const sessionYears = allQuestions.map(({ data }) => data.date.slice(0, 4)).sort();
+const firstYear = sessionYears[0];
+const lastYear = sessionYears.at(-1);
+const examFrequency = !questionPracticeEnabled && linked.length > 0 && firstYear && lastYear
+  ? {
+      years: firstYear === lastYear ? firstYear : `${firstYear}~${lastYear}`,
+      sessions: new Set(linked.map(question => question.date)).size,
+      totalSessions: badgeSummary.totalSessionCount,
+    }
+  : undefined;
+// The header already reports the frequency. Keep the authored test tip below.
+const examTip = chapter.data.examComment
+  ?.replace(/^(?:수록|연결) 기출 \d+문항이 (?:전체 \d+개 회차 중 )?\d+개 회차에서 확인되며,\s*/u, '')
+  .replace(/^(?:수록|연결) 기출 \d+문항은 /u, '수록 기출은 ');
 const subjectStartChapters = [...new Set(allChapters.map(candidate => candidate.data.subject_id))]
   .sort((a, b) => a - b)
   .map((candidateSubjectId) => {
@@ -185,14 +200,21 @@ const sideChapters = orderedSideChapters
 ---
 <ChapterLayout
   {...chapter.data}
-  badges={badgeSummary.badges}
+  badges={questionPracticeEnabled ? badgeSummary.badges : badgeSummary.badges.filter(badge => badge.tone === 'type' || badge.tone === 'legal')}
+  examFrequency={examFrequency}
   sideChapters={sideChapters}
   subjectStartChapters={subjectStartChapters}
-  practiceQuestions={chapter.data.cert_id === 'industrial-safety' && chapter.data.slug === INSTANT_PRACTICE_PILOT_SLUG ? undefined : linked.some(question => !question.review && question.choices.length === 4 && question.answer >= 1 && question.answer <= 4) ? linked as any : undefined}
+  practiceQuestions={!questionPracticeEnabled || chapter.data.cert_id === 'industrial-safety' && chapter.data.slug === INSTANT_PRACTICE_PILOT_SLUG ? undefined : linked.some(question => !question.review && question.choices.length === 4 && question.answer >= 1 && question.answer <= 4) ? linked as any : undefined}
 >
   <ReadableChapter slug={chapter.data.slug} certId={chapter.data.cert_id}><Content /></ReadableChapter>
-  <AdFitResponsive />
-  {chapter.data.cert_id !== 'fire-safety-manager-level2' && (linked.length > 0 || supporting.length === 0) && <QuestionHistory
+  {advertisingEnabled && <AdFitResponsive />}
+  {!questionPracticeEnabled && examFrequency && examTip && (
+    <section class="chapter-exam-comment">
+      <h2>출제 경향</h2>
+      <p>{examTip}</p>
+    </section>
+  )}
+  {questionPracticeEnabled && chapter.data.cert_id !== 'fire-safety-manager-level2' && (linked.length > 0 || supporting.length === 0) && <QuestionHistory
     questions={linked as any}
     examComment={chapter.data.examComment}
     headingText={isComputerBasics ? '개념을 확인하는 기출문제' : undefined}
@@ -200,10 +222,10 @@ const sideChapters = orderedSideChapters
     emptyText={isComputerBasics ? '이 챕터에 직접 연결된 기출은 없음 · 기초 개념부터 학습' : chapter.data.cert_id === 'computer-literacy' ? '기출 미배정 · 기초 개념 학습' : undefined}
     deferredQuestionDataset={deferredQuestionDataset}
   />}
-  {chapter.data.cert_id === 'industrial-safety' && chapter.data.exam === 'written' && chapter.data.slug === INSTANT_PRACTICE_PILOT_SLUG && (
+  {questionPracticeEnabled && chapter.data.cert_id === 'industrial-safety' && chapter.data.exam === 'written' && chapter.data.slug === INSTANT_PRACTICE_PILOT_SLUG && (
     <InstantQuestionPractice questions={linked as any} certificationId={chapter.data.cert_id} chapterSlug={chapter.data.slug} />
   )}
-  {chapter.data.cert_id === 'fire-safety-manager-level2' && <FirePracticeEntry
+  {questionPracticeEnabled && chapter.data.cert_id === 'fire-safety-manager-level2' && <FirePracticeEntry
     chapterId={practiceChapter?.data.chapter_id}
     chapterQuestionCount={publishedFireQuestions.filter(question => question.chapterId === practiceChapter?.data.chapter_id).length}
     linkedChapterTitle={chapter.data.practiceChapter ? practiceChapter?.data.title : undefined}

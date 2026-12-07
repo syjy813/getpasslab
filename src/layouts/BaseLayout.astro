@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import AdFitFloating from '../components/AdFitFloating.astro';
 import { withBase } from '../config/url';
 import { SITE } from '../config/site';
+import { advertisingEnabled } from '../config/publicFeatures';
 import { getFeaturedCertifications } from '../config/certifications';
 
 interface Props {
@@ -37,7 +38,7 @@ const {
   ogImageAlt = 'GetPassLab 자격증 핵심요약 학습 서비스',
 } = Astro.props;
 const pathname = Astro.url.pathname;
-const hasContentFooterAd = !focusMode && (
+const hasContentFooterAd = advertisingEnabled && !focusMode && (
   pathname === withBase('/') || getFeaturedCertifications().some(cert =>
     pathname.startsWith(withBase(`/${cert.slug}/`)) && !pathname.includes('/practice/')
   )
@@ -119,7 +120,7 @@ const serializeJsonLd = (value: Record<string, unknown>) =>
   </head>
   <body class={bodyClass}>
     {!focusMode && <GNB chapterNavigation={chapterNavigation} />}
-    {!focusMode && mobileTopAd && (
+    {advertisingEnabled && !focusMode && mobileTopAd && (
       <aside class="mobile-top-ad" aria-label="광고" data-mobile-top-ad>
         <span class="mobile-top-ad-label">광고</span>
         <div class="mobile-top-ad-mount" data-mobile-top-ad-mount></div>
@@ -207,7 +208,7 @@ const serializeJsonLd = (value: Record<string, unknown>) =>
       </aside>
     )}
     {!focusMode && <Footer />}
-    {!focusMode && <AdFitFloating />}
+    {advertisingEnabled && !focusMode && <AdFitFloating />}
   </body>
 </html>
 

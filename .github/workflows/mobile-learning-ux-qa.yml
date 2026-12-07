@@ -31,7 +31,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build isolated preview for practice regression checks
+        env:
+          SITE_QUESTION_PRACTICE: "true"
+        run: npm run build
       - name: Verify original mobile learning and typography histories
         run: |
           node scripts/ci-archived-history.cjs "node scripts/check-footer-left.mjs && node scripts/check-mobile-toc-width.mjs && node scripts/check-fire-image-copy.mjs && node scripts/check-gnb-toc-height.mjs && node scripts/check-gnb-chapter-toc.mjs && node scripts/check-mobile-learning-ux.mjs && node scripts/check-global-chapter-readability.mjs && node scripts/check-all-chapter-hierarchy.mjs"

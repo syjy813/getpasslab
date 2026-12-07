@@ -4,26 +4,35 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import FirePracticeRunner from '../../../components/FirePracticeRunner.astro';
 import { publishedFireQuestions } from '../../../utils/firePracticeData';
 import { getSubject } from '../../../config/certifications';
+import { questionPracticeEnabled } from '../../../config/publicFeatures';
 import { withBase } from '../../../config/url';
 
-const chapters = (await getCollection('chapters'))
+const chapters = questionPracticeEnabled ? (await getCollection('chapters'))
   .filter(chapter => chapter.data.cert_id === 'fire-safety-manager-level2' && chapter.data.exam === 'written' && chapter.data.status === '완료'
     && publishedFireQuestions.some(question => question.chapterId === chapter.data.chapter_id))
   .map(({ data }) => ({
     id: data.chapter_id, title: data.title, subjectId: data.subject_id,
     href: withBase(`/fire-safety-manager-level2/written/${getSubject(data.cert_id, data.exam, data.subject_id)?.slug}/${data.slug}/`),
-  }));
-for (const question of publishedFireQuestions) {
+  })) : [];
+for (const question of questionPracticeEnabled ? publishedFireQuestions : []) {
   if (!chapters.some(chapter => chapter.id === question.chapterId && chapter.subjectId === question.subjectId)) {
     throw new Error(`Unknown fire practice chapter/subject: ${question.id}`);
   }
 }
-const payload = JSON.stringify({ questions: publishedFireQuestions, chapters }).replace(/</g, '\\u003c');
+const payload = questionPracticeEnabled
+  ? JSON.stringify({ questions: publishedFireQuestions, chapters }).replace(/</g, '\\u003c')
+  : undefined;
 ---
-<BaseLayout title="소방안전관리자 2급 문제 풀기 · GetPassLab" description="소방안전관리자 2급의 챕터별 문제와 실전 모의고사를 풀어보세요. 학습 내용을 적용하고, 과목별 점수와 문항별 정답·해설을 확인할 수 있습니다." robots="noindex, follow" focusMode>
+<BaseLayout title="소방안전관리자 2급 문제 풀기 · GetPassLab" description={questionPracticeEnabled ? "소방안전관리자 2급의 챕터별 문제와 실전 모의고사를 풀어보세요." : "소방안전관리자 2급의 학습 챕터를 이용할 수 있습니다."} robots="noindex, follow" focusMode>
   <main class="container practice-page">
     <div class="practice-toolbar"><strong>GetPassLab <span>소방안전관리자 2급</span></strong><button type="button" class="btn btn-secondary" data-window-close hidden>창 닫기</button></div>
-    <div class="practice-panel"><FirePracticeRunner data={payload} /></div>
+    <div class="practice-panel">{payload ? <FirePracticeRunner data={payload} /> : (
+      <>
+        <h1>문제 풀이를 잠시 쉬어갑니다</h1>
+        <p>소방설비의 구조와 작동 순서는 학습 챕터에서 확인할 수 있어요.</p>
+        <a href={withBase('/fire-safety-manager-level2/written/')}>학습 챕터 보기 →</a>
+      </>
+    )}</div>
   </main>
 </BaseLayout>
 <style>

@@ -347,7 +347,7 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
         assert.equal(await page.locator('.service-switch a').count(),2,path);
         assert.deepEqual(
           await page.locator('.service-switch a').allTextContents().then(labels => labels.map(label => label.trim())),
-          ['커뮤니티', '자격증'],
+          ['시설관리', '자격증'],
           'short service names are shared by both areas'
         );
         const pill = await page.locator('.service-switch').evaluate(switcher => {

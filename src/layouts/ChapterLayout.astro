@@ -23,6 +23,7 @@ interface Props {
   sideChapters: SideCh[];
   subjectStartChapters: SubjectStartChapter[];
   practiceQuestions?: any[];
+  examFrequency?: { years: string; sessions: number; totalSessions: number };
 }
 const {
   title,
@@ -36,6 +37,7 @@ const {
   sideChapters,
   subjectStartChapters,
   practiceQuestions,
+  examFrequency,
 } = Astro.props;
 const certification = getCertification(cert_id);
 const examDefinition = getExam(cert_id, exam);
@@ -208,7 +210,15 @@ const structuredData = [
       </nav>
       <ChapterBadges badges={badges} class="chapter-title-badges" />
       <h1 class="gpl-display">{title}</h1>
-      <p class="gpl-body-lg" style="color:var(--gray-600);margin:var(--space-2) 0 var(--space-6)">{summary}</p>
+      <p class="gpl-body-lg" style={`color:var(--gray-600);margin:var(--space-2) 0 var(--space-${examFrequency ? 2 : 6})`}>{summary}</p>
+      {examFrequency && (
+        <p class="gpl-body" style="margin:0 0 var(--space-6)">
+          {`${examFrequency.years}년 기출시험`}{' '}
+          {examFrequency.sessions === examFrequency.totalSessions
+            ? <strong style="color:var(--primary-700)">{examFrequency.totalSessions}번 모두 나왔어요.</strong>
+            : <>{examFrequency.totalSessions}번 중 <strong style="color:var(--primary-700)">{examFrequency.sessions}번 나왔어요.</strong></>}
+        </p>
+      )}
       <article><slot /></article>
     </main>
   </div>

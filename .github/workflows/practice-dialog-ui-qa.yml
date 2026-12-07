@@ -22,28 +22,31 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build isolated preview for existing feature tests
+        env:
+          SITE_QUESTION_PRACTICE: "true"
+        run: npm run build
       - name: Canonical, historical and existing-content regressions
         shell: bash
         run: |
-          node scripts/check-practice-ui-alignment.mjs
-          for check in \
-            industrial-safety-chapter-splits industrial-safety-machine-tools-split \
-            industrial-remaining-splits industrial-remaining-review fta-original-options \
-            earth-retaining-structure industrial-question-source-repair industrial-20190804-review \
-            clam-shell-chapter industrial-unassigned-links formwork-lateral-pressure \
-            port-cargo-passages excavator-operation-safety hanging-scaffold-wire-rope \
-            historical-practice-guard instant-practice-pilot instant-practice-coverage instant-practice-datasets; do
+          node scripts/ci-archived-history.cjs 'node scripts/check-practice-ui-alignment.mjs &&
+          for check in industrial-safety-chapter-splits industrial-safety-machine-tools-split \
+          industrial-remaining-splits industrial-remaining-review fta-original-options \
+          earth-retaining-structure industrial-question-source-repair industrial-20190804-review \
+          clam-shell-chapter industrial-unassigned-links formwork-lateral-pressure \
+          port-cargo-passages excavator-operation-safety hanging-scaffold-wire-rope \
+          historical-practice-guard computer-literacy-001-081 computer-literacy-082-159; do
             node "scripts/check-$check.mjs"
-          done
+          done'
+          node scripts/check-instant-practice-pilot.mjs
+          node scripts/check-instant-practice-coverage.mjs
+          node scripts/check-instant-practice-datasets.mjs
           npm run check:contrast
           npm run check:seo
           npm run check:public-content
           npm run check:deferred-question-content
           npm run check:computer-literacy
           npm run check:computer-literacy-c1
-          npm run check:computer-literacy-001-081
-          npm run check:computer-literacy-082-159
       - name: Prepare temporary browser tooling
         run: |
           npm install --prefix /tmp/getpasslab-browser-tools --no-package-lock playwright@1.62.1

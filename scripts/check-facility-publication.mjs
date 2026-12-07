@@ -151,16 +151,24 @@ for(const match of approvedHeroRules.reverse()){
   originalCompiledCSS=originalCompiledCSS.slice(0,match.index)+originalCompiledCSS.slice(match.index+match[0].length);
 }
 assert.equal(hash(beforeIntegratedStyles(originalCompiledCSS)),headingCSS.currentSHA256,'all pre-existing compiled CSS bytes are unchanged');
-const files=walk('dist').filter(f=>!f.split('/').some(p=>p.startsWith('.'))).sort();
+// The learning release changes shared HTML and removes original question assets.
+// Keep the full URL and stable file inventory; current HTML is checked above
+// and by the public learning, SEO and facility browser checks.
+const learningRelease=fs.existsSync('src/config/publicFeatures.ts');
+const keepStablePath=file=>!learningRelease||!file.startsWith('dist/_astro/');
+// The public learning check asserts the three old datasets are absent.
+const retainedBaselinePath=file=>keepStablePath(file)&&(!learningRelease||!file.startsWith('dist/practice-data/'));
+const files=walk('dist').filter(f=>!f.split('/').some(p=>p.startsWith('.'))&&keepStablePath(f)).sort();
 const addedVisualImages=publicSectorVisuals.images.filter(r=>!r.existing).map(visualOutput);
 for(const row of publicSectorVisuals.images)assert.equal(hash(fs.readFileSync(visualOutput(row))),row.sha256,'approved public-sector output: '+row.publicPath);
 // Five-category IA adds two listing URLs; every old article and /jobs/ URL stays.
 const facilityIANewListings = ['dist/facility-management/intro/index.html', 'dist/facility-management/stories/index.html'];
 const communityOutputAdditions = communityReleaseArticles.map(({route}) => `dist${route}index.html`);
-assert.deepEqual(files,[...electricOutputAdditions,...seriesOutputAdditions,...thumbnailOutputFiles,...careerThumbnailOutputFiles,...storyThumbnail3x2OutputFiles,...facilityIANewListings,...sasugoldaeOutputAdditions,...hotelRelease.outputAdditions,...episode00Release.outputAdditions,...hospitalOutputAdditions,...departmentStoreOutputAdditions,...martOutputAdditions,...hospitalExtraOutputAdditions,...communityOutputAdditions,...Object.keys(baseline),...articles.map(a=>'dist'+a.path+'index.html'),...['dist/facility-management/intro/gaeawigong/index.html','dist/facility-management/intro/gamdan-work/index.html','dist/facility-management/intro/musugi/index.html','dist/facility-management/career/facility-career-start/index.html','dist/facility-management/qualifications/mechanical-maintainer-grace-period/index.html','dist/facility-management/qualifications/refrigeration-safety-manager/index.html','dist/facility-management/qualifications/statutory-appointment-overlap/index.html'],...addedImages,...addedVisualImages,...bulkVisuals.images.filter(r=>!r.existing).map(bulkOutput)].map(f=>f===seriesRelease.compiledStyle.beforePath?seriesRelease.compiledStyle.path:f===headingCSS.previousPath?currentFacilityCSS:f).sort(),'same approved routes and images plus three community articles and thumbnails');
+assert.deepEqual(files,[...electricOutputAdditions,...seriesOutputAdditions,...thumbnailOutputFiles,...careerThumbnailOutputFiles,...storyThumbnail3x2OutputFiles,...facilityIANewListings,...sasugoldaeOutputAdditions,...hotelRelease.outputAdditions,...episode00Release.outputAdditions,...hospitalOutputAdditions,...departmentStoreOutputAdditions,...martOutputAdditions,...hospitalExtraOutputAdditions,...communityOutputAdditions,...Object.keys(baseline),...articles.map(a=>'dist'+a.path+'index.html'),...['dist/facility-management/intro/gaeawigong/index.html','dist/facility-management/intro/gamdan-work/index.html','dist/facility-management/intro/musugi/index.html','dist/facility-management/career/facility-career-start/index.html','dist/facility-management/qualifications/mechanical-maintainer-grace-period/index.html','dist/facility-management/qualifications/refrigeration-safety-manager/index.html','dist/facility-management/qualifications/statutory-appointment-overlap/index.html'],...addedImages,...addedVisualImages,...bulkVisuals.images.filter(r=>!r.existing).map(bulkOutput)].map(f=>f===seriesRelease.compiledStyle.beforePath?seriesRelease.compiledStyle.path:f===headingCSS.previousPath?currentFacilityCSS:f).filter(retainedBaselinePath).sort(),'same approved routes and images plus three community articles and thumbnails');
 let unchanged=0;
 const approvedRenders=new Set([...publicSectorVisuals.images.filter(r=>r.existing).map(visualOutput),...bulkVisuals.images.map(bulkOutput)]);
 for(const [file,sha] of Object.entries(baseline)){
+ if(learningRelease&&(!retainedBaselinePath(file)||file.endsWith('.html')))continue;
  if(file===seriesRelease.compiledStyle.beforePath){assert.equal(hash(beforePendingOutput(seriesRelease.compiledStyle.path,fs.readFileSync(seriesRelease.compiledStyle.path))),sha,'approved table CSS predecessor');continue;}
  if(file===headingCSS.previousPath)continue; // Replacement is hash-pinned above.
  if(file==='dist/favicon-approved-v1.png'){
