@@ -1,3 +1,4 @@
+const { openFacilityToc } = require('./facility-toc-qa.cjs');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -51,8 +52,7 @@ fs.mkdirSync(output,{recursive:true});
     }
     const dimensions=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
     assert(dimensions.scroll<=dimensions.client+1,article.path+': no page overflow');
-    const toc=page.locator('.facility-toc');
-    await toc.locator('summary').click();
+    const toc = await openFacilityToc(page);
     const first=toc.locator('a').first(),href=await first.getAttribute('href');
     await first.click();
     await page.waitForFunction(id=>document.getElementById(id).getBoundingClientRect().top>=document.querySelector('.gnb').getBoundingClientRect().bottom-1,href.slice(1));

@@ -1,3 +1,4 @@
+const { openFacilityToc } = require('./facility-toc-qa.cjs');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs');const assert=require('node:assert/strict');
 const release=JSON.parse(fs.readFileSync('docs/audits/2026-11-18-pending-release/manifest.json'));
@@ -13,7 +14,9 @@ const base=process.env.QA_BASE_URL||'http://127.0.0.1:4321';
    assert.equal(await page.locator('h1').textContent(),row.title);assert.equal(await page.locator('.facility-sources').count(),0);
    const scrollWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
    assert(scrollWidth<=width+1,'article overflow '+row.slug);
-   await page.locator('.facility-toc summary').click();const target=await page.locator('.facility-toc a').first().getAttribute('href');await page.locator('.facility-toc a').first().click();assert.equal(decodeURIComponent(new URL(page.url()).hash),decodeURIComponent(target));
+   const toc = await openFacilityToc(page);
+   const target = await toc.locator('a').first().getAttribute('href');
+   await toc.locator('a').first().click();assert.equal(decodeURIComponent(new URL(page.url()).hash),decodeURIComponent(target));
    const other=await page.locator('.facility-section .facility-card').first().getAttribute('href');await page.locator('.facility-section .facility-card').first().click();await page.waitForURL(base+other);assert.equal(await page.locator('h1').count(),1);
    results.push({width,slug:row.slug,overflow:false,bodyCover:'removed',toc:'pass',related:'pass'});
   }

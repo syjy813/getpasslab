@@ -1,3 +1,4 @@
+const { openFacilityToc } = require('./facility-toc-qa.cjs');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const base='http://127.0.0.1:4321',route='/facility-management/career/sasugoldae/';
@@ -13,7 +14,9 @@ for(const width of [320,390,768,1440]){
  assert.equal(state.h1,1);assert.equal(state.summary,3);assert.equal(state.sources,0);assert(state.scrollWidth<=width+1,'no page overflow');
  assert.equal(await page.locator('.facility-body a[href^="https://cafe.naver.com/"]').count(),2);
  await page.screenshot({path:`${out}/article-${width}.png`,fullPage:true});
- await page.locator('.facility-toc summary').click();const target=await page.locator('.facility-toc a').first().getAttribute('href');await page.locator('.facility-toc a').first().click();assert.equal(decodeURIComponent(new URL(page.url()).hash),decodeURIComponent(target));
+ const toc = await openFacilityToc(page);
+ const target = await toc.locator('a').first().getAttribute('href');
+ await toc.locator('a').first().click();assert.equal(decodeURIComponent(new URL(page.url()).hash),decodeURIComponent(target));
  for(const list of ['/facility-management/','/facility-management/stories/']){
   assert.equal((await page.goto(base+list)).status(),200);
   const card=page.locator(`a.facility-card[href="${route}"]`).first();

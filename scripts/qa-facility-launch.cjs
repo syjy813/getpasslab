@@ -1,3 +1,4 @@
+const { openFacilityToc } = require('./facility-toc-qa.cjs');
 const {chromium} = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -290,9 +291,8 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
             assert.equal(await page.locator('.facility-article-meta time').count(),2,'publish and reviewed dates');
             for (const date of await page.locator('.facility-article-meta time').evaluateAll(elements=>elements.map(el=>el.dateTime))) assert.equal(date,slug.startsWith('electric-')?'2026-11-20':'2026-11-03');
             assert(!(await page.locator('.facility-article > article').innerText()).includes('검토용 초안'));
-            const toc = page.locator('.facility-toc');
+            const toc = await openFacilityToc(page);
             assert.equal(await toc.count(),1,'long article has table of contents');
-            await toc.locator('summary').click();
             assert(await toc.locator('a').count()>=3,'TOC offers section anchors');
             const anchor = await toc.locator('a').first().getAttribute('href');
             assert(anchor?.startsWith('#') && await page.locator('[id="' + anchor.slice(1) + '"]').count()===1,'TOC targets an existing heading');

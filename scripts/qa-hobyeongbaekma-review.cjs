@@ -1,3 +1,4 @@
+const { openFacilityToc } = require('./facility-toc-qa.cjs');
 const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
@@ -77,9 +78,9 @@ fs.mkdirSync(output, { recursive: true });
       assert(geometry.scroll <= geometry.client + 1, 'No page overflow');
       assert.equal(await page.locator('.facility-body picture').count(),3);
       assert.equal(await page.locator('.facility-body img[src$="-1.webp"],.facility-body img[src$="-2.webp"]').count(),0);
-      await page.locator('.facility-toc summary').click();
-      await page.locator('.facility-toc a').first().click();
-      const target = await page.locator('.facility-toc a').first().getAttribute('href');
+      const toc = await openFacilityToc(page);
+      const target = await toc.locator('a').first().getAttribute('href');
+      await toc.locator('a').first().click();
       await page.waitForFunction(id => document.getElementById(id).getBoundingClientRect().top >= document.querySelector('.gnb').getBoundingClientRect().bottom - 1, target.slice(1));
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       await page.screenshot({ path: `${output}/episode00-${width}.png`, fullPage: true });
