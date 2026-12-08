@@ -300,13 +300,8 @@
   border-radius:0;
 }
 
-/* Keep the article's reading width inside its white surface. List pages use the shared content column. */
-.facility-article>article,
-.facility-article>.facility-section>.grid{
-  margin-inline:calc(-1 * var(--space-6));
-  padding-inline:var(--space-6);
-  background:var(--white);
-}
+/* Keep the breadcrumb and the article on one reading surface. */
+.facility-main:has(> .facility-article){background:var(--white)}
 .facility-article>article{padding-block:var(--space-2) var(--space-6)}
 .facility-page .facility-card--lead,
 .facility-category-nav a,

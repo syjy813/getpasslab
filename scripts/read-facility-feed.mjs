@@ -33,19 +33,14 @@ const refinedFooterCompiled = '.facility-home-group{--facility-category-divider:
   + homeFooterCompiled.replace('border-bottom:1px solid var(--gray-200)', 'border-bottom:1px solid var(--facility-category-divider)')
   + '@media (width<=639px){.facility-home-group{padding-top:var(--space-16)}}';
 const contentSurfacesSource = `
-/* Keep the article's reading width inside its white surface. List pages use the shared content column. */
-.facility-article>article,
-.facility-article>.facility-section>.grid{
-  margin-inline:calc(-1 * var(--space-6));
-  padding-inline:var(--space-6);
-  background:var(--white);
-}
+/* Keep the breadcrumb and the article on one reading surface. */
+.facility-main:has(> .facility-article){background:var(--white)}
 .facility-article>article{padding-block:var(--space-2) var(--space-6)}
 .facility-page .facility-card--lead,
 .facility-category-nav a,
 .facility-empty{background:var(--white)}
 `;
-const contentSurfacesCompiled = '.facility-article>article,.facility-article>.facility-section>.grid{margin-inline:calc(-1 * var(--space-6));padding-inline:var(--space-6);background:var(--white)}'
+const contentSurfacesCompiled = '.facility-main:has(>.facility-article){background:var(--white)}'
   + '.facility-article>article{padding-block:var(--space-2) var(--space-6)}'
   + '.facility-page .facility-card--lead,.facility-category-nav a,.facility-empty{background:var(--white)}';
 // Retain the exact old category-page source for historical release checks.

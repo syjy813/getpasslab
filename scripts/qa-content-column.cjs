@@ -3,36 +3,46 @@ const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const routes = [
-  '/',
-  '/certifications/',
-  '/industrial-safety/',
-  '/industrial-safety/written/',
-  '/industrial-safety/written/safety-management/',
-  '/facility-management/',
-  '/facility-management/stories/',
+  ['/'],
+  ['/certifications/'],
+  ['/industrial-safety/'],
+  ['/industrial-safety/written/'],
+  ['/industrial-safety/written/safety-management/'],
+  ['/facility-management/'],
+  ['/facility-management/stories/'],
+  ['/about/'],
+  ['/facility-management/career/what-is-facility-management/', 'body > .facility-main'],
+  ['/computer-literacy/written/computer-basics/computer-classification/', 'body > .chapter-wrap'],
 ];
 const white = [255, 255, 255];
 const gray = [249, 250, 251];
 
-async function assertPaintedColumn(page, route) {
-  const points = await page.locator('.content-column').evaluate(column => {
-    const { left, right, top, bottom } = column.getBoundingClientRect();
+async function assertPaintedPage(page, route, selector) {
+  const points = await page.evaluate(selector => {
+    const column = selector && document.querySelector(selector);
     const contentWidth = document.documentElement.clientWidth;
-    const start = Math.max(top, document.querySelector('.gnb').getBoundingClientRect().bottom);
+    const headerBottom = document.querySelector('.gnb').getBoundingClientRect().bottom;
+    const { left, right, top, bottom } = column?.getBoundingClientRect()
+      ?? { left: 0, right: contentWidth, top: headerBottom, bottom: innerHeight };
+    const start = Math.max(top, headerBottom);
     const end = Math.min(bottom, innerHeight);
     const samples = [];
-    for (const ratio of [0.07, 0.4, 0.8]) {
-      const y = Math.floor(start + (end - start) * ratio);
-      samples.push({ x: Math.ceil(left) + 5, y, gutter: false });
-      samples.push({ x: Math.floor(right) - 6, y, gutter: false });
-      // The ads-enabled test build can paint preview rails closer to the column.
-      if (left > 16) samples.push({ x: 5, y, gutter: true });
-      if (contentWidth - right > 16) {
-        samples.push({ x: contentWidth - 6, y, gutter: true });
+    const breadcrumb = column?.querySelector('.breadcrumb').getBoundingClientRect();
+    const rows = [start + 2, start + (end - start) * 0.4, start + (end - start) * 0.8];
+    if (breadcrumb) rows.push(breadcrumb.top + breadcrumb.height / 2);
+    const hasGutters = !!column && window.matchMedia('(min-width: 1201px)').matches;
+    for (const row of rows) {
+      const y = Math.floor(row);
+      if (column) {
+        samples.push({ x: Math.ceil(left) + 5, y, gutter: false });
+        samples.push({ x: Math.floor(right) - 6, y, gutter: false });
       }
+      // The ads-enabled test build can paint preview rails closer to the column.
+      if (!column || left > 16) samples.push({ x: 5, y, gutter: hasGutters });
+      if (!column || contentWidth - right > 16) samples.push({ x: contentWidth - 6, y, gutter: hasGutters });
     }
     return samples;
-  });
+  }, selector);
   const screenshot = (await page.screenshot()).toString('base64');
   const colors = await page.evaluate(async ({ screenshot, points }) => {
     const image = new Image();
@@ -55,29 +65,31 @@ async function run() {
   try {
     const page = await browser.newPage();
     await page.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
-    for (const width of [390, 768, 1440, 1920]) {
+    for (const width of [320, 390, 768, 1200, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const route of routes) {
+      for (const [route, selector] of routes) {
         assert.equal((await page.goto(base + route)).status(), 200);
-        const column = page.locator('body > .content-column');
-        assert.equal(await column.count(), 1, route);
-        assert.equal(await column.locator('h1').count(), 1, route);
-        assert.equal(await column.locator('.footer').count(), 0, route);
-        const dimensions = await column.evaluate(el => ({
-          width: el.offsetWidth,
-          limit: parseFloat(getComputedStyle(el).maxWidth),
-          viewport: document.documentElement.clientWidth,
-          documentWidth: document.documentElement.scrollWidth,
-        }));
-        assert.equal(dimensions.width, Math.min(dimensions.limit, dimensions.viewport), route);
-        assert.equal(dimensions.documentWidth, dimensions.viewport, route);
-        await assertPaintedColumn(page, route);
-        if (route === '/facility-management/') {
-          await page.locator('.facility-home-group').first().evaluate(el => el.scrollIntoView());
-          await assertPaintedColumn(page, route + ' lists');
+        const layout = await page.evaluate(selector => ({
+          background: getComputedStyle(document.body).backgroundColor,
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+          hasDiscoveryShell: !!document.querySelector('body > .content-column'),
+          readingWidth: selector ? document.querySelector(selector).offsetWidth : null,
+          maxWidth: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--container-max')),
+          clientWidth: document.documentElement.clientWidth,
+          articleWidth: document.querySelector('.facility-body')?.offsetWidth,
+        }), selector);
+        assert.equal(layout.background, selector && width >= 1201 ? 'rgb(249, 250, 251)' : 'rgb(255, 255, 255)', route);
+        assert(!layout.overflow && !layout.hasDiscoveryShell, route);
+        if (selector) {
+          const column = page.locator(selector);
+          assert.equal(await column.locator('.breadcrumb').count(), 1, route);
+          assert.equal(await column.locator('article').count(), 1, route);
+          assert.equal(layout.readingWidth, Math.min(layout.maxWidth, layout.clientWidth), route);
+          if (layout.articleWidth !== undefined) assert.equal(layout.articleWidth, Math.min(800, layout.clientWidth - 48), route);
         }
+        await assertPaintedPage(page, route, selector);
       }
-      console.log(`Content column PASS at ${width}px — ${routes.length} pages`);
+      console.log(`Reading gutters PASS at ${width}px — ${routes.length} pages`);
     }
   } finally {
     await browser.close();

@@ -32,7 +32,10 @@
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--font-sans);background:var(--gray-50);color:var(--gray-800);line-height:var(--lh-body)}
+body{margin:0;font-family:var(--font-sans);background:var(--white);color:var(--gray-800);line-height:var(--lh-body)}
+@media(min-width:1201px){
+  body:has(> .chapter-wrap, > .facility-main > .facility-article){background:var(--gray-50)}
+}
 a{color:inherit}
 
 /* ═══ Typography utilities ═══
@@ -58,7 +61,6 @@ a{color:inherit}
 
 /* ═══ Layout ═══ */
 .container{max-width:var(--container-max);margin:0 auto;padding:0 var(--space-6)}
-.content-column{display:flow-root;max-width:var(--container-max);margin-inline:auto;background:var(--white)}
 .section{padding-top:var(--space-16)}
 .grid{display:grid;gap:var(--space-4)}
 .grid-2,.grid-3{grid-template-columns:1fr}
