@@ -37,6 +37,10 @@ const {
   ogImagePath = '/og-default.png',
   ogImageAlt = 'GetPassLab 자격증 핵심요약 학습 서비스',
 } = Astro.props;
+const pageClasses = bodyClass?.split(/\s+/) ?? [];
+const hasContentColumn = pageClasses.includes('catalog-page')
+  || pageClasses.includes('certifications-home')
+  || (pageClasses.includes('facility-page') && ogType !== 'article');
 const pathname = Astro.url.pathname;
 const hasContentFooterAd = advertisingEnabled && !focusMode && (
   pathname === withBase('/') || getFeaturedCertifications().some(cert =>
@@ -161,7 +165,7 @@ const serializeJsonLd = (value: Record<string, unknown>) =>
         </script>
       </aside>
     )}
-    <slot />
+    {hasContentColumn ? <div class="content-column"><slot /></div> : <slot />}
     {hasContentFooterAd && (
       <aside class="footer-ad" data-footer-ad data-unit="DAN-A3dGUv2kIjnZSTmZ" data-desktop-unit="DAN-cUOTdTkWFtH2f3C1" aria-label="광고" hidden>
         <span class="footer-ad-label">광고</span>

@@ -300,10 +300,9 @@
   border-radius:0;
 }
 
-/* Keep article and list text aligned with the surrounding headings. */
+/* Keep the article's reading width inside its white surface. List pages use the shared content column. */
 .facility-article>article,
-.facility-article>.facility-section>.grid,
-.facility-feed{
+.facility-article>.facility-section>.grid{
   margin-inline:calc(-1 * var(--space-6));
   padding-inline:var(--space-6);
   background:var(--white);
