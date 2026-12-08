@@ -26,7 +26,7 @@ status: 완료
 
 <div class="learning-visuals learning-visuals--single">
 <figure>
-<figcaption><strong>급수펌프의 캐비테이션</strong><span>임펠러 입구의 저압과 기포 붕괴 위치를 구분</span></figcaption>
+<figcaption><strong>급수펌프의 캐비테이션</strong><span>임펠러 입구의 저압과 기포 붕괴 위치를 구분한 개념도 (실제 내부 유로 생략)</span></figcaption>
 <img src="/images/energy-management/boiler-feed-pump-cavitation-v2.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="흡입관의 물이 임펠러 입구로 들어갈 때 낮은 압력에서 증기 기포가 생기고, 흐름을 따라 압력이 회복되는 곳에서 기포가 붕괴하는 급수펌프 학습 도식" />
 </figure>
 </div>

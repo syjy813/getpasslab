@@ -169,8 +169,8 @@ const newlyPublishedContent = new Set([
 for (const path of newlyPublishedContent) assert(fs.existsSync(path), path + ': new approved content route exists');
 const cavitationAsset="public/images/energy-management/boiler-feed-pump-cavitation-v2.webp";
 if(fs.existsSync(cavitationAsset)){
-  assert.equal(hash(fs.readFileSync(cavitationAsset)), '44b771e6b9fe87cd560a194bd9abec0a1503e03e11e7ad3c6ca01b5e2216fd3e', 'reviewed cavitation WebP bytes');
-  assert.equal(hash(fs.readFileSync(cavitationAsset.replace(/^public\//,'dist/'))), '44b771e6b9fe87cd560a194bd9abec0a1503e03e11e7ad3c6ca01b5e2216fd3e', 'built cavitation WebP bytes');
+  assert.equal(hash(fs.readFileSync(cavitationAsset)), '9927a6bcebd898245b8589d6287b79f4812b28cef94e9a747891bd23b906b54c', 'reviewed cavitation WebP bytes');
+  assert.equal(hash(fs.readFileSync(cavitationAsset.replace(/^public\//,'dist/'))), '9927a6bcebd898245b8589d6287b79f4812b28cef94e9a747891bd23b906b54c', 'built cavitation WebP bytes');
 }
 const files = [
   ...walk('src'),
