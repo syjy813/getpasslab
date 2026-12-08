@@ -18,6 +18,8 @@ export function beforePendingRelease(file,bytes){
   && [
    'f3c2104fbc70984817094c379e61b352f78713de5271be61b45dddd1b6cbe99b',
    '05804f44cb6f87ca732410ff22b5d14b248c9837d0487ab540f3e315352a8427',
+   // 2026-12-08: remove only visible chapter header summary; retain SEO metadata.
+   'a7f9d49a76ae5ae6b485957cccd07b09b28bcf462c102462bf9eccf6c244efaf',
   ].includes(hash(bytes));
  if(!isLearningHeader)assert.equal(hash(bytes),row.sha256,file+': exact approved pending-release delta');
  const original=Buffer.from(row.before,'base64');
