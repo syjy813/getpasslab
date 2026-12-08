@@ -204,6 +204,17 @@ const martCovers="  'hobyeongbaekma-mart-despair': '/images/facility-series/ep4-
       assert.equal(current.split("const coverSize = article.id.startsWith('hobyeongbaekma') ? [1440, 1080] : article.id === 'first-job' ? [1447, 1087] : [1448, 1086];").length,2,file + ': series cover size rule');
       const historical=Buffer.from(current.replace(departmentStoreCovers,'').replace(martCovers,'').replace(hospitalCovers,'').replace(hospitalExtraCover,'').replace("const coverSize = article.id.startsWith('hobyeongbaekma') ? [1440, 1080] : article.id === 'first-job' ? [1447, 1087] : [1448, 1086];","const coverSize = ['hobyeongbaekma', 'hobyeongbaekma-hotel-despair', 'hobyeongbaekma-hotel-hope'].includes(article.id) ? [1440, 1080] : article.id === 'first-job' ? [1447, 1087] : [1448, 1086];"));
       assert.equal(gitBlob(historical), editorialBlobs[file], file + ': approved card baseline with hospital and department-store cover extensions');
+    } else if (file === 'src/styles/global.css') {
+      // Preserve the pinned previous CSS and allow only removal of the two heading exceptions.
+      const removed = "/* Keep recurring explanatory headings quiet while retaining exam and navigation emphasis. */\n.chapter-page article>h2:is(#핵심-개념,#절차-및-판별-기준){background:transparent;padding-left:calc(10px + var(--space-2));padding-right:0}\n.chapter-page article>h2:is(#핵심-개념,#절차-및-판별-기준)::before{left:0}\n";
+      const current = bytes.toString('utf8');
+      // The exact predecessor must be reconstructible; unrelated edits still fail.
+      if (gitBlob(bytes) !== editorialBlobs[file]) {
+        const marker = ".chapter-page article h2::before{position:absolute;left:var(--space-4);top:calc(var(--space-3) + .1em)}\n";
+        assert.equal(current.split(marker).length, 2, file + ': exact heading marker rule');
+        assert(!current.includes(removed), file + ': removed heading exception');
+        assert.equal(gitBlob(Buffer.from(current.replace(marker, marker + removed))), editorialBlobs[file], file + ': only approved H2 exception removal');
+      }
     } else if (approvedSeoBreadcrumbs.has(file)) {
       let historical = bytes.toString('utf8');
       for (const [current, original] of approvedSeoBreadcrumbs.get(file)) {

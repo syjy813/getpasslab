@@ -2,10 +2,14 @@ const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
-const audit='docs/audits/2026-10-22-all-chapter-hierarchy/';
-const baseline=JSON.parse(fs.readFileSync(audit+'baseline.json'));
-const allPages=Object.entries(baseline.html).filter(([,r])=>r.chapter).map(([file])=>({file,route:file.slice(4,-10),cert:file.split('/')[1]}));
-const sampleSlugs=['accident-cause-classification','boiler-safety-devices','goal-seek','management-target-grades','boiler-work-safety','concentration-conversion','industrial-accident-insurance','fire-emergency-plan-contents','character-codes','fuel-properties'];
+// Discover the current built chapter inventory, not the October historical snapshot.
+const allPages=fs.readdirSync('dist',{recursive:true})
+  .filter(file=>file.endsWith('/index.html'))
+  .map(file=>'dist/'+file)
+  .filter(file=>/<body\b[^>]*class=["'][^"']*\bchapter-page\b/i.test(fs.readFileSync(file,'utf8')))
+  .sort().map(file=>({file,route:file.slice(4,-10),cert:file.split('/')[1]}));
+assert(allPages.length>=521,'current full chapter inventory');
+const sampleSlugs=['accident-cause-classification','boiler-safety-devices','goal-seek','management-target-grades','boiler-work-safety','concentration-conversion','industrial-accident-insurance','fire-emergency-plan-contents','character-codes','fuel-properties','compatibility','ecrs'];
 const pages=process.env.QA_CHAPTER_SAMPLE==='1'?allPages.filter(row=>sampleSlugs.some(slug=>row.route.endsWith('/'+slug+'/'))):allPages;
 if(process.env.QA_CHAPTER_SAMPLE==='1')assert(pages.length>=8,'representative chapters across subjects available');
 const base=(process.env.QA_BASE_URL||'http://127.0.0.1:4321').replace(/\/$/,'');
@@ -41,6 +45,10 @@ let browser;
           const rect=e=>e.getBoundingClientRect();
           return {width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,
             h1:document.querySelectorAll('h1').length,mathErrors:a.querySelectorAll('.katex-error').length,
+            headingStyles:[...a.querySelectorAll('h2')].filter(e=>visible(e)&&!e.closest('dialog,[role="dialog"]')).map(e=>{
+              const s=getComputedStyle(e),b=getComputedStyle(e,'::before');
+              return {title:e.textContent,id:e.id,background:s.backgroundColor,padding:s.padding,radius:s.borderTopLeftRadius,barLeft:b.left,barBackground:b.backgroundColor,barWidth:b.width};
+            }),
             sections:headings.map((e,i)=>{const p=previousVisible(e),n=nextVisible(e),s=getComputedStyle(e,'::after');return {
               title:e.textContent,id:e.id,background:getComputedStyle(e).backgroundColor,font:parseFloat(getComputedStyle(e).fontSize),divider:s.height,dividerContent:s.content,
               dividerTop:parseFloat(s.top),previousGap:p?rect(e).top-rect(p).bottom:null,nextTag:n?.tagName,
@@ -57,10 +65,18 @@ let browser;
           };
         });
         assert(layout.scroll<=layout.width+1,current+': page overflow');assert.equal(layout.h1,1);assert.equal(layout.mathErrors,0);
+        for(const h of layout.headingStyles){
+          const label=current+': '+h.title;
+          assert.equal(h.background,'rgb(239, 246, 255)',label+' H2 background');
+          assert.equal(h.padding,'12px 16px 12px 34px',label+' H2 padding');
+          assert.equal(h.radius,'8px',label+' H2 radius');
+          assert.equal(h.barLeft,'16px',label+' H2 marker offset');
+          assert.equal(h.barBackground,'rgb(29, 78, 216)',label+' H2 marker color');
+          assert.equal(h.barWidth,'10px',label+' H2 marker width');
+        }
         for(const h of layout.sections){
           assert.equal(h.font,width<768?18:20,current+': section typography');
-          const quiet=['핵심-개념','절차-및-판별-기준'].includes(h.id);
-          assert.equal(h.background,quiet?'rgba(0, 0, 0, 0)':'rgb(239, 246, 255)',current+': section emphasis '+h.title);
+          assert.equal(h.background,'rgb(239, 246, 255)',current+': section emphasis '+h.title);
           if(h.needsDivider){
             assert.equal(h.divider,'1px',current+': section divider '+h.title);
             assert.equal(h.dividerTop,width<768?-16:-24,current+': midpoint divider');
@@ -81,7 +97,7 @@ let browser;
             if(i)assert(item.top>ul.items[i-1].bottom,current+': separate table item lines');
           }
         }
-        report.cases.push({width,route:row.route,cert:row.cert,sections:layout.sections.length,tables:layout.tables.length,passed:true});
+        report.cases.push({width,route:row.route,cert:row.cert,sections:layout.sections.length,headingStyles:layout.headingStyles.length,tables:layout.tables.length,passed:true});
         const representative=['concentration-conversion','goal-seek','management-target-grades','fuel-properties','character-codes','fire-emergency-plan-contents','boiler-work-safety','industrial-accident-insurance','grounding-exemption'].some(slug=>row.route.includes('/'+slug+'/'));
         if(representative||!captured.has(row.cert)){
           await page.screenshot({path:out+'/'+width+'-'+row.cert+'-'+row.route.split('/').at(-2)+'.png',fullPage:true});captured.add(row.cert);
