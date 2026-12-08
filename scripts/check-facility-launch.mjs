@@ -48,7 +48,7 @@ const learningReleaseBlobs = {
   "src/content/chapters/energy-management/thermal-equipment/boiler-types-construction.md": "c67d7f31c6f1fc89371ce59c3a371450fd1cf01a",
   "src/content/chapters/safety-management/safety-education-hours.md": "b1ebf2b339f7484391a210842d57c0babb5633ca",
   "src/layouts/BaseLayout.astro": "3c4119f956f02782503321e6cd42a93c0c24093a",
-  "src/layouts/ChapterLayout.astro": "3a14b039d077e658c147bdc2ab9f551ebe8c3cf8",
+  "src/layouts/ChapterLayout.astro": "51d437b25ac56cb6566505bfc99dc6e9d5db2d8e", // 2026-12-08: visible header summary removed
   "src/pages/[cert]/[exam]/[subject]/[slug].astro": "4a1ec3a95454d1706d16441911a8d47aa40df77e",
   "src/pages/[cert]/[exam]/[subject]/index.astro": "23284f91dbf86a134932176fae603bc1c64ef01d",
   "src/pages/[cert]/[exam]/index.astro": "f65d7e97fd58d95e4b01d6802c6533e3aa2d76ed",

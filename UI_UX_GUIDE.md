@@ -325,7 +325,6 @@ font-family: 'Pretendard Variable', Pretendard, -apple-system,
 ```
 1과목 산업재해 예방…  [재해 발생 이론]   ← eyebrow: label / gray-600 + 태그
 도수율                                  ← h1 / gray-900 / Bold
-100만 근로시간당 재해 건수…              ← summary: body / gray-600
 #계산공식  #빈출                        ← tags: label
 
 ## 1. 핵심 공식 / 정의                   ← h2 / gray-900 / SemiBold
@@ -458,8 +457,8 @@ $$F = \frac{재해건수}{연근로시간수} × 10^6$$   ← KaTeX
 | 한 줄 요약 | `body`, `--gray-800` — **frontmatter `summary` 필드가 그대로 들어온다** |
 | 태그 | `label`, **의미별 컬러** (`#계산공식` 중립 / `#빈출` warning / `#함정주의` warning) |
 
-> **`summary` 필드는 3곳에서 쓰인다**: 카드 미리보기 + `<meta description>` + 챕터 헤더.
-> **즉 `summary`는 UI 자산이자 SEO 자산이다.** 대충 쓰면 안 된다.
+> **`summary` 필드는 카드 미리보기와 SEO 메타데이터(검색 설명·구조화 데이터)에 유지한다.**
+> 2026-12-08 변경: 모든 자격증 챕터 상세의 제목 하단에는 요약 문구를 렌더링하지 않는다. 제목과 출제 빈도 사이 간격은 `space-3`, 출제 빈도가 없는 경우 제목 하단은 `space-6`을 적용한다. 챕터 원본 데이터는 삭제하지 않는다.
 
 #### ③ 검색 결과 카드 (검색 모달)
 

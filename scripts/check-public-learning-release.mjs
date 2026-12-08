@@ -32,15 +32,26 @@ if (process.argv.includes('--production')) {
 }
 
 let pageCount = 0;
+let chapterCount = 0;
 for (const file of readdirSync('dist', { recursive: true })) {
   if (!file.endsWith('.html')) continue;
   pageCount++;
   const html = readFileSync(join('dist', file), 'utf8');
+  if (/<body\b[^>]*class=["'][^"']*\bchapter-page\b/i.test(html)) {
+    chapterCount++;
+    const header = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>([\s\S]*?)<article\b[^>]*>/i);
+    assert(header, `${file}: missing chapter title or article`);
+    const headerParagraphs = [...header[1].matchAll(/<p\b[^>]*>/gi)];
+    assert(headerParagraphs.length <= 1 && headerParagraphs.every(([tag]) => /\bchapter-exam-frequency\b/.test(tag)),
+      `${file}: unexpected summary paragraph after chapter title`);
+  }
   assert(!issue.test(html), `${file} still renders a paused feature`);
   assert(!/href=["'][^"']*\/fire-safety-manager-level2\/practice\//.test(html)
     || file === 'fire-safety-manager-level2/practice/index.html', `${file} links to the paused exam`);
 }
 assert(pageCount > 500, 'expected the full public site to be built');
+assert(chapterCount > 0, 'expected chapter pages to be checked for hidden header summaries');
+console.log(`[Chapter header] ${chapterCount} chapter pages checked; only exam frequency may appear between title and article.`);
 assert(!existsSync('dist/practice-data'), 'question datasets were published');
 assert(!existsSync('dist/admin/questions'), 'admin questions were published');
 assert(!existsSync('dist/admin/computer-literacy-preview'), 'admin preview questions were published');
