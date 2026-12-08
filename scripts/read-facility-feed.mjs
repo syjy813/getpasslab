@@ -32,6 +32,23 @@ const refinedFooterSource = '.facility-home-group{--facility-category-divider:#C
 const refinedFooterCompiled = '.facility-home-group{--facility-category-divider:#c4cbd4;padding-top:calc(var(--space-16) + var(--space-4))}'
   + homeFooterCompiled.replace('border-bottom:1px solid var(--gray-200)', 'border-bottom:1px solid var(--facility-category-divider)')
   + '@media (width<=639px){.facility-home-group{padding-top:var(--space-16)}}';
+const contentSurfacesSource = `
+/* Keep article and list text aligned with the surrounding headings. */
+.facility-article>article,
+.facility-article>.facility-section>.grid,
+.facility-feed{
+  margin-inline:calc(-1 * var(--space-6));
+  padding-inline:var(--space-6);
+  background:var(--white);
+}
+.facility-article>article{padding-block:var(--space-2) var(--space-6)}
+.facility-page .facility-card--lead,
+.facility-category-nav a,
+.facility-empty{background:var(--white)}
+`;
+const contentSurfacesCompiled = '.facility-article>article,.facility-article>.facility-section>.grid,.facility-feed{margin-inline:calc(-1 * var(--space-6));padding-inline:var(--space-6);background:var(--white)}'
+  + '.facility-article>article{padding-block:var(--space-2) var(--space-6)}'
+  + '.facility-page .facility-card--lead,.facility-category-nav a,.facility-empty{background:var(--white)}';
 // Retain the exact old category-page source for historical release checks.
 // The removed link was redundant with the cards already shown in that group.
 function beforeCareerJobsCTA(file, bytes) {
@@ -50,8 +67,10 @@ function beforeCareerJobsCTA(file, bytes) {
 }
 function beforeHomeFooter(file, bytes) {
   if (file !== 'src/styles/facility.css') return bytes;
-  assert.equal(sha(bytes), '3b48a0025f00c2822a966e85d0be35c5a98638dd79dfb0d4aa17784e43306a6c', 'approved home footer refinement');
-  const current = bytes.toString('utf8');
+  // Restore the historical stylesheet before checking its immutable snapshot.
+  const source = bytes.toString('utf8');
+  const current = source.endsWith(contentSurfacesSource) ? source.slice(0, -contentSurfacesSource.length) : source;
+  assert.equal(sha(current), '3b48a0025f00c2822a966e85d0be35c5a98638dd79dfb0d4aa17784e43306a6c', 'approved home footer refinement');
   assert.equal(current.split(refinedFooterSource).length, 2, 'unique refined home footer styles');
   const withOriginalFooter = current.replace(refinedFooterSource, homeFooterSource);
   assert.equal(sha(withOriginalFooter), 'a47cc9dbc0ee44d6d2c60db1c6230b27df9c1cdd54688c875c0eeb8c527eefcb', 'first approved home footer preserved');
@@ -85,6 +104,7 @@ export function beforeFacilityFeedA(file, bytes) {
 }
 
 export function beforeFacilityFeedCompiled(css) {
+  css = css.replace(contentSurfacesCompiled, '');
   assert.equal(sha(css), '5a11a66d4ead4afb69e987decb2381450f6a2076f83f9150b52a6c084a8987cd', 'approved footer spacing compiled CSS');
   assert.equal(css.split(refinedFooterCompiled).length, 2, 'unique refined footer compiled rules');
   css = css.replace(refinedFooterCompiled, homeFooterCompiled);
