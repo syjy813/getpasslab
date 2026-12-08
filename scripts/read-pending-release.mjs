@@ -12,6 +12,15 @@ export function beforePendingRelease(file,bytes){
  const row=seriesRelease.changes[file];
  if(!row)return bytes;
  bytes=beforeBodyThumbnailRemoval(file, bytes);
+ // Only the reviewed image reference and intrinsic dimensions may change.
+ if(file==="src/content/chapters/energy-management/thermal-equipment/boiler-auxiliary-equipment.md"){
+  const current=bytes.toString('utf8');
+  const previous="src=\"/images/energy-management/boiler-feed-pump-cavitation-v1.svg\" width=\"390\" height=\"380\"", replacement="src=\"/images/energy-management/boiler-feed-pump-cavitation-v2.webp\" width=\"1448\" height=\"1086\"";
+  if(current.includes(replacement)){
+   assert.equal(current.split(replacement).length,2,file+': exact replacement image reference');
+   bytes=Buffer.from(current.replace(replacement,previous));
+  }
+ }
  if(hash(bytes)===row.beforeSha256)return bytes;
  // Accept the exact approved frequency summary and its information callout.
  const isLearningHeader=file==='src/layouts/ChapterLayout.astro'
