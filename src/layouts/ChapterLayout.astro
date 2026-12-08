@@ -209,8 +209,7 @@ const structuredData = [
         <span class="current">{title}</span>
       </nav>
       <ChapterBadges badges={badges} class="chapter-title-badges" />
-      <h1 class="gpl-display">{title}</h1>
-      <p class="gpl-body-lg" style={`color:var(--gray-600);margin:var(--space-2) 0 var(--space-${examFrequency ? 2 : 6})`}>{summary}</p>
+      <h1 class="gpl-display" style={`margin-bottom:var(--space-${examFrequency ? 3 : 6})`}>{title}</h1>
       {examFrequency && (
         <p class="gpl-body chapter-exam-frequency">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
