@@ -25,9 +25,10 @@ async function assertPaintedColumn(page, route) {
       const y = Math.floor(start + (end - start) * ratio);
       samples.push({ x: Math.ceil(left) + 5, y, gutter: false });
       samples.push({ x: Math.floor(right) - 6, y, gutter: false });
-      if (left > 16) samples.push({ x: Math.floor(left / 2), y, gutter: true });
+      // The ads-enabled test build can paint preview rails closer to the column.
+      if (left > 16) samples.push({ x: 5, y, gutter: true });
       if (contentWidth - right > 16) {
-        samples.push({ x: Math.floor((right + contentWidth) / 2), y, gutter: true });
+        samples.push({ x: contentWidth - 6, y, gutter: true });
       }
     }
     return samples;
@@ -45,7 +46,7 @@ async function assertPaintedColumn(page, route) {
     return points.map(({ x, y }) => Array.from(context.getImageData(x, y, 1, 1).data).slice(0, 3));
   }, { screenshot, points });
   for (const [index, point] of points.entries()) {
-    assert.deepEqual(colors[index], point.gutter ? gray : white, `${route} at ${point.x},${point.y}`);
+    assert.deepEqual(colors[index], point.gutter ? gray : white, `${route} at ${point.x},${point.y} (RGB ${colors[index]})`);
   }
 }
 
