@@ -47,7 +47,7 @@ const learningReleaseBlobs = {
   "src/content/chapters/computer-literacy/written/computer-basics/cpu-operations-control.md": "1d5aaf4d9ca15371be1b094dc2bc2906d31aa4df",
   "src/content/chapters/energy-management/thermal-equipment/boiler-types-construction.md": "c67d7f31c6f1fc89371ce59c3a371450fd1cf01a",
   "src/content/chapters/safety-management/safety-education-hours.md": "b1ebf2b339f7484391a210842d57c0babb5633ca",
-  "src/layouts/BaseLayout.astro": "14921a80aa383cb33f4a2cb9ee40d37d1d164a14",
+  "src/layouts/BaseLayout.astro": "3c4119f956f02782503321e6cd42a93c0c24093a",
   "src/layouts/ChapterLayout.astro": "3a14b039d077e658c147bdc2ab9f551ebe8c3cf8",
   "src/pages/[cert]/[exam]/[subject]/[slug].astro": "4a1ec3a95454d1706d16441911a8d47aa40df77e",
   "src/pages/[cert]/[exam]/[subject]/index.astro": "23284f91dbf86a134932176fae603bc1c64ef01d",
@@ -70,7 +70,7 @@ if (!isLearningReleaseSource('src/components/Footer.astro')) assert.equal(gitBlo
 const editorialBlobs = {
   'src/pages/[cert]/[exam]/[subject]/index.astro': '25ee38cc20c29e28d7542b70761c4d8b120e72f1',
   'src/pages/[cert]/[exam]/index.astro': '3e648acef59825aa1430431775e1226989605ab3',
-  'src/styles/global.css': '927bcfc9fe389c18ac011b30d98f1c8a6c7b0db7',
+  'src/styles/global.css': 'e7f9f2be4236cdbc22ed681c1d26359e1148a5f2',
   'src/components/GNB.astro': 'b349aba310092b9170fe6b13db4c55742431370d',
   'src/layouts/BaseLayout.astro': '339bb8e75ad977a91d4cfafcc2181146060caa42',
   'src/pages/index.astro': '3359904eb7683b843b6c026a68c30ca3fcb73541',
