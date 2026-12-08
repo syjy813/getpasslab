@@ -70,21 +70,21 @@ if (!isLearningReleaseSource('src/components/Footer.astro')) assert.equal(gitBlo
 const editorialBlobs = {
   'src/pages/[cert]/[exam]/[subject]/index.astro': '25ee38cc20c29e28d7542b70761c4d8b120e72f1',
   'src/pages/[cert]/[exam]/index.astro': '3e648acef59825aa1430431775e1226989605ab3',
-  'src/styles/global.css': '0109f572e2db10eee926744026ed3f2b84838051',
+  'src/styles/global.css': '933b0571c44fbc94e9f156696d5a6908f9823e75',
   'src/components/GNB.astro': 'b349aba310092b9170fe6b13db4c55742431370d',
   'src/layouts/BaseLayout.astro': '339bb8e75ad977a91d4cfafcc2181146060caa42',
   'src/pages/index.astro': '3359904eb7683b843b6c026a68c30ca3fcb73541',
   'public/favicon.svg': '035e5d8687d0c001e2cf16f5f83b3fb7a592bc90',
   'public/favicon-approved-v1.png': 'd5c235158422531435a64d924804fe92b6c01724',
   'src/pages/certifications/index.astro': '125799ae05dc3918bd43b16babbdcfd9bf1fc043',
-  'src/styles/catalog.css': '8a90e16d57215350e844faf7accf12cd20b1cd68',
+  'src/styles/catalog.css': 'd8746932ed2a569cd78c00c29f413339a4c4ac62',
   'src/components/Footer.astro': '1c21ee8122b0e7a2bbd5eac8c1c1f5d3538f5867',
   'src/components/FacilityCard.astro': hotelRelease.nativeChanges['src/components/FacilityCard.astro'].blob,
   'src/layouts/FacilityArticleLayout.astro': hotelRelease.nativeChanges['src/layouts/FacilityArticleLayout.astro'].blob,
   'src/pages/facility-management/index.astro': 'f609c910d1b89037253da9923d38f714fa6d7ec7',
   'src/styles/facility.css': episode00Release.facilityStyleBlob,
   'src/pages/facility-management/[category]/index.astro': 'c6e86be311d7f72fc212e32f0e3ce691b0d17239',
-  'src/styles/serviceNavigation.css': 'de32048d9ea8af551344504ba3742fbda03d005f',
+  'src/styles/serviceNavigation.css': '70771c73d5d84bfb34466a4daab369017a95d537',
 };
 // SEO link recovery is limited to the two certification index breadcrumbs.
 // Reverse only the approved text/link substitutions before checking the

@@ -1,5 +1,5 @@
 /* Certification discovery only. Chapter reading and practice keep their own styles. */
-.catalog-page{--catalog-section-gap:var(--space-16);background:var(--white)}
+.catalog-page{--catalog-section-gap:var(--space-16)}
 .catalog-page .hero{background:transparent;border:0}
 .catalog-page .hero-inner{padding-top:var(--page-top-space);padding-bottom:0;text-align:left}
 .catalog-page .hero-inner .gpl-display{max-width:760px;word-break:keep-all;overflow-wrap:break-word}
@@ -15,8 +15,8 @@
 .catalog-page .card-title{margin:0;font-size:var(--fs-h3);line-height:1.4;word-break:keep-all;overflow-wrap:break-word}
 .catalog-page .card-description{line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
 .catalog-card-action{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-4);font-size:var(--fs-caption);font-weight:var(--fw-semibold);color:var(--primary-600)}
-.catalog-page .learning-summary{border:0;padding:var(--space-4);background:var(--gray-50)}
-.catalog-page .learning-guide{background:var(--gray-50);border-color:var(--gray-200)}
+.catalog-page .learning-summary{border:0;padding:var(--space-4)}
+.catalog-page .learning-guide{background:var(--white);border-color:var(--gray-200)}
 .catalog-page .scope-meta{font-weight:var(--fw-medium);color:var(--gray-600)}
 .catalog-group-nav{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-6)}
 .catalog-group-nav a{display:flex;align-items:center;min-height:44px;max-width:100%;padding:8px 14px;border:1px solid var(--gray-200);border-radius:var(--radius-full);font-size:var(--fs-caption);text-decoration:none;word-break:keep-all;overflow-wrap:anywhere}
@@ -42,7 +42,6 @@
 
 /* Service landing parity: /certifications/ mirrors the facility homepage
    header geometry and section-heading typography without changing chapter pages. */
-.certifications-home{background:var(--white)}
 .certifications-home-main{padding-block:var(--page-top-space) var(--space-16)}
 .certifications-home-intro{padding:var(--home-intro-top-space) 0 var(--space-8);border-bottom:1px solid var(--gray-200)}
 .certifications-home-intro h1{max-width:800px;word-break:keep-all;overflow-wrap:anywhere}

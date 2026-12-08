@@ -299,3 +299,16 @@
   border:0;
   border-radius:0;
 }
+
+/* Keep article and list text aligned with the surrounding headings. */
+.facility-article>article,
+.facility-article>.facility-section>.grid,
+.facility-feed{
+  margin-inline:calc(-1 * var(--space-6));
+  padding-inline:var(--space-6);
+  background:var(--white);
+}
+.facility-article>article{padding-block:var(--space-2) var(--space-6)}
+.facility-page .facility-card--lead,
+.facility-category-nav a,
+.facility-empty{background:var(--white)}
