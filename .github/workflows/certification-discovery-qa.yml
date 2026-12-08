@@ -5,6 +5,7 @@ on:
     paths:
       - 'src/**'
       - 'scripts/*certification*'
+      - 'scripts/qa-content-column.cjs'
       - '.github/workflows/certification-discovery-qa.yml'
 permissions:
   contents: read
@@ -44,6 +45,7 @@ jobs:
             sleep 1
           done
           node scripts/qa-certification-discovery.cjs
+          node scripts/qa-content-column.cjs
           node scripts/qa-learning-image-viewer.cjs
           node scripts/qa-chapter-reading-pilot.cjs
           node scripts/qa-chapter-paragraph-spacing.cjs
