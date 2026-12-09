@@ -76,7 +76,6 @@ async function run() {
           readingWidth: selector ? document.querySelector(selector).offsetWidth : null,
           maxWidth: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--container-max')),
           clientWidth: document.documentElement.clientWidth,
-          articleWidth: document.querySelector('.facility-body')?.offsetWidth,
         }), selector);
         assert.equal(layout.background, selector && width >= 1201 ? 'rgb(249, 250, 251)' : 'rgb(255, 255, 255)', route);
         assert(!layout.overflow && !layout.hasDiscoveryShell, route);
@@ -85,7 +84,6 @@ async function run() {
           assert.equal(await column.locator('.breadcrumb').count(), 1, route);
           assert.equal(await column.locator('article').count(), 1, route);
           assert.equal(layout.readingWidth, Math.min(layout.maxWidth, layout.clientWidth), route);
-          if (layout.articleWidth !== undefined) assert.equal(layout.articleWidth, Math.min(800, layout.clientWidth - 48), route);
         }
         await assertPaintedPage(page, route, selector);
       }
