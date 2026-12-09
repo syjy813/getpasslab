@@ -72,7 +72,8 @@ async function run() {
         const layout = await page.evaluate(selector => {
           const column = selector && document.querySelector(selector);
           const footer = document.querySelector('body > .footer');
-          const lastReadingBlock = document.querySelector('body > .footer-ad:not([hidden])') ?? column;
+          const footerAd = document.querySelector('body > .footer-ad:not([hidden])');
+          const lastReadingBlock = footerAd ?? column;
           const tokens = getComputedStyle(document.documentElement);
           return {
             background: getComputedStyle(document.body).backgroundColor,
@@ -82,6 +83,7 @@ async function run() {
             maxWidth: parseFloat(tokens.getPropertyValue('--container-max')),
             clientWidth: document.documentElement.clientWidth,
             footerMargin: parseFloat(getComputedStyle(footer).marginTop),
+            expectedFooterGap: footerAd ? parseFloat(tokens.getPropertyValue('--space-16')) : 0,
             footerGap: column ? footer.getBoundingClientRect().top - lastReadingBlock.getBoundingClientRect().bottom : null,
           };
         }, selector);
@@ -92,8 +94,8 @@ async function run() {
           assert.equal(await column.locator('.breadcrumb').count(), 1, route);
           assert.equal(await column.locator('article').count(), 1, route);
           assert.equal(layout.readingWidth, Math.min(layout.maxWidth, layout.clientWidth), route);
-          assert.equal(layout.footerMargin, 0, route);
-          assert(Math.abs(layout.footerGap) < 1, `${route}: reading layout meets the footer at ${width}px`);
+          assert.equal(layout.footerMargin, layout.expectedFooterGap, route);
+          assert(Math.abs(layout.footerGap - layout.expectedFooterGap) < 1, `${route}: footer clearance at ${width}px`);
         }
         await assertPaintedPage(page, route, selector);
       }

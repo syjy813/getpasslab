@@ -19,7 +19,7 @@ const sourceDeltas = {
   ],
   "src/styles/global.css": [
     [
-      "body:has(> .chapter-wrap, > .facility-main > .facility-article-layout) > .footer{margin-top:0}\n",
+      "body:has(> .chapter-wrap, > .facility-main > .facility-article-layout):not(:has(> .footer-ad:not([hidden]))) > .footer{margin-top:0}\n",
       "",
     ],
     [
