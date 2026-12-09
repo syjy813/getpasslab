@@ -339,6 +339,7 @@ dialog.q-layer::backdrop{background:rgba(25,31,40,.5)}
 
 /* ═══ Footer ═══ */
 .footer{background:var(--white);border-top:1px solid var(--gray-200);margin-top:var(--space-16)}
+body:has(> .chapter-wrap, > .facility-main > .facility-article-layout):not(:has(> .footer-ad:not([hidden]))) > .footer{margin-top:0}
 .footer-inner{max-width:var(--container-max);margin:0 auto;padding:var(--space-12) var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-8);justify-content:flex-start}
 @media(min-width:768px){.footer-inner{column-gap:var(--space-16);row-gap:var(--space-12)}}
 .footer-brand{font-weight:var(--fw-bold);font-size:18px;color:var(--gray-900)}
