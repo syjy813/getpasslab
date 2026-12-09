@@ -39,7 +39,7 @@ const {
 } = Astro.props;
 const pathname = Astro.url.pathname;
 const hasContentFooterAd = advertisingEnabled && !focusMode && (
-  pathname === withBase('/') || getFeaturedCertifications().some(cert =>
+  pathname === withBase('/certifications/') || getFeaturedCertifications().some(cert =>
     pathname.startsWith(withBase(`/${cert.slug}/`)) && !pathname.includes('/practice/')
   )
 );

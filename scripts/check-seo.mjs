@@ -87,7 +87,7 @@ for (const file of htmlFiles) {
     }
   }
 
-  if (url === `${SITE_ORIGIN}/`) {
+  if (url === `${SITE_ORIGIN}/facility-management/` && !robots.includes('noindex')) {
     const brandNames = ['GetPassLab', '겟패랩', '겟패스랩'];
     if (!title.includes(brandNames[0]) || !title.includes(brandNames[1])) errors.push(`${url}: 브랜드 title 누락`);
     if (!brandNames.every(name => description.includes(name))) errors.push(`${url}: 브랜드 description 누락`);
@@ -105,7 +105,7 @@ for (const file of htmlFiles) {
         new URL(website.url, SITE_ORIGIN).href !== `${SITE_ORIGIN}/`) {
       errors.push(`${url}: WebSite 브랜드 구조화 데이터 불일치`);
     }
-    if (canonical !== `${SITE_ORIGIN}/` || robots.includes('noindex')) errors.push(`${url}: 브랜드 홈 색인 설정 불일치`);
+    if (canonical !== url) errors.push(`${url}: 브랜드 홈 색인 설정 불일치`);
   }
 
   if (title && (title.length < 15 || title.length > 60)) warnings.push(`${url}: title 길이 ${title.length}자`);

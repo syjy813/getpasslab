@@ -102,7 +102,8 @@ export default defineConfig({
   redirects: permanentRedirects,
   integrations: [facilityAssets, omitQuestionImages, sitemap({
     filter: (page) =>
-      !['career', 'jobs', 'practice', 'qualifications'].some(category => page.endsWith(`/facility-management/${category}/`) && !publishedFacilityCategories.has(category))
+      new URL(page).pathname !== '/'
+      && !['career', 'jobs', 'practice', 'qualifications'].some(category => page.endsWith(`/facility-management/${category}/`) && !publishedFacilityCategories.has(category))
       &&       !(process.env.FACILITY_DRAFT_PREVIEW === '1' && page.includes('/facility-management/'))
       && !page.includes('/admin')
       && !page.includes('/fire-safety-manager-level2/practice/')

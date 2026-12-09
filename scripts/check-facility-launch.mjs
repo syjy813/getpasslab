@@ -47,16 +47,16 @@ const learningReleaseBlobs = {
   "src/content/chapters/computer-literacy/written/computer-basics/cpu-operations-control.md": "1d5aaf4d9ca15371be1b094dc2bc2906d31aa4df",
   "src/content/chapters/energy-management/thermal-equipment/boiler-types-construction.md": "c67d7f31c6f1fc89371ce59c3a371450fd1cf01a",
   "src/content/chapters/safety-management/safety-education-hours.md": "b1ebf2b339f7484391a210842d57c0babb5633ca",
-  "src/layouts/BaseLayout.astro": "3c4119f956f02782503321e6cd42a93c0c24093a",
+  "src/layouts/BaseLayout.astro": "5f12a6c2c05d35d263e16ab5c7ff904721cb4ce0",
   "src/layouts/ChapterLayout.astro": "3dcf7d5d9bef97e961aea49009917a7584c4c970", // 2026-12-09: reading share
   "src/pages/[cert]/[exam]/[subject]/[slug].astro": "4a1ec3a95454d1706d16441911a8d47aa40df77e",
   "src/pages/[cert]/[exam]/[subject]/index.astro": "23284f91dbf86a134932176fae603bc1c64ef01d",
   "src/pages/[cert]/[exam]/index.astro": "f65d7e97fd58d95e4b01d6802c6533e3aa2d76ed",
   "src/pages/[cert]/index.astro": "1b9fde42df998d3db3400824270f4a42ba8e5a53",
   "src/pages/about.astro": "40b3ee97d42b2b7eef46f4e329738edc306e4dd2",
-  "src/pages/certifications/index.astro": "92f25f7f54db8287733cb0f282e83fc557ac226e",
+  "src/pages/certifications/index.astro": "1e62b60bc1b0d9ae1f637683364528b58af09a1d",
   "src/pages/fire-safety-manager-level2/practice/index.astro": "b19cac99444a79423538f6dabd8c57107b8557d1",
-  "src/pages/index.astro": "36617dbeafefda5dfff8445118ec0e16cc897d85",
+  "src/pages/index.astro": "aa3e1c5151959cfcc03e4b831b2a14f334a4a0a4",
   "src/pages/practice-data/[cert].json.ts": "f1b0ba79b4e1fa9a6a7e5084ae23c109c8ae1008",
   "src/config/publicFeatures.ts": "48ff652f24263a36d9aa8b82ec5deda01801f500"
 };

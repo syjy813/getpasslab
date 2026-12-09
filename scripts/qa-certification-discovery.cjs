@@ -10,7 +10,8 @@ const samples=[
  ['computer-literacy','computer-basics','computer-classification'],
  ['fire-safety-manager-level2','fire-safety-practice','pump-test-piping-valves'],
 ];
-const routes=['/',...samples.flatMap(([c,s,ch])=>[`/${c}/`,`/${c}/written/`,`/${c}/written/${s}/`,`/${c}/written/${s}/${ch}/`]),'/industrial-safety/written/safety-management/'];
+const certHome='/certifications/';
+const routes=[certHome,...samples.flatMap(([c,s,ch])=>[`/${c}/`,`/${c}/written/`,`/${c}/written/${s}/`,`/${c}/written/${s}/${ch}/`]),'/industrial-safety/written/safety-management/'];
 const sizes=[{width:1440,height:900},{width:390,height:844},{width:320,height:700},{width:768,height:1024}];
 const report={commit:process.env.QA_COMMIT||null,device:'Headless Chromium viewport tests; no physical mobile or user PC claim',cases:[],errors:[]};
 const layout=()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,viewport:[innerWidth,innerHeight]});
@@ -27,6 +28,14 @@ let browser,activePage;
   const context=await browser.newContext({viewport:size});
   await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
   const page=await context.newPage();activePage=page;page.on('pageerror',e=>report.errors.push(String(e)));
+  await page.goto(base+'/');
+  await page.waitForURL(base+'/facility-management/');
+  assert.equal(await page.locator('h1').textContent(),'시설관리의 모든 것');
+  assert.equal(await page.locator('[data-service-link="facility"]').getAttribute('aria-current'),'page');
+  await page.locator('[data-service-link="certifications"]').click();
+  await page.waitForURL(base+certHome);
+  assert.equal(await page.locator('h1').textContent(),'자격증의 모든 것');
+  report.cases.push({route:'/',...size,scenario:'facility default and certification switch',result:'PASS'});
   for(const route of routes){
    assert.equal((await page.goto(base+route)).status(),200);await page.evaluate(()=>document.fonts.ready);
    const geometry=await page.evaluate(layout);assert(geometry.scroll<=geometry.client+1,route+' no document overflow');
@@ -79,10 +88,10 @@ let browser,activePage;
      await image.click();await page.locator('.learning-image-dialog[open]').waitFor({state:'visible'});await page.keyboard.press('Escape');assert(await image.evaluate(e=>e===document.activeElement));
     }
    }
-   if(route==='/'){
+   if(route===certHome){
     assert.equal(await page.locator('[data-home-ad]').count(),1);
     assert.equal(await page.locator('[data-home-ad] ins,[data-home-ad] script').count(),0,'preview never requests production ads');
-    const first=await page.locator('.certification-grid .card').first().boundingBox();assert(first.y<size.height*.75,'home exposes certification choice early');
+    const first=await page.locator('.certifications-home-section .grid .card').first().boundingBox();assert(first.y<size.height*.75,'home exposes certification choice early');
     await page.screenshot({path:`${out}/home-${size.width}.png`});
     await page.locator('.footer').screenshot({path:`${out}/footer-${size.width}.png`});
    }
@@ -134,7 +143,7 @@ let browser,activePage;
   await homeContext.addInitScript(()=>{document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{overflow-y:scroll;scrollbar-gutter:stable}::-webkit-scrollbar{width:15px;height:15px}';document.head.append(s);});});
   await homeContext.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname==='getpasslab.co.kr'){const response=await r.fetch({url:base+u.pathname+u.search});return r.fulfill({response});}if(u.hostname==='t1.kakaocdn.net'){await sdkGate;return r.fulfill({contentType:'application/javascript',body:sdk});}return r.abort();});
   const homePage=await homeContext.newPage();activePage=homePage;homePage.on('pageerror',e=>report.errors.push(String(e)));
-  await homePage.goto('https://getpasslab.co.kr/',{waitUntil:'domcontentloaded'});
+  await homePage.goto('https://getpasslab.co.kr'+certHome,{waitUntil:'domcontentloaded'});
   await homePage.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
   const before=await homePage.evaluate(homeSnapshot);releaseSDK();
   const expected=Number(width<768&&before.client>=320)+Number(before.client>=300);
@@ -150,18 +159,18 @@ let browser,activePage;
    assert.equal(row.mount.width,Number(config.width));assert.equal(row.mount.height,Number(config.height));
    assert(row.mount.x>=0&&row.mount.x+row.mount.width<=after.client,'whole fixed unit fits');
    assert(Math.abs(row.mount.x+row.mount.width/2-after.client/2)<1,'centered unit');
-   const boundary=await homePage.evaluate(slot=>{const element=document.querySelector(slot==='middle'?'[data-home-ad="middle"]':'[data-footer-ad]');const ad=element.getBoundingClientRect();const previous=document.querySelector(slot==='middle'?'.certification-grid':'.learning-steps').getBoundingClientRect();const next=document.querySelector(slot==='middle'?'.home-learning-method .section-heading':'.footer').getBoundingClientRect();return {previousGap:ad.top+parseFloat(getComputedStyle(element).paddingTop)-previous.bottom,nextGap:next.top-ad.bottom};},row.slot);
+   const boundary=await homePage.evaluate(slot=>{const element=document.querySelector(slot==='middle'?'[data-home-ad="middle"]':'[data-footer-ad]');const ad=element.getBoundingClientRect();const previous=document.querySelector(slot==='middle'?'.certifications-home-section .grid':'.learning-steps').getBoundingClientRect();const next=document.querySelector(slot==='middle'?'.home-learning-method .section-heading':'.footer').getBoundingClientRect();return {previousGap:ad.top+parseFloat(getComputedStyle(element).paddingTop)-previous.bottom,nextGap:next.top-ad.bottom};},row.slot);
    assert(boundary.previousGap>=24&&boundary.nextGap>=24,'advertisement separated from cards, text and footer');
    if(width===390||width===320)await homePage.locator(row.slot==='middle'?'[data-home-ad="middle"]':'[data-footer-ad]').screenshot({path:`${out}/home-ad-${row.slot}-${width}.png`});
   }
-  report.cases.push({route:'/',scenario:'home fixed units, delayed SDK and available width',width,before,after,result:'PASS'});
+  report.cases.push({route:certHome,scenario:'home fixed units, delayed SDK and available width',width,before,after,result:'PASS'});
   if(width===1440){
    await homePage.setViewportSize({width:390,height:844});await homePage.waitForFunction(()=>document.querySelectorAll('[data-home-ad] ins[data-qa-filled],[data-footer-ad] ins[data-qa-filled]').length===2);
    await homePage.setViewportSize({width:320,height:700});await homePage.waitForFunction(()=>document.querySelector('[data-home-ad="middle"]').hidden&&!document.querySelector('[data-footer-ad]').hidden);
    const narrow=await homePage.evaluate(homeSnapshot);assert(narrow.scroll<=narrow.client+1);
    await homePage.setViewportSize({width:390,height:844});await homePage.waitForFunction(()=>!document.querySelector('[data-home-ad="middle"]').hidden);
    const restored=await homePage.evaluate(homeSnapshot);for(const row of restored.slots){assert.equal(row.units.length,1);assert.equal(row.scripts,1);}
-   report.cases.push({route:'/',scenario:'home desktop→390→320→390; units restored without duplicate mounts',narrow,restored,result:'PASS'});
+   report.cases.push({route:certHome,scenario:'home desktop→390→320→390; units restored without duplicate mounts',narrow,restored,result:'PASS'});
   }
   await homeContext.close();
  }

@@ -118,7 +118,7 @@ let browser;
         report.cases.push({width,route,passed:true,questions:await badges.count(),imageButtons:await zoom.count()});
       }catch(e){report.errors.push(`${width} ${route}: ${e}`);report.cases.push({width,route,passed:false});await page.screenshot({path:out+`/failure-${width}-${route.split('/').at(-2)}.png`}).catch(()=>{});}
     }
-    for(const ordinary of ['/', '/computer-literacy/written/']){
+    for(const ordinary of ['/certifications/', '/computer-literacy/written/']){
       await page.goto(base+ordinary);
       assert.equal(await page.locator('.gnb-menu>summary').getAttribute('aria-label'),'자격증 선택');
       assert.equal(await page.locator('.gnb-chapter-dropdown').count(),0);
