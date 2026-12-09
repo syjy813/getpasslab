@@ -34,7 +34,10 @@ export function beforePendingRelease(file,bytes){
    'a7f9d49a76ae5ae6b485957cccd07b09b28bcf462c102462bf9eccf6c244efaf',
   ].includes(hash(bytes));
  const isArticleNavigation=file==='src/layouts/FacilityArticleLayout.astro'
-  && hash(bytes)==='60ae9cc52acb41f6666a9df29c2b7a87189333ef4acc5ec8b7ce6d99c9dc0787';
+  && [
+   '60ae9cc52acb41f6666a9df29c2b7a87189333ef4acc5ec8b7ce6d99c9dc0787',
+   'd042702c9bd4e72cc54c5f8ba3d98439fed7074d0f05179ac849c6fa11bf3b10', // 2026-12-09: align article layout with chapters
+  ].includes(hash(bytes));
  if(!isLearningHeader&&!isArticleNavigation)assert.equal(hash(bytes),row.sha256,file+': exact approved pending-release delta');
  const original=Buffer.from(row.before,'base64');
  assert.equal(hash(original),row.beforeSha256,file+': immutable predecessor');

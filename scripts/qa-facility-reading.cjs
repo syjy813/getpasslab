@@ -4,18 +4,48 @@ const { openFacilityToc } = require('./facility-toc-qa.cjs');
 
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const route = '/facility-management/intro/daegonggong/';
+const chapterRoute = '/computer-literacy/written/computer-basics/computer-classification/';
+
+async function measureLayout(page, sideSelector) {
+  return page.evaluate(sideSelector => {
+    const breadcrumb = document.querySelector('main .breadcrumb');
+    const breadcrumbStyle = getComputedStyle(breadcrumb);
+    const { x, y, width } = breadcrumb.getBoundingClientRect();
+    const { x: titleX, width: titleWidth } = document.querySelector('main h1').getBoundingClientRect();
+    const side = document.querySelector(sideSelector);
+    const sideBounds = side.getBoundingClientRect();
+    const divider = getComputedStyle(side, '::after');
+    const visible = getComputedStyle(side).display !== 'none';
+    return {
+      breadcrumb: { x, y, width, font: breadcrumbStyle.fontSize, gap: breadcrumbStyle.gap, color: breadcrumbStyle.color },
+      title: { x: titleX, width: titleWidth },
+      side: visible ? {
+        x: sideBounds.x, y: sideBounds.y, width: sideBounds.width,
+        divider: [divider.content, divider.right, divider.width, divider.backgroundColor, divider.top, divider.bottom],
+      } : null,
+    };
+  }, sideSelector);
+}
 
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.QA_CHROMIUM_EXECUTABLE || undefined });
   try {
-    const page = await browser.newPage();
-    await page.route('**/*', request => new URL(request.request().url()).origin === new URL(base).origin
+    const context = await browser.newContext();
+    await context.route('**/*', request => new URL(request.request().url()).origin === new URL(base).origin
       ? request.continue() : request.abort());
+    const page = await context.newPage();
+    const chapter = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(String(error)));
-    for (const width of [320, 390, 768, 1024, 1440, 1920]) {
+    for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width, height: 850 });
-      assert.equal((await page.goto(base + route)).status(), 200);
+      await chapter.setViewportSize({ width, height: 850 });
+      const [articleResponse, chapterResponse] = await Promise.all([page.goto(base + route), chapter.goto(base + chapterRoute)]);
+      assert.equal(articleResponse.status(), 200);
+      assert.equal(chapterResponse.status(), 200);
+      const facilityLayout = await measureLayout(page, '.facility-article-side');
+      const chapterLayout = await measureLayout(chapter, '.chapter-side');
+      assert.deepEqual(facilityLayout, chapterLayout, `Reading layout at ${width}px`);
       assert.equal(await page.locator('.facility-article header .card-label').count(), 0);
       assert.equal(await page.locator('.breadcrumb a[href="/facility-management/intro/"]').count(), 1);
       assert.equal(await page.locator('.facility-toc-sidebar').isVisible(), width >= 1024);
@@ -54,6 +84,8 @@ async function run() {
       if (width >= 1024) {
         const sidebar = await toc.boundingBox();
         assert(sidebar && sidebar.y >= 64 && sidebar.y < 110, 'desktop TOC remains pinned during reading');
+        const dividerY = await page.locator('.facility-article-side').evaluate(node => node.getBoundingClientRect().top);
+        assert(dividerY < sidebar.y, 'the divider stays attached to the article grid while the TOC is pinned');
         assert(await second.evaluate(link => link.getBoundingClientRect().right < document.querySelector('.facility-article > article').getBoundingClientRect().left));
       }
       await page.evaluate(() => {
@@ -64,7 +96,7 @@ async function run() {
       assert(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth));
       console.log(`Facility reading PASS at ${width}px`);
     }
-    for (const other of ['/facility-management/', '/facility-management/intro/', '/computer-literacy/written/computer-basics/computer-classification/']) {
+    for (const other of ['/facility-management/', '/facility-management/intro/', chapterRoute]) {
       assert.equal((await page.goto(base + other)).status(), 200);
       assert.equal(await page.locator('.facility-reading-progress, .facility-toc-sidebar').count(), 0, other);
     }
