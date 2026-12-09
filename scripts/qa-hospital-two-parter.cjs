@@ -1,3 +1,4 @@
+const { openFacilityToc } = require('./facility-toc-qa.cjs');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs');const assert=require('node:assert/strict');
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:4321';
@@ -20,7 +21,9 @@ const output='qa-results/hospital-two-parter';fs.mkdirSync(output,{recursive:tru
 
    assert(state.heads.length>=6&&state.heads.every(h=>h.color==='rgb(20, 92, 62)'&&Number(h.weight)>=700),'heading hierarchy');
    assert.equal(await page.locator('.facility-body a[href="'+row.other+'"]').count(),1,'counterpart link');if(row.checks)assert.equal(await page.locator('.facility-body .facility-story-grid .facility-card--text').count(),row.checks,'support/interview cards');
-   await page.locator('.facility-toc summary').click();const target=await page.locator('.facility-toc a').first().getAttribute('href');await page.locator('.facility-toc a').first().click();assert(decodeURIComponent(new URL(page.url()).hash)===decodeURIComponent(target));
+   const toc = await openFacilityToc(page);
+   const target = await toc.locator('a').first().getAttribute('href');
+   await toc.locator('a').first().click();assert(decodeURIComponent(new URL(page.url()).hash)===decodeURIComponent(target));
    await page.goto(base+row.route);assert.equal(await page.locator('.facility-body img').count(),0,'approved body hero removed');await page.screenshot({path:output+'/'+row.slug+'-'+width+'.png',fullPage:true});
    results.push({route:row.route,width,...state});
   } await context.close();

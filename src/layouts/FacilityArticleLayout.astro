@@ -12,6 +12,7 @@ interface Props { article: CollectionEntry<'facilityArticles'>; related: Collect
 const { article, related } = Astro.props;
 const { Content, headings } = await render(article);
 const sections = headings.filter(heading => heading.depth === 2 && heading.slug);
+const hasToc = sections.length >= 3;
 const data = article.data;
 // These approved series episodes keep research metadata out of the visible article.
 const showSourceList = !article.id.startsWith('hobyeongbaekma') && !article.id.startsWith('sasugoldae');
@@ -24,12 +25,21 @@ const structuredData = [
 ];
 ---
 <FacilityLayout title={`${data.title} | GetPassLab`} description={data.description} ogType="article" robots={data.status === 'draft' ? 'noindex, nofollow' : undefined} structuredData={data.status === 'draft' || import.meta.env.FACILITY_DRAFT_PREVIEW === '1' ? [] : structuredData}>
+  <div class="facility-reading-progress" aria-hidden="true"><span></span></div>
   <FacilityBreadcrumb items={[{ name: category.name, path: facilityCategoryPath(category.slug) }, { name: data.title }]} />
   <div class="facility-article">
+    {hasToc && <aside class="facility-toc-sidebar" data-facility-toc>
+      <nav aria-label="이 글의 목차">
+        <p class="facility-toc-title">이 글의 목차</p>
+        <ol>{sections.map(section => (
+          <li><a href={'#' + section.slug}>{section.text}</a></li>
+        ))}</ol>
+      </nav>
+    </aside>}
     <article>
-      <header>{data.status === 'draft' && <p>검토용 초안 · 공개 전 사실 및 이미지 검증 필요</p>}<a class="card-label" href={withBase(facilityCategoryPath(category.slug))}>{category.name}</a><h1>{data.title}</h1>{data.status === 'published' && <div class="facility-article-meta"><span>작성 <time datetime={data.publishedAt}>{data.publishedAt}</time></span>{data.updatedAt !== data.publishedAt && <span>수정 <time datetime={data.updatedAt}>{data.updatedAt}</time></span>}<span>자료 확인 <time datetime={data.reviewedAt}>{data.reviewedAt}</time></span></div>}</header>
+      <header>{data.status === 'draft' && <p>검토용 초안 · 공개 전 사실 및 이미지 검증 필요</p>}<h1>{data.title}</h1>{data.status === 'published' && <div class="facility-article-meta"><span>작성 <time datetime={data.publishedAt}>{data.publishedAt}</time></span>{data.updatedAt !== data.publishedAt && <span>수정 <time datetime={data.updatedAt}>{data.updatedAt}</time></span>}<span>자료 확인 <time datetime={data.reviewedAt}>{data.reviewedAt}</time></span></div>}</header>
       <section class="facility-summary" aria-labelledby="article-summary-title"><h2 id="article-summary-title">핵심 요약</h2><ul>{data.summary.map(item => <li>{item}</li>)}</ul></section>
-      {sections.length >= 3 && <details class="facility-toc">
+      {hasToc && <details class="facility-toc" data-facility-toc>
         <summary>이 글의 목차</summary>
         <nav aria-label="본문 소제목으로 이동"><ol>{sections.map(section => (
           <li><a href={'#' + section.slug}>{section.text}</a></li>
@@ -43,3 +53,143 @@ const structuredData = [
     <FacilityLearningLinks ids={data.certifications} />
   </div>
 </FacilityLayout>
+
+<script>
+  const article = document.querySelector<HTMLElement>('.facility-article > article');
+  const progress = document.querySelector<HTMLElement>('.facility-reading-progress');
+  const header = document.querySelector<HTMLElement>('.gnb');
+  if (article && progress && header) {
+    const headings = [...article.querySelectorAll<HTMLElement>('.facility-body h2[id]')];
+    const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-facility-toc] a')];
+    const headingOffset = parseFloat(getComputedStyle(article).getPropertyValue('--space-6'));
+    let frame = 0;
+    let current = '';
+
+    const update = () => {
+      frame = 0;
+      const headerBottom = header.getBoundingClientRect().bottom;
+      const bounds = article.getBoundingClientRect();
+      const distance = Math.max(1, bounds.height - (window.innerHeight - headerBottom));
+      const read = Math.min(1, Math.max(0, (headerBottom - bounds.top) / distance));
+      progress.style.setProperty('--reading-progress', String(read));
+      progress.style.setProperty('--reading-bar-top', `${headerBottom}px`);
+
+      const active = tocLinks.length
+        ? headings.findLast(heading => heading.getBoundingClientRect().top <= headerBottom + headingOffset + 1)?.id ?? ''
+        : '';
+      if (active === current) return;
+      current = active;
+      for (const link of tocLinks) {
+        if (active && link.getAttribute('href') === '#' + active) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    const observer = new ResizeObserver(schedule);
+    observer.observe(article);
+    observer.observe(header);
+    schedule();
+  }
+</script>
+
+<style is:global>
+  .facility-reading-progress {
+    position: fixed;
+    z-index: 49;
+    inset-inline: 0;
+    inset-block-start: var(--reading-bar-top, var(--gnb-h));
+    height: 3px;
+    pointer-events: none;
+  }
+
+  .facility-reading-progress > span {
+    display: block;
+    height: 100%;
+    background: var(--primary-600);
+    transform: scaleX(var(--reading-progress, 0));
+    transform-origin: left;
+  }
+
+  .facility-toc-sidebar {
+    display: none;
+  }
+
+  [data-facility-toc] a[aria-current="location"] {
+    color: var(--primary-700);
+    font-weight: var(--fw-semibold);
+  }
+
+  @media (min-width: 1024px) {
+    .facility-article:has(> .facility-toc-sidebar) {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 800px);
+      column-gap: var(--space-8);
+      align-items: start;
+      max-width: none;
+    }
+
+    .facility-article:has(> .facility-toc-sidebar) > :not(.facility-toc-sidebar) {
+      grid-column: 2;
+      min-width: 0;
+    }
+
+    .facility-article .facility-toc {
+      display: none;
+    }
+
+    .facility-toc-sidebar {
+      display: block;
+      grid-row: 1;
+      position: sticky;
+      top: calc(var(--gnb-h) + var(--space-6));
+      max-height: calc(100dvh - var(--gnb-h) - 2 * var(--space-6));
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      margin-block-start: var(--space-8);
+    }
+
+    .facility-toc-title {
+      margin: 0 0 var(--space-2);
+      color: var(--gray-600);
+      font-size: var(--fs-caption);
+      font-weight: var(--fw-semibold);
+    }
+
+    .facility-toc-sidebar ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .facility-toc-sidebar a {
+      display: block;
+      padding: var(--space-2) var(--space-3);
+      border-inline-start: 2px solid var(--gray-200);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: var(--fs-caption);
+      line-height: var(--lh-caption);
+      text-decoration: none;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .facility-toc-sidebar a:hover,
+    .facility-toc-sidebar a[aria-current="location"] {
+      background: var(--primary-50);
+      border-inline-start-color: var(--primary-600);
+    }
+
+    .facility-toc-sidebar a:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+</style>

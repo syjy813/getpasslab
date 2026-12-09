@@ -1,3 +1,4 @@
+const { openFacilityToc } = require('./facility-toc-qa.cjs');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
@@ -22,9 +23,9 @@ const output='qa-results/hotel-two-parter';fs.mkdirSync(output,{recursive:true})
 
     assert(state.heads.every(h=>h.color==='rgb(20, 92, 62)'&&Number(h.weight)>=700),'heading hierarchy');
     assert(state.dates.every(d=>d===row.publishedAt));
-    await page.locator('.facility-toc summary').click();
-    const target=await page.locator('.facility-toc a').first().getAttribute('href');
-    await page.locator('.facility-toc a').first().click();assert(decodeURIComponent(new URL(page.url()).hash)===decodeURIComponent(target));
+    const toc = await openFacilityToc(page);
+    const target = await toc.locator('a').first().getAttribute('href');
+    await toc.locator('a').first().click();assert(decodeURIComponent(new URL(page.url()).hash)===decodeURIComponent(target));
     await page.goto(base+row.route);assert.equal(await page.locator('.facility-body img').count(),0,'approved body hero removed');
     await page.screenshot({path:output+'/'+row.slug+'-'+width+'.png',fullPage:true});
     results.push({route:row.route,width,...state});
