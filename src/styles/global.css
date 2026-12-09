@@ -195,7 +195,7 @@ a{color:inherit}
   .chapter-side,.facility-article-side{display:block;position:relative}
   :is(.chapter-side,.facility-article-side)::after{content:'';position:absolute;inset-block:0;inset-inline-end:calc(-1 * var(--space-4));width:1px;background:var(--gray-200)}
 }
-.side-sticky{position:sticky;top:calc(var(--gnb-h) + var(--space-6))}
+.side-sticky{--reading-share-gap:var(--space-6);position:sticky;top:calc(var(--gnb-h) + var(--space-6))}
 .side-nav{display:flex;flex-direction:column;gap:2px;max-height:70vh;overflow-y:auto}
 .side-nav a{padding:8px 12px;border-radius:var(--radius-md);text-decoration:none;font-size:var(--fs-caption);color:var(--gray-800)}
 .side-nav a:hover{background:var(--gray-100)}
