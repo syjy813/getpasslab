@@ -13,7 +13,7 @@ const pages=[['industrial','/industrial-safety/written/mechanical/boiler-safety-
  if(await switcher.count()){const summary=switcher.locator('summary');await summary.press('Enter');assert(await switcher.locator('.subject-switcher-menu').isVisible());await summary.press('Escape');assert(!(await switcher.locator('.subject-switcher-menu').isVisible()));}
  if(name==='industrial'){
   const table=page.locator('article > h3#주요-장치와-기능 + table');assert.equal(await table.locator('tbody tr').count(),6);
-  const headings=await page.evaluate(()=>{const a=document.querySelector('article');let h=a.querySelector('#핵심-개념'),e=a.querySelector('#시험-포인트');return {normal:getComputedStyle(h).backgroundColor,exam:getComputedStyle(e).backgroundColor};});assert.equal(headings.normal,'rgba(0, 0, 0, 0)');assert.notEqual(headings.exam,'rgba(0, 0, 0, 0)');
+  const headings=await page.evaluate(()=>{const a=document.querySelector('article');let h=a.querySelector('#핵심-개념'),e=a.querySelector('#시험-포인트');return {normal:getComputedStyle(h).backgroundColor,exam:getComputedStyle(e).backgroundColor};});assert.equal(headings.normal,'rgb(239, 246, 255)');assert.equal(headings.exam,'rgb(239, 246, 255)');
   if(width<640){const widths=await table.locator('thead th').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().width));assert(widths[2]>widths[1]&&widths[1]>widths[0],JSON.stringify(widths));}
   await table.scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/reading-pilot-table-${width}.png`});
  }else{

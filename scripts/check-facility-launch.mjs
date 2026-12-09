@@ -48,7 +48,7 @@ const learningReleaseBlobs = {
   "src/content/chapters/energy-management/thermal-equipment/boiler-types-construction.md": "c67d7f31c6f1fc89371ce59c3a371450fd1cf01a",
   "src/content/chapters/safety-management/safety-education-hours.md": "b1ebf2b339f7484391a210842d57c0babb5633ca",
   "src/layouts/BaseLayout.astro": "3c4119f956f02782503321e6cd42a93c0c24093a",
-  "src/layouts/ChapterLayout.astro": "3a14b039d077e658c147bdc2ab9f551ebe8c3cf8",
+  "src/layouts/ChapterLayout.astro": "51d437b25ac56cb6566505bfc99dc6e9d5db2d8e", // 2026-12-08: visible header summary removed
   "src/pages/[cert]/[exam]/[subject]/[slug].astro": "4a1ec3a95454d1706d16441911a8d47aa40df77e",
   "src/pages/[cert]/[exam]/[subject]/index.astro": "23284f91dbf86a134932176fae603bc1c64ef01d",
   "src/pages/[cert]/[exam]/index.astro": "f65d7e97fd58d95e4b01d6802c6533e3aa2d76ed",
@@ -167,12 +167,17 @@ const newlyPublishedContent = new Set([
   'dist/facility-management/career/facility-career-start/index.html',
 ]);
 for (const path of newlyPublishedContent) assert(fs.existsSync(path), path + ': new approved content route exists');
+const cavitationAsset="public/images/energy-management/boiler-feed-pump-cavitation-v2.webp";
+if(fs.existsSync(cavitationAsset)){
+  assert.equal(hash(fs.readFileSync(cavitationAsset)), '9927a6bcebd898245b8589d6287b79f4812b28cef94e9a747891bd23b906b54c', 'reviewed cavitation WebP bytes');
+  assert.equal(hash(fs.readFileSync(cavitationAsset.replace(/^public\//,'dist/'))), '9927a6bcebd898245b8589d6287b79f4812b28cef94e9a747891bd23b906b54c', 'built cavitation WebP bytes');
+}
 const files = [
   ...walk('src'),
   ...walk('public'),
   ...walk('dist').filter(file => /\.(html|xml)$/.test(file)),
 // Daily GA4 snapshots are validated by their dedicated analytics workflow, not UI fingerprints.
-].filter(file => file !== 'src/config/publicFeatures.ts' && !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
+].filter(file => file !== cavitationAsset && file !== 'src/config/publicFeatures.ts' && !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
 assert.deepEqual(files, Object.keys(facilityReview.current).filter(file => !facilityIAFiles.has(file)).sort(), 'same non-IA source and public URL inventory');
 const reviewedEditorialPaths = [];
 let generated = 0;
@@ -204,6 +209,17 @@ const martCovers="  'hobyeongbaekma-mart-despair': '/images/facility-series/ep4-
       assert.equal(current.split("const coverSize = article.id.startsWith('hobyeongbaekma') ? [1440, 1080] : article.id === 'first-job' ? [1447, 1087] : [1448, 1086];").length,2,file + ': series cover size rule');
       const historical=Buffer.from(current.replace(departmentStoreCovers,'').replace(martCovers,'').replace(hospitalCovers,'').replace(hospitalExtraCover,'').replace("const coverSize = article.id.startsWith('hobyeongbaekma') ? [1440, 1080] : article.id === 'first-job' ? [1447, 1087] : [1448, 1086];","const coverSize = ['hobyeongbaekma', 'hobyeongbaekma-hotel-despair', 'hobyeongbaekma-hotel-hope'].includes(article.id) ? [1440, 1080] : article.id === 'first-job' ? [1447, 1087] : [1448, 1086];"));
       assert.equal(gitBlob(historical), editorialBlobs[file], file + ': approved card baseline with hospital and department-store cover extensions');
+    } else if (file === 'src/styles/global.css') {
+      // Preserve the pinned previous CSS and allow only removal of the two heading exceptions.
+      const removed = "/* Keep recurring explanatory headings quiet while retaining exam and navigation emphasis. */\n.chapter-page article>h2:is(#핵심-개념,#절차-및-판별-기준){background:transparent;padding-left:calc(10px + var(--space-2));padding-right:0}\n.chapter-page article>h2:is(#핵심-개념,#절차-및-판별-기준)::before{left:0}\n";
+      const current = bytes.toString('utf8');
+      // The exact predecessor must be reconstructible; unrelated edits still fail.
+      if (gitBlob(bytes) !== editorialBlobs[file]) {
+        const marker = ".chapter-page article h2::before{position:absolute;left:var(--space-4);top:calc(var(--space-3) + .1em)}\n";
+        assert.equal(current.split(marker).length, 2, file + ': exact heading marker rule');
+        assert(!current.includes(removed), file + ': removed heading exception');
+        assert.equal(gitBlob(Buffer.from(current.replace(marker, marker + removed))), editorialBlobs[file], file + ': only approved H2 exception removal');
+      }
     } else if (approvedSeoBreadcrumbs.has(file)) {
       let historical = bytes.toString('utf8');
       for (const [current, original] of approvedSeoBreadcrumbs.get(file)) {
