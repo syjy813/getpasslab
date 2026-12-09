@@ -48,7 +48,7 @@ const learningReleaseBlobs = {
   "src/content/chapters/energy-management/thermal-equipment/boiler-types-construction.md": "c67d7f31c6f1fc89371ce59c3a371450fd1cf01a",
   "src/content/chapters/safety-management/safety-education-hours.md": "b1ebf2b339f7484391a210842d57c0babb5633ca",
   "src/layouts/BaseLayout.astro": "3c4119f956f02782503321e6cd42a93c0c24093a",
-  "src/layouts/ChapterLayout.astro": "51d437b25ac56cb6566505bfc99dc6e9d5db2d8e", // 2026-12-08: visible header summary removed
+  "src/layouts/ChapterLayout.astro": "3dcf7d5d9bef97e961aea49009917a7584c4c970", // 2026-12-09: reading share
   "src/pages/[cert]/[exam]/[subject]/[slug].astro": "4a1ec3a95454d1706d16441911a8d47aa40df77e",
   "src/pages/[cert]/[exam]/[subject]/index.astro": "23284f91dbf86a134932176fae603bc1c64ef01d",
   "src/pages/[cert]/[exam]/index.astro": "f65d7e97fd58d95e4b01d6802c6533e3aa2d76ed",
@@ -172,12 +172,16 @@ if(fs.existsSync(cavitationAsset)){
   assert.equal(hash(fs.readFileSync(cavitationAsset)), '9927a6bcebd898245b8589d6287b79f4812b28cef94e9a747891bd23b906b54c', 'reviewed cavitation WebP bytes');
   assert.equal(hash(fs.readFileSync(cavitationAsset.replace(/^public\//,'dist/'))), '9927a6bcebd898245b8589d6287b79f4812b28cef94e9a747891bd23b906b54c', 'built cavitation WebP bytes');
 }
+const readingShare = 'src/components/ReadingShare.astro';
+if (fs.existsSync(readingShare)) {
+  assert.equal(hash(fs.readFileSync(readingShare)), '7624861a6d93b2ae525cd4c29b11c70c4d751e890a14cc56bd03d98c3a341cc4', 'reviewed reading share component');
+}
 const files = [
   ...walk('src'),
   ...walk('public'),
   ...walk('dist').filter(file => /\.(html|xml)$/.test(file)),
 // Daily GA4 snapshots are validated by their dedicated analytics workflow, not UI fingerprints.
-].filter(file => file !== cavitationAsset && file !== 'src/config/publicFeatures.ts' && !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
+].filter(file => file !== cavitationAsset && file !== readingShare && file !== 'src/config/publicFeatures.ts' && !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
 assert.deepEqual(files, Object.keys(facilityReview.current).filter(file => !facilityIAFiles.has(file)).sort(), 'same non-IA source and public URL inventory');
 const reviewedEditorialPaths = [];
 let generated = 0;

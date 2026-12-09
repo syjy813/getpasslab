@@ -5,6 +5,7 @@ import FacilityLayout from './FacilityLayout.astro';
 import FacilityBreadcrumb from '../components/FacilityBreadcrumb.astro';
 import FacilityCard from '../components/FacilityCard.astro';
 import FacilityLearningLinks from '../components/FacilityLearningLinks.astro';
+import ReadingShare from '../components/ReadingShare.astro';
 import { facilityNavigationCategory, facilityCategoryPath, facilityArticlePath } from '../config/facility';
 import { withBase } from '../config/url';
 import { SITE } from '../config/site';
@@ -14,6 +15,7 @@ const { Content, headings } = await render(article);
 const sections = headings.filter(heading => heading.depth === 2 && heading.slug);
 const hasToc = sections.length >= 3;
 const data = article.data;
+const canShare = data.status === 'published' && import.meta.env.FACILITY_DRAFT_PREVIEW !== '1';
 // These approved series episodes keep research metadata out of the visible article.
 const showSourceList = !article.id.startsWith('hobyeongbaekma') && !article.id.startsWith('sasugoldae');
 const category = facilityNavigationCategory(article);
@@ -28,17 +30,23 @@ const structuredData = [
   <div class="facility-reading-progress" aria-hidden="true"><span></span></div>
   <div class="facility-article-layout">
     {hasToc && <aside class="facility-article-side">
-      <nav class="side-sticky facility-toc-sidebar" data-facility-toc aria-label="이 글의 목차">
-        <p class="facility-toc-title">이 글의 목차</p>
-        <ol>{sections.map(section => (
-          <li><a href={'#' + section.slug}>{section.text}</a></li>
-        ))}</ol>
-      </nav>
+      <div class="side-sticky">
+        <nav class="facility-toc-sidebar" data-facility-toc aria-label="이 글의 목차">
+          <p class="facility-toc-title">이 글의 목차</p>
+          <ol>{sections.map(section => (
+            <li><a href={'#' + section.slug}>{section.text}</a></li>
+          ))}</ol>
+        </nav>
+        {canShare && <ReadingShare title={data.title} placement="sidebar" />}
+      </div>
     </aside>}
     <div class="facility-article">
       <FacilityBreadcrumb items={[{ name: category.name, path: facilityCategoryPath(category.slug) }, { name: data.title }]} />
       <article>
-        <header>{data.status === 'draft' && <p>검토용 초안 · 공개 전 사실 및 이미지 검증 필요</p>}<h1>{data.title}</h1>{data.status === 'published' && <div class="facility-article-meta"><span>작성 <time datetime={data.publishedAt}>{data.publishedAt}</time></span>{data.updatedAt !== data.publishedAt && <span>수정 <time datetime={data.updatedAt}>{data.updatedAt}</time></span>}<span>자료 확인 <time datetime={data.reviewedAt}>{data.reviewedAt}</time></span></div>}</header>
+        <header>{data.status === 'draft' && <p>검토용 초안 · 공개 전 사실 및 이미지 검증 필요</p>}<div class="reading-title-row">
+          <h1>{data.title}</h1>
+          {canShare && <ReadingShare title={data.title} placement={hasToc ? 'mobile' : 'inline'} />}
+        </div>{data.status === 'published' && <div class="facility-article-meta"><span>작성 <time datetime={data.publishedAt}>{data.publishedAt}</time></span>{data.updatedAt !== data.publishedAt && <span>수정 <time datetime={data.updatedAt}>{data.updatedAt}</time></span>}<span>자료 확인 <time datetime={data.reviewedAt}>{data.reviewedAt}</time></span></div>}</header>
         <section class="facility-summary" aria-labelledby="article-summary-title"><h2 id="article-summary-title">핵심 요약</h2><ul>{data.summary.map(item => <li>{item}</li>)}</ul></section>
         {hasToc && <details class="facility-toc" data-facility-toc>
           <summary>이 글의 목차</summary>
@@ -135,6 +143,10 @@ const structuredData = [
       max-height: calc(100dvh - var(--gnb-h) - 2 * var(--space-6));
       overflow-y: auto;
       overscroll-behavior-y: contain;
+    }
+
+    .facility-toc-sidebar:has(+ [data-reading-share]) {
+      max-height: calc(100dvh - var(--gnb-h) - 2 * var(--space-6) - var(--touch-target-size) - var(--space-4));
     }
 
     .facility-toc-title {

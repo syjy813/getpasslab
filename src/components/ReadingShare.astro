@@ -1,0 +1,204 @@
+---
+interface Props {
+  title: string;
+  placement: 'sidebar' | 'mobile' | 'inline';
+}
+const { title, placement } = Astro.props;
+---
+<div class:list={['reading-share', `reading-share--${placement}`]} data-reading-share data-title={title}>
+  <button type="button" class="share-trigger" aria-label="공유하기" title="공유하기" hidden>
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m8.5 10.5 7-4m-7 7 7 4" />
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="18" cy="5" r="2.5" />
+      <circle cx="18" cy="19" r="2.5" />
+    </svg>
+    <span>공유</span>
+  </button>
+  <span class="share-status" role="status"></span>
+  <dialog class="share-dialog" aria-label="공유 링크">
+    <label>
+      <span>공유 링크</span>
+      <input type="text" readonly autofocus />
+    </label>
+    <form method="dialog"><button type="submit">닫기</button></form>
+  </dialog>
+</div>
+
+<script>
+  const canonicalUrl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+
+  if (canonicalUrl) {
+    for (const share of document.querySelectorAll<HTMLElement>('[data-reading-share]')) {
+      const trigger = share.querySelector<HTMLButtonElement>('.share-trigger');
+      const status = share.querySelector<HTMLElement>('.share-status');
+      const dialog = share.querySelector<HTMLDialogElement>('dialog');
+      const input = dialog?.querySelector('input');
+      if (!trigger || !status || !dialog || !input) continue;
+
+      trigger.hidden = false;
+      let feedbackTimer = 0;
+      trigger.addEventListener('click', async () => {
+        if (trigger.getAttribute('aria-busy') === 'true') return;
+        trigger.setAttribute('aria-busy', 'true');
+        window.clearTimeout(feedbackTimer);
+        status.textContent = '';
+
+        try {
+          if (typeof navigator.share === 'function') {
+            try {
+              await navigator.share({ title: share.dataset.title, url: canonicalUrl });
+              return;
+            } catch (error) {
+              if (error instanceof DOMException && error.name === 'AbortError') return;
+            }
+          }
+
+          if (navigator.clipboard) {
+            try {
+              await navigator.clipboard.writeText(canonicalUrl);
+              status.textContent = '링크를 복사했어요';
+              feedbackTimer = window.setTimeout(() => { status.textContent = ''; }, 3200);
+              return;
+            } catch {
+              // The browser can block clipboard access.
+            }
+          }
+
+          input.value = canonicalUrl;
+          dialog.showModal();
+          input.select();
+        } finally {
+          trigger.removeAttribute('aria-busy');
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  :global(.reading-title-row) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  :global(.reading-title-row > h1) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .reading-share {
+    position: relative;
+  }
+
+  .reading-share--sidebar {
+    display: none;
+  }
+
+  .share-trigger:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: var(--touch-target-size);
+    min-height: var(--touch-target-size);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    color: var(--gray-600);
+    font: var(--fw-semibold) var(--fs-caption)/var(--lh-caption) var(--font-sans);
+    cursor: pointer;
+  }
+
+  .share-trigger:hover {
+    color: var(--primary-700);
+    background: var(--primary-50);
+  }
+
+  :is(.share-trigger, .share-dialog button, .share-dialog input):focus-visible {
+    outline: 2px solid var(--primary-600);
+    outline-offset: 2px;
+  }
+
+  .share-status {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: calc(100% + var(--space-1));
+    inset-inline-end: 0;
+    width: max-content;
+    color: var(--white);
+    font-size: var(--fs-caption);
+  }
+
+  .share-status:not(:empty) {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--gray-900);
+  }
+
+  .share-dialog {
+    width: min(calc(100% - var(--space-8)), 26rem);
+    padding: var(--space-6);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    color: var(--gray-900);
+    background: var(--white);
+  }
+
+  .share-dialog label {
+    display: grid;
+    gap: var(--space-2);
+    font-weight: var(--fw-semibold);
+  }
+
+  .share-dialog input {
+    width: 100%;
+    padding: var(--space-2);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-weight: var(--fw-regular);
+  }
+
+  .share-dialog form {
+    margin-top: var(--space-4);
+    text-align: end;
+  }
+
+  .share-dialog button {
+    min-width: var(--touch-target-size);
+    min-height: var(--touch-target-size);
+    padding-inline: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--primary-50);
+    color: var(--primary-700);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  @media (max-width: 1023px) {
+    .share-trigger span {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .reading-share--mobile {
+      display: none;
+    }
+
+    .reading-share--sidebar {
+      display: block;
+      width: fit-content;
+      margin-top: var(--space-4);
+    }
+
+    .reading-share--sidebar .share-status {
+      inset-block-start: var(--space-2);
+      inset-inline: calc(100% + var(--space-2)) auto;
+    }
+  }
+</style>

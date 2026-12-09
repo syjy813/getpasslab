@@ -5,20 +5,23 @@ const { openFacilityToc } = require('./facility-toc-qa.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const route = '/facility-management/intro/daegonggong/';
 const chapterRoute = '/computer-literacy/written/computer-basics/computer-classification/';
+const isPrivatePreview = process.env.QA_FACILITY_PREVIEW === '1';
 
 async function measureLayout(page, sideSelector) {
   return page.evaluate(sideSelector => {
     const breadcrumb = document.querySelector('main .breadcrumb');
     const breadcrumbStyle = getComputedStyle(breadcrumb);
     const { x, y, width } = breadcrumb.getBoundingClientRect();
-    const { x: titleX, width: titleWidth } = document.querySelector('main h1').getBoundingClientRect();
+    const title = document.querySelector('main .reading-title-row');
+    const { x: titleX } = title.querySelector('h1').getBoundingClientRect();
+    const { width: titleRowWidth } = title.getBoundingClientRect();
     const side = document.querySelector(sideSelector);
     const sideBounds = side.getBoundingClientRect();
     const divider = getComputedStyle(side, '::after');
     const visible = getComputedStyle(side).display !== 'none';
     return {
       breadcrumb: { x, y, width, font: breadcrumbStyle.fontSize, gap: breadcrumbStyle.gap, color: breadcrumbStyle.color },
-      title: { x: titleX, width: titleWidth },
+      titleRow: { x: titleX, width: titleRowWidth },
       side: visible ? {
         x: sideBounds.x, y: sideBounds.y, width: sideBounds.width,
         divider: [divider.content, divider.right, divider.width, divider.backgroundColor, divider.top, divider.bottom],
@@ -46,6 +49,9 @@ async function run() {
       const facilityLayout = await measureLayout(page, '.facility-article-side');
       const chapterLayout = await measureLayout(chapter, '.chapter-side');
       assert.deepEqual(facilityLayout, chapterLayout, `Reading layout at ${width}px`);
+      const share = page.getByRole('button', { name: '공유하기', exact: true });
+      if (!isPrivatePreview) await share.waitFor();
+      assert.equal(await share.count(), isPrivatePreview ? 0 : 1);
       assert.equal(await page.locator('.facility-article header .card-label').count(), 0);
       assert.equal(await page.locator('.breadcrumb a[href="/facility-management/intro/"]').count(), 1);
       assert.equal(await page.locator('.facility-toc-sidebar').isVisible(), width >= 1024);
