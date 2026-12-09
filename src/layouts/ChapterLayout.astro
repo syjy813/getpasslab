@@ -11,6 +11,7 @@ import {
 } from '../config/certifications';
 import { withBase } from '../config/url';
 import ChapterBadges from '../components/ChapterBadges.astro';
+import ReadingShare from '../components/ReadingShare.astro';
 import InstantQuestionPractice from '../components/InstantQuestionPractice.astro';
 import type { ChapterBadge } from '../utils/chapterBadges';
 import { SITE } from '../config/site';
@@ -168,6 +169,7 @@ const structuredData = [
             </>
           ))}
         </nav>
+        <ReadingShare title={title} placement="sidebar" />
       </div>
     </aside>
     <main style="min-width:0">
@@ -209,7 +211,10 @@ const structuredData = [
         <span class="current">{title}</span>
       </nav>
       <ChapterBadges badges={badges} class="chapter-title-badges" />
-      <h1 class="gpl-display" style={`margin-bottom:var(--space-${examFrequency ? 3 : 6})`}>{title}</h1>
+      <div class="reading-title-row">
+        <h1 class="gpl-display" style={`margin-bottom:var(--space-${examFrequency ? 3 : 6})`}>{title}</h1>
+        <ReadingShare title={title} placement="mobile" />
+      </div>
       {examFrequency && (
         <p class="gpl-body chapter-exam-frequency">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -427,6 +432,10 @@ const structuredData = [
 </BaseLayout>
 
 <style is:global>
+  .chapter-side .side-nav {
+    max-height: min(70vh, calc(100dvh - var(--gnb-h) - var(--space-12) - var(--space-8) - var(--touch-target-size)));
+  }
+
   .chapter-exam-frequency {
     display: flex;
     align-items: flex-start;

@@ -32,11 +32,13 @@ export function beforePendingRelease(file,bytes){
    '05804f44cb6f87ca732410ff22b5d14b248c9837d0487ab540f3e315352a8427',
    // 2026-12-08: remove only visible chapter header summary; retain SEO metadata.
    'a7f9d49a76ae5ae6b485957cccd07b09b28bcf462c102462bf9eccf6c244efaf',
+   '1c46b515e455f3b6122345fe612259b93cfb8870869c7a5948a695210589f026', // 2026-12-09: add reading share
   ].includes(hash(bytes));
  const isArticleNavigation=file==='src/layouts/FacilityArticleLayout.astro'
   && [
    '60ae9cc52acb41f6666a9df29c2b7a87189333ef4acc5ec8b7ce6d99c9dc0787',
    'd042702c9bd4e72cc54c5f8ba3d98439fed7074d0f05179ac849c6fa11bf3b10', // 2026-12-09: align article layout with chapters
+   '71300bb75900705b356710f6a81ec70b0402c4aa1ab651a6ad5d6a2e7763217d', // 2026-12-09: add reading share
   ].includes(hash(bytes));
  if(!isLearningHeader&&!isArticleNavigation)assert.equal(hash(bytes),row.sha256,file+': exact approved pending-release delta');
  const original=Buffer.from(row.before,'base64');
