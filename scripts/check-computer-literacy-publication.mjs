@@ -54,8 +54,8 @@ for (const [chapter, ids] of Object.entries(expected)) {
 assert.equal(questionCount, 14);
 assert.equal(imageCount, 8);
 assert.equal(supportingCount, 3);
-const homepage = await readFile(path.join(root, 'index.html'), 'utf8');
-assert(homepage.includes(`${scope}/`));
+const certificationsHome = await readFile(path.join(root, 'certifications', 'index.html'), 'utf8');
+assert(certificationsHome.includes(`href="${scope}/"`), 'certification home links to computer literacy');
 for (const subject of ['computer-basics', 'spreadsheets']) {
   const files = await readdir(path.join(root, scope, subject));
   const expectedCount = subject === 'computer-basics' ? 153 : 10;

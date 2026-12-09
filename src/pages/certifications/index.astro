@@ -1,11 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { advertisingEnabled } from '../../config/publicFeatures';
 import { getFeaturedCertifications, getCertificationEntryPath } from '../../config/certifications';
+import { facilityArticlePath } from '../../config/facility';
 import { withBase } from '../../config/url';
 
 const certifications = getFeaturedCertifications();
 const chapters = await getCollection('chapters', chapter => chapter.data.status === '완료');
+const facilityArticles = await getCollection('facilityArticles', article => article.data.status === 'published');
+const recommendedFacilityArticles = [
+  'facility-utility-factory-maintenance',
+  'refrigeration-safety-manager',
+  'first-job',
+].flatMap(id => facilityArticles.filter(article => article.id === id));
 ---
 <BaseLayout title="자격증의 모든 것 — 핵심 이론·출제 경향 | GetPassLab" description="산업안전기사, 에너지관리기능사, 컴퓨터활용능력 2급, 소방안전관리자 2급의 핵심 이론과 학습 그림을 보며 시험에 필요한 개념을 익히세요." bodyClass="certifications-home">
   <main class="container certifications-home-main">
@@ -29,6 +37,99 @@ const chapters = await getCollection('chapters', chapter => chapter.data.status 
           </a>
         ))}
       </div>
+      {advertisingEnabled && <aside class="home-ad" data-home-ad="middle" data-unit="DAN-WuLZW6NARBuA5jnA" data-width="320" data-height="100" style="--home-ad-width:320px;--home-ad-height:100px" aria-label="광고" hidden>
+        <span class="home-ad-label">광고</span>
+        <div class="home-ad-mount" data-home-ad-mount></div>
+      </aside>}
     </section>
+
+    <section class="section home-learning-method">
+      <div class="section-heading">
+        <h2 class="gpl-h1">겟패랩(GetPassLab) 학습 방식</h2>
+        <p class="gpl-body">핵심 개념부터 익히고, 시험에서 어떤 기준을 구분해야 하는지 확인합니다.</p>
+      </div>
+      <ol class="learning-steps">
+        <li>
+          <span class="learning-step-number">1</span>
+          <div>
+            <strong>학습 순서 선택</strong>
+            <p>준비하는 자격증과 과목을 선택해 공개 챕터를 살펴봅니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="learning-step-number">2</span>
+          <div>
+            <strong>개념 학습</strong>
+            <p>정의·공식·단위·조건과 오답 판별 기준을 챕터별로 익힙니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="learning-step-number">3</span>
+          <div>
+            <strong>출제 포인트 확인</strong>
+            <p>기출과 연결된 챕터에서 수록 시험의 출제 빈도와 주요 유형을 확인합니다.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    {recommendedFacilityArticles.length > 0 && (
+      <section class="section" aria-labelledby="facility-guides-title">
+        <div class="section-heading">
+          <h2 class="gpl-h1" id="facility-guides-title">자격증을 어디에 쓸 수 있나요?</h2>
+        </div>
+        <div class="grid grid-3">
+          {recommendedFacilityArticles.map(article => (
+            <a class="card" href={withBase(facilityArticlePath(article))}>
+              <h3 class="card-title">{article.data.title}</h3>
+              <p class="card-description">{article.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </main>
+  {advertisingEnabled && <script is:inline>
+    (() => {
+      const mobile = window.matchMedia('(max-width:767px)');
+      const placements = [...document.querySelectorAll('[data-home-ad]')];
+      const update = () => placements.forEach(placement => {
+        const width = Number(placement.dataset.width);
+        const available = Math.min(document.documentElement.clientWidth, placement.parentElement.clientWidth);
+        const visible = mobile.matches && available >= width;
+        placement.hidden = !visible;
+        if (!visible || placement.dataset.homeAdReady) return;
+        const mount = placement.querySelector('[data-home-ad-mount]');
+        if (!mount) return;
+        if (window.location.hostname !== 'getpasslab.co.kr') {
+          placement.dataset.homeAdReady = 'preview';
+          return;
+        }
+        placement.dataset.homeAdReady = 'true';
+        const ad = document.createElement('ins');
+        ad.className = 'kakao_ad_area';
+        ad.style.display = 'none';
+        ad.dataset.adUnit = placement.dataset.unit;
+        ad.dataset.adWidth = placement.dataset.width;
+        ad.dataset.adHeight = placement.dataset.height;
+        mount.appendChild(ad);
+        const sdk = document.createElement('script');
+        sdk.type = 'text/javascript';
+        sdk.src = '//t1.kakaocdn.net/kas/static/ba.min.js';
+        sdk.async = true;
+        mount.appendChild(sdk);
+      });
+      update();
+      mobile.addEventListener('change', update);
+      new ResizeObserver(update).observe(document.documentElement);
+    })();
+  </script>}
 </BaseLayout>
+
+<style>
+  .home-ad{box-sizing:border-box;display:flex;width:calc(100% + 48px);margin:var(--space-8) -24px 0;flex-direction:column;align-items:center}
+  .home-ad[hidden]{display:none}
+  .home-ad-label{margin-bottom:var(--space-2);font-size:var(--fs-label);line-height:1;color:var(--gray-600)}
+  .home-ad-mount{width:var(--home-ad-width);height:var(--home-ad-height);flex:none}
+  @media(min-width:768px){.home-ad{display:none}}
+</style>

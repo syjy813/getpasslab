@@ -35,7 +35,9 @@ let browser;
    report.cases.push({width,route,case:'all-certification listing layout and GNB',passed:true});
   }
   for(const route of ['/','/privacy/','/computer-literacy/','/fire-safety-manager-level2/practice/']){
-   await page.goto(base+route);assert.equal(await page.locator('[data-mobile-top-ad]').count(),0,'unrequested page unchanged');
+   await page.goto(base+route);
+   if(route==='/') await page.waitForURL(base+'/facility-management/');
+   assert.equal(await page.locator('[data-mobile-top-ad]').count(),0,'no chapter ad on this page');
   }
   await context.close();
  }
