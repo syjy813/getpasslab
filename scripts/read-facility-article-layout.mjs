@@ -19,6 +19,10 @@ const sourceDeltas = {
   ],
   "src/styles/global.css": [
     [
+      "body:has(> .chapter-wrap, > .facility-main > .facility-article-layout) > .footer{margin-top:0}\n",
+      "",
+    ],
+    [
       "  body:has(> .chapter-wrap, > .facility-main > .facility-article-layout){background:var(--gray-50)}\n",
       "  body:has(> .chapter-wrap, > .facility-main > .facility-article){background:var(--gray-50)}\n",
     ],

@@ -69,14 +69,22 @@ async function run() {
       await page.setViewportSize({ width, height: 900 });
       for (const [route, selector] of routes) {
         assert.equal((await page.goto(base + route)).status(), 200);
-        const layout = await page.evaluate(selector => ({
-          background: getComputedStyle(document.body).backgroundColor,
-          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-          hasDiscoveryShell: !!document.querySelector('body > .content-column'),
-          readingWidth: selector ? document.querySelector(selector).offsetWidth : null,
-          maxWidth: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--container-max')),
-          clientWidth: document.documentElement.clientWidth,
-        }), selector);
+        const layout = await page.evaluate(selector => {
+          const column = selector && document.querySelector(selector);
+          const footer = document.querySelector('body > .footer');
+          const lastReadingBlock = document.querySelector('body > .footer-ad:not([hidden])') ?? column;
+          const tokens = getComputedStyle(document.documentElement);
+          return {
+            background: getComputedStyle(document.body).backgroundColor,
+            overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+            hasDiscoveryShell: !!document.querySelector('body > .content-column'),
+            readingWidth: column?.offsetWidth,
+            maxWidth: parseFloat(tokens.getPropertyValue('--container-max')),
+            clientWidth: document.documentElement.clientWidth,
+            footerMargin: parseFloat(getComputedStyle(footer).marginTop),
+            footerGap: column ? footer.getBoundingClientRect().top - lastReadingBlock.getBoundingClientRect().bottom : null,
+          };
+        }, selector);
         assert.equal(layout.background, selector && width >= 1201 ? 'rgb(249, 250, 251)' : 'rgb(255, 255, 255)', route);
         assert(!layout.overflow && !layout.hasDiscoveryShell, route);
         if (selector) {
@@ -84,6 +92,8 @@ async function run() {
           assert.equal(await column.locator('.breadcrumb').count(), 1, route);
           assert.equal(await column.locator('article').count(), 1, route);
           assert.equal(layout.readingWidth, Math.min(layout.maxWidth, layout.clientWidth), route);
+          assert.equal(layout.footerMargin, 0, route);
+          assert(Math.abs(layout.footerGap) < 1, `${route}: reading layout meets the footer at ${width}px`);
         }
         await assertPaintedPage(page, route, selector);
       }
