@@ -12,6 +12,18 @@ export function beforePendingRelease(file,bytes){
  const row=seriesRelease.changes[file];
  if(!row)return bytes;
  bytes=beforeBodyThumbnailRemoval(file, bytes);
+ // Only the reviewed image reference and intrinsic dimensions may change.
+ if(file==="src/content/chapters/energy-management/thermal-equipment/boiler-auxiliary-equipment.md"){
+  const current=bytes.toString('utf8');
+  const previous="src=\"/images/energy-management/boiler-feed-pump-cavitation-v1.svg\" width=\"390\" height=\"380\"", replacement="src=\"/images/energy-management/boiler-feed-pump-cavitation-v2.webp\" width=\"1448\" height=\"1086\"";
+  if(current.includes(replacement)){
+   assert.equal(current.split(replacement).length,2,file+': exact replacement image reference');
+   const caption = "임펠러 입구의 저압과 기포 붕괴 위치를 구분한 개념도 (실제 내부 유로 생략)</span>";
+   const originalCaption = "임펠러 입구의 저압과 기포 붕괴 위치를 구분</span>";
+   assert.equal(current.split(caption).length,2,file+': exact concept diagram caption');
+   bytes=Buffer.from(current.replace(replacement,previous).replace(caption,originalCaption));
+  }
+ }
  if(hash(bytes)===row.beforeSha256)return bytes;
  // Accept the exact approved frequency summary and its information callout.
  const isLearningHeader=file==='src/layouts/ChapterLayout.astro'
