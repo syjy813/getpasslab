@@ -28,10 +28,10 @@ status: "완료"
 
 <div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>성능시험 배관과 밸브 개폐 상태</strong></figcaption><div class="fire-panel-artwork" style="--panel-ratio:1536/728;--panel-offset:-15.38461538%"><img src="/images/fire-safety-manager-level2/pump-test-system-full-v2.webp" alt="수조에서 펌프로 흡입한 물이 설비측 토출밸브 앞에서 시험배관으로 분기. 1번 닫힘, 2번 열림, 유량계 뒤 3번 조절 후 별도 환수관으로 수조에 돌아가는 학습 계통" width="1536" height="1024" loading="lazy" decoding="async"></div><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/pump-test-system-full-v2.webp" data-fire-alt="수조에서 펌프로 흡입한 물이 설비측 토출밸브 앞에서 시험배관으로 분기. 1번 닫힘, 2번 열림, 유량계 뒤 3번 조절 후 별도 환수관으로 수조에 돌아가는 학습 계통" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">전체 판 확대 ↗</button></figure></div>
 
-그림의 시험배관은 <strong>설비측 토출 개폐밸브 앞에서 분기</strong>함
-따라서 그림의 ①을 닫아도 분기점까지의 경로는 살아 있고, 시험측 ②가 열리면 유량계 방향으로 물을 보낼 수 있음
-②는 유량계 앞의 <strong>시험배관 개폐밸브</strong>, ③은 유량계 뒤의 <strong>유량조절밸브</strong>임
-②는 시험 경로를 열어 주며, ③은 그 경로의 시험 유량을 바꿈
+<div class="fire-panel-steps">
+<section class="fire-panel-step"><h3><span class="fire-panel-number">①</span>시험배관의 분기 위치 확인</h3><p>그림의 시험배관은 <strong>설비측 토출 개폐밸브 앞에서 분기</strong>함<br>따라서 그림의 ①을 닫아도 분기점까지의 경로는 살아 있고, 시험측 ②가 열리면 유량계 방향으로 물을 보낼 수 있음</p></section>
+<section class="fire-panel-step"><h3><span class="fire-panel-number">②</span>개폐밸브와 유량조절밸브 구별</h3><p>②는 유량계 앞의 <strong>시험배관 개폐밸브</strong>, ③은 유량계 뒤의 <strong>유량조절밸브</strong>임<br>②는 시험 경로를 열어 주며, ③은 그 경로의 시험 유량을 바꿈</p></section>
+</div>
 그림은 시험배관을 거친 물이 별도 환수관을 통해 수조로 돌아가는 예이며, 시험과 무관한 일부 배관과 기기는 생략됨
 
 <div class="sample-table-scroll" tabindex="0" role="region" aria-label="체절·정격·최대유량 상태">

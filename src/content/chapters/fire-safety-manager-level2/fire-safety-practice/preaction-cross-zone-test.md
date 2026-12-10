@@ -29,10 +29,10 @@ status: "완료"
 
 <div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>밸브 개방과 헤드 닫힘</strong></figcaption><img src="/images/fire-safety-manager-level2/preaction-water-supply-v2.svg" alt="서로 다른 A와 B 감지회로가 작동해 준비작동밸브가 열린 예시. 점선은 기동 신호이고 초록 배관은 급수에서 2차측으로의 물 공급 경로. 폐쇄형 헤드는 닫혀 방수하지 않음" width="640" height="625" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/preaction-water-supply-v2.svg" data-fire-alt="서로 다른 A와 B 감지회로가 작동해 준비작동밸브가 열린 예시. 점선은 기동 신호이고 초록 배관은 급수에서 2차측으로의 물 공급 경로. 폐쇄형 헤드는 닫혀 방수하지 않음" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
-그림에서 준비작동밸브를 기준으로 수원과 연결된 쪽을 1차측, 헤드로 이어지는 쪽을 2차측으로 읽음
-이 그림은 밸브가 개방되어 2차측으로 물을 공급할 수 있지만 폐쇄형 헤드가 닫혀 있는 상태임
-감지기가 작동한 사실과 화재열로 헤드의 감열부가 작동한 사실은 별도 단서임
-밸브 개방을 알리는 표시만 보고 헤드까지 열렸다고 판단하면 밸브와 헤드 두 장치의 동작을 혼동한 것임
+<div class="fire-panel-steps">
+<section class="fire-panel-step"><h3><span class="fire-panel-number">①</span>밸브를 기준으로 1차측과 2차측 확인</h3><p>그림에서 준비작동밸브를 기준으로 수원과 연결된 쪽을 1차측, 헤드로 이어지는 쪽을 2차측으로 읽음<br>이 그림은 밸브가 개방되어 2차측으로 물을 공급할 수 있지만 폐쇄형 헤드가 닫혀 있는 상태임</p></section>
+<section class="fire-panel-step"><h3><span class="fire-panel-number">②</span>감지기와 헤드의 동작 구분</h3><p>감지기가 작동한 사실과 화재열로 헤드의 감열부가 작동한 사실은 별도 단서임<br>밸브 개방을 알리는 표시만 보고 헤드까지 열렸다고 판단하면 밸브와 헤드 두 장치의 동작을 혼동한 것임</p></section>
+</div>
 
 문제에서 시험을 위해 2차측 개폐밸브를 닫았다는 조건이 추가되면 해석 범위가 달라짐
 이때는 준비작동밸브의 개방 확인이 들어와도, 차단된 개폐밸브 너머의 헤드측 배관으로 물을 보내는 경로를 확보했다는 뜻까지 포함하지 않음
