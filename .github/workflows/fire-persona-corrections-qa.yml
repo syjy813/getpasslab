@@ -20,7 +20,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build isolated preview for practice regression checks
+        env:
+          SITE_QUESTION_PRACTICE: "true"
+        run: npm run build
       # This independent job supplements the existing required regression job.
       # It does not suppress or change the failing merged-base inventory guard.
       - name: Prepare browser

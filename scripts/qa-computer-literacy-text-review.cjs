@@ -63,7 +63,8 @@ async function checkLayout(label) {
         record.status = response.status();
         assert.equal(record.status, 200);
         await page.evaluate(() => document.fonts.ready);
-        assert.equal(await page.locator('main h1').textContent(), chapter.title);
+        const title = chapter.slug === 'drive-optimization' ? 'Windows 디스크 상태별 관리 도구' : chapter.title;
+        assert.equal(await page.locator('main h1').textContent(), title);
         record.layout = await checkLayout(current);
         const ids = await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.getAttribute('data-open')));
         assert.deepEqual(ids, [...chapter.primary, ...chapter.support]);

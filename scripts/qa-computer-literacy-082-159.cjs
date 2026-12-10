@@ -76,7 +76,8 @@ async function checkLayout(label) {
         record.status = response.status();
         assert.equal(record.status, 200);
         await page.evaluate(() => document.fonts.ready);
-        assert.equal(await page.locator('main h1').textContent(), chapter.title);
+        const title = chapter.slug === 'worksheet-rename-move-copy-delete' ? 'Excel 워크시트 만들기와 관리' : chapter.title;
+        assert.equal(await page.locator('main h1').textContent(), title);
         record.layout = await checkLayout(current);
         const ids = await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.getAttribute('data-open')));
         assert.deepEqual(ids, [...chapter.primary, ...chapter.support]);

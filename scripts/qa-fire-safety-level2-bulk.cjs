@@ -8,6 +8,15 @@ for(const r of JSON.parse(fs.readFileSync('docs/audits/2026-10-28-fire-practice-
 const originalPlan=JSON.parse(fs.readFileSync('docs/audits/2026-10-28-fire-original-plan/completion-ledger.json')).items;
 for(const r of JSON.parse(fs.readFileSync('docs/audits/2026-10-28-fire-original-plan/figure-briefs.json')).figures){const row=reviews.find(x=>x.chapterId===r.id);if(row)row.visuals=[{file:r.asset,sourceWidth:380,zoomWidth:760}];}
 reviews.find(r=>r.chapterId==='FSM2-031').visuals=[{file:'hydrant-water-tank-v1.svg',zoomWidth:760}];
+// The combined lessons keep both original teaching figures in their reading order.
+reviews.find(r=>r.chapterId==='FSM2-035').visuals=[
+  {file:'pump-test-system-full-v2.webp',sourceWidth:1536,zoomWidth:1000},
+  {file:'pump-performance-reading-v2.svg',sourceWidth:640,zoomWidth:1000}
+];
+reviews.find(r=>r.chapterId==='FSM2-040').visuals=[
+  {file:'preaction-water-supply-v2.svg',sourceWidth:640,zoomWidth:1000},
+  {file:'preaction-full-panel-v2.webp',sourceWidth:1536,zoomWidth:1000}
+];
 const report={base,cases:[],errors:[],limitations:['Chromium emulation; physical iOS/Android and Safari not tested'],startedAt:new Date().toISOString()};fs.mkdirSync(dir,{recursive:true});
 (async()=>{const browser=await chromium.launch({headless:true,...(process.env.QA_CHROMIUM_EXECUTABLE?{executablePath:process.env.QA_CHROMIUM_EXECUTABLE}:{}),args:JSON.parse(process.env.QA_CHROMIUM_ARGS||'["--no-sandbox","--disable-dev-shm-usage","--use-gl=angle","--use-angle=swiftshader"]')});
 try{
