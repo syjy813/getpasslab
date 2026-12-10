@@ -24,10 +24,14 @@ const report={result:'RUNNING',cases:[],svg:[],errors:[],limitations:['Chromium 
     const route='/fire-safety-manager-level2/written/fire-safety-practice/'+r.slug+'/';
     assert.equal((await page.goto(base+route)).status(),200);await page.evaluate(()=>document.fonts.ready);
     assert.equal(await page.locator('h1').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal page overflow');
-    const figure=page.locator('.fire-practice-lesson figure');assert.equal(await figure.count(),1);
+    const combined=['FSM2-035','FSM2-040'].includes(r.id);
+    const figures=page.locator('.fire-practice-lesson figure');
+    assert.equal(await figures.count(),combined?2:1);
+    const figure=figures.filter({has:page.locator('img[src="/images/fire-safety-manager-level2/'+r.asset+'"]')});
+    assert.equal(await figure.count(),1,'original practice diagram retained');
     const img=figure.locator('img');await img.evaluate(e=>e.decode());
     assert.equal(await img.getAttribute('src'),'/images/fire-safety-manager-level2/'+r.asset);assert.equal(await img.evaluate(e=>e.naturalWidth),640);assert((await img.getAttribute('alt')).length>20);
-    assert.equal(await page.locator('.fire-panel-step').count(),3);
+    assert.equal(await page.locator('.fire-panel-step').count(),combined?2:3);
     const typography=await figure.evaluate(e=>({title:getComputedStyle(e.querySelector('strong')).fontSize,notes:e.querySelectorAll('.fire-panel-note').length}));
     assert.deepEqual(typography,{title:width<768?'16px':'17px',notes:0});
     // Center the trigger before recording its position, so the subsequent click
