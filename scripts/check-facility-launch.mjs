@@ -39,6 +39,16 @@ const walk = dir => fs.existsSync(dir)
   : [];
 // Accept the reviewed learning UI and chapter source blobs while preserving facility asset and URL checks.
 const learningReleaseBlobs = {
+  "src/content/chapters/chemical/fire-classification.md": "95b667ded2a669d6ba57cdf13bbcd4b23c4aedf7",
+  "src/content/chapters/computer-literacy/written/computer-basics/drive-optimization.md": "933ff1a9fd5cf5cb86c99514026737778ec2d416",
+  "src/content/chapters/computer-literacy/written/spreadsheets/worksheet-rename-move-copy-delete.md": "b0773116a2769505fa64e97d7d5a83acf8f96881",
+  "src/content/chapters/electrical/grounding-types.md": "f1c2c9ca411b454d69b951507130219474ade233",
+  "src/content/chapters/energy-management/thermal-equipment/boiler-protection-devices.md": "085bce581fe2b35be460574201091a6683e02a03",
+  "src/content/chapters/ergonomics/reliability-rt.md": "86959baee20bdbfb38b465a04a4ca8b870146208",
+  "src/content/chapters/ergonomics/safety-assessment-basic-principles.md": "4c05f241fad8c1a09b6591d43225110018d04dc4",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-practice/preaction-cross-zone-test.md": "6a7e3e187773f9dc4e39faeae966de5d42d3fc24",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-practice/pump-performance-tests.md": "644eff6e694669a81b7e982880b0e1fa9309c26e",
+  "src/content/chapters/safety-management/severity-rate.md": "5bdc781761e75917676ce10271a044b8472e1746",
   "src/components/Footer.astro": "b998df43b782363a3d8897c37137d6a3d4be5b57",
   "src/components/GNB.astro": "11c07c9b70d3611a3a1b17368190a63601f11efd",
   "src/config/certifications.ts": "562326e857473b752bea7f253f93662c494469c9",

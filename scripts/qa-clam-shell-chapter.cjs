@@ -33,8 +33,7 @@ let browser;
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), review.chapter.url);
     assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), ['20190804_120']);
     assert.equal(await page.locator('article table tbody tr').count(), 3);
-    // The first "핵심 개념" heading intentionally uses a transparent background
-    // with a visible accent bar. Subsequent topic headings retain the section fill.
+    // Both headings use the shared chapter section fill; the first retains its accent bar.
     const layout = await page.evaluate(() => {
       const primary = document.querySelector('article h2#핵심-개념');
       const topic = document.querySelector('article h2#굴착-용도');
@@ -51,7 +50,7 @@ let browser;
     });
     assert(layout.scroll <= layout.viewport + 1); assert.equal(layout.mathErrors, 0);
     assert(layout.primaryExists && layout.topicExists, 'both preserved section headings are present');
-    assert.equal(layout.primaryBackground, 'rgba(0, 0, 0, 0)', 'first heading intentionally uses transparent background');
+    assert.equal(layout.primaryBackground, layout.topicBackground, 'first heading and topic use the same section fill');
     assert.notEqual(layout.accentBackground, 'rgba(0, 0, 0, 0)', 'first heading still has a visible accent bar');
     assert.notEqual(layout.topicBackground, 'rgba(0, 0, 0, 0)', 'topic heading retains the section background');
     await page.screenshot({ path: path.join(out, `${width}-chapter.png`), fullPage: true });
