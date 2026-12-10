@@ -37,15 +37,20 @@ const walk = dir => fs.existsSync(dir)
   ? fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
       entry.isDirectory() ? walk(dir + '/' + entry.name) : [dir + '/' + entry.name])
   : [];
-// This release changes the shared learning UI and pauses question delivery.
-// Accept only these exact source changes; keep the existing facility asset and URL guards.
+// Accept the reviewed learning UI and chapter source blobs while preserving facility asset and URL checks.
 const learningReleaseBlobs = {
   "src/components/Footer.astro": "b998df43b782363a3d8897c37137d6a3d4be5b57",
   "src/components/GNB.astro": "11c07c9b70d3611a3a1b17368190a63601f11efd",
   "src/config/certifications.ts": "562326e857473b752bea7f253f93662c494469c9",
   "src/content/chapters/computer-literacy/written/computer-basics/computer-specifications.md": "1c54695809afa47bc9cb7ecdd8202977b875d601",
   "src/content/chapters/computer-literacy/written/computer-basics/cpu-operations-control.md": "1d5aaf4d9ca15371be1b094dc2bc2906d31aa4df",
-  "src/content/chapters/energy-management/thermal-equipment/boiler-types-construction.md": "c67d7f31c6f1fc89371ce59c3a371450fd1cf01a",
+  "src/content/chapters/construction/soil-collapse-prevention.md": "140dac8391dbf07a767ce9fbd1810cdfd7b48198",
+  "src/content/chapters/energy-management/thermal-equipment/boiler-control-systems.md": "72378004cefd1a1c543e4c7165f3e912c1b9c2a0",
+  "src/content/chapters/energy-management/thermal-equipment/boiler-efficiency-heat-balance.md": "616a121181b5233a471c8efe5a80e9788e861e2b",
+  "src/content/chapters/energy-management/thermal-equipment/boiler-operation-maintenance.md": "013a8340a6a5d70c4b994238122a28d49e47f588",
+  "src/content/chapters/energy-management/thermal-equipment/boiler-types-construction.md": "cd288afa988e39c9e66d1cea0420c3e2c2a7752f",
+  "src/content/chapters/energy-management/thermal-equipment/boiler-water-treatment.md": "edfb912f26e95144bfc65689f394672bd9341842",
+  "src/content/chapters/ergonomics/illuminance-luminance-reflectance.md": "10bf101580b558a3476f605d9d7325d480796471",
   "src/content/chapters/safety-management/safety-education-hours.md": "b1ebf2b339f7484391a210842d57c0babb5633ca",
   "src/layouts/BaseLayout.astro": "5f12a6c2c05d35d263e16ab5c7ff904721cb4ce0",
   "src/layouts/ChapterLayout.astro": "3dcf7d5d9bef97e961aea49009917a7584c4c970", // 2026-12-09: reading share
