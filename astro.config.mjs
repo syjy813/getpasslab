@@ -1,3 +1,4 @@
+import chapterConsolidations from './src/config/chapterConsolidations.json';
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
@@ -88,6 +89,7 @@ const omitQuestionImages = {
 };
 
 const permanentRedirects = {
+  ...chapterConsolidations,
   '/computer-literacy/written/computer-basics/copying-moving-files':
     '/computer-literacy/written/computer-basics/recycle-bin-recovery/',
   '/computer-literacy/written/computer-basics/malware-infection-propagation':

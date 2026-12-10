@@ -12,7 +12,7 @@ questions: []
 related: []
 order: 43
 priority: "출시 필수"
-status: "완료"
+status: "통합"
 ---
 
 ## 무엇을 감지하는가

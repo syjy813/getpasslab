@@ -9,7 +9,7 @@ group: "정보사회와 보안"
 tags: ["개념"]
 summary: "다수 발신지의 요청 집중으로 서비스 가용성을 방해하는 공격"
 questions: ["20170304_004"]
-supportingQuestions: [{"id": "20160625_003", "note": "DDoS의 서비스 방해와 악성코드 전파 방식의 차이를 확인", "chapter": "malware-infection-propagation"}]
+supportingQuestions: [{"id": "20160625_003", "note": "DDoS의 서비스 방해와 악성코드 전파 방식의 차이를 확인", "chapter": "malware-prevention"}]
 related: []
 order: 148
 priority: "1차"
