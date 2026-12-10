@@ -69,7 +69,6 @@ async function run() {
       await page.setViewportSize({ width, height: 900 });
       for (const [route, selector] of routes) {
         assert.equal((await page.goto(base + route)).status(), 200);
-        if (route === '/') await page.waitForURL(base + '/facility-management/');
         const layout = await page.evaluate(selector => {
           const column = selector && document.querySelector(selector);
           const footer = document.querySelector('body > .footer');

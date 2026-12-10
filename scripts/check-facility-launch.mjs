@@ -56,12 +56,16 @@ const learningReleaseBlobs = {
   "src/pages/about.astro": "40b3ee97d42b2b7eef46f4e329738edc306e4dd2",
   "src/pages/certifications/index.astro": "1e62b60bc1b0d9ae1f637683364528b58af09a1d",
   "src/pages/fire-safety-manager-level2/practice/index.astro": "b19cac99444a79423538f6dabd8c57107b8557d1",
-  "src/pages/index.astro": "aa3e1c5151959cfcc03e4b831b2a14f334a4a0a4",
+  "src/pages/index.astro": "7e9b711d8ac723ae1939229adb98970ff305c9ee", // Render the facility magazine directly at the root.
   "src/pages/practice-data/[cert].json.ts": "f1b0ba79b4e1fa9a6a7e5084ae23c109c8ae1008",
   "src/config/publicFeatures.ts": "48ff652f24263a36d9aa8b82ec5deda01801f500"
 };
 const isLearningReleaseSource = file =>
   Object.hasOwn(learningReleaseBlobs, file) && gitBlob(fs.readFileSync(file)) === learningReleaseBlobs[file];
+if (isLearningReleaseSource('src/pages/index.astro')) {
+  assert.equal(hash(fs.readFileSync('dist/index.html')), hash(fs.readFileSync('dist/facility-management/index.html')),
+    'the root serves the facility magazine HTML directly');
+}
 if (fs.existsSync('src/config/publicFeatures.ts')) {
   assert(isLearningReleaseSource('src/config/publicFeatures.ts'), 'approved learning release configuration');
 }

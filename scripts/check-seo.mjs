@@ -111,15 +111,16 @@ for (const file of htmlFiles) {
   if (title && (title.length < 15 || title.length > 60)) warnings.push(`${url}: title 길이 ${title.length}자`);
   if (description && (description.length < 50 || description.length > 160)) warnings.push(`${url}: description 길이 ${description.length}자`);
 
-  if (title) titles.set(title, [...(titles.get(title) ?? []), url]);
-  if (description) descriptions.set(description, [...(descriptions.get(description) ?? []), url]);
+  const representativeUrl = canonical || url;
+  if (title) titles.set(title, new Set([...(titles.get(title) ?? []), representativeUrl]));
+  if (description) descriptions.set(description, new Set([...(descriptions.get(description) ?? []), representativeUrl]));
 }
 
 for (const [title, urls] of titles) {
-  if (urls.length > 1) warnings.push(`중복 title (${urls.length}개): ${title} -> ${urls.join(', ')}`);
+  if (urls.size > 1) warnings.push(`중복 title (${urls.size}개): ${title} -> ${[...urls].join(', ')}`);
 }
 for (const [description, urls] of descriptions) {
-  if (urls.length > 1) warnings.push(`중복 description (${urls.length}개): ${description} -> ${urls.join(', ')}`);
+  if (urls.size > 1) warnings.push(`중복 description (${urls.size}개): ${description} -> ${[...urls].join(', ')}`);
 }
 
 const sitemapFiles = files.filter((file) => /sitemap.*\.xml$/i.test(path.basename(file)));
