@@ -39,6 +39,39 @@ const walk = dir => fs.existsSync(dir)
   : [];
 // Accept the reviewed learning UI and chapter source blobs while preserving facility asset and URL checks.
 const learningReleaseBlobs = {
+  "src/content/chapters/mechanical/press-safety-distance.md": "77c1505ae604d2215cb21cba9f397fb36e067614",
+  "src/content/chapters/mechanical/press-device-conditions.md": "a3c4e9df6aa1c29225341f1b93c97d8869bccd10",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/stored-pressure-extinguisher-gauge.md": "cb5556dbf17bb5768602f9acecf67d24676cf1dc",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/shared-tank-effective-volume.md": "af2029922cc91f69490580cc19026eff40e4ddba",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/self-inspection-types-schedule.md": "45b1aeb6368b0aa8b55f18f289517350b9277b74",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/inspection-report-repair-records.md": "c690e752937ea819e8ff1fde3d586c9a0aef1c30",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/indoor-hydrant-water-performance.md": "29df35c2bc1cc806dce621118b49f844702aa3fe",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/extinguisher-types-ratings.md": "5bfd1b9622698db5dc2dd5b9c5139b4d01e7d762",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/extinguisher-service-life.md": "2ce81588eede0f7869b16b259418503c347cd2f0",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/detector-types-principles.md": "b0f2a154e112bc87b75d2231d74a0eb163258599",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/detector-placement-count.md": "ba542c9568255b1cbbaaeb8aa6558fba39361002",
+  "src/content/chapters/electrical/ventricular-fibrillation-current.md": "950eff136d8b638ee5006e871add0ba068ed82b5",
+  "src/content/chapters/electrical/leakage-breaker-types.md": "a40dbd1589a8116ee51446f97ba6b83e52472d6d",
+  "src/content/chapters/electrical/leakage-breaker-ratings.md": "6e6053304175a2285f299a496de80cea5358cea9",
+  "src/content/chapters/electrical/leakage-breaker-operation.md": "61304c26b6b1761e4aad56adc78320c04af75d39",
+  "src/content/chapters/electrical/leakage-breaker-exception.md": "f481156cdb5ea655e35d2e47f0cbe0747178df72",
+  "src/content/chapters/electrical/body-resistance-factors.md": "4c6a7823e52b710be8513f91fcdacee8916abf1d",
+  "src/content/chapters/electrical/body-current.md": "c22ca73cb7992612a43b4adacbb448e00f5af0f0",
+  "src/content/chapters/electrical/body-current-effect.md": "d5f5f6150ba31228b88a3605e81d1a4f6d5c954f",
+  "src/content/chapters/construction/steel-pipe-scaffold.md": "e755fba58642115b9d056dc4a936f45cf33650d1",
+  "src/content/chapters/construction/steel-frame-scaffold.md": "2812c761377c7c9948c1dd6741bddc5e18212d07",
+  "src/content/chapters/computer-literacy/written/computer-basics/user-accounts-uac.md": "3e1fdd21963df83a306418ebf0a1903c1acdaa94",
+  "src/content/chapters/computer-literacy/written/computer-basics/sign-in-and-account-types.md": "7be5db9d7790f74b93e478a6aee21c338b233b35",
+  "src/content/chapters/computer-literacy/written/computer-basics/selecting-files-folders.md": "1189ff6bd9deaf33753044d2798956c164f3a75d",
+  "src/content/chapters/computer-literacy/written/computer-basics/recycle-bin-recovery.md": "d0500cbbd6d6a00cb474915f08647a2270257bbf",
+  "src/content/chapters/computer-literacy/written/computer-basics/printer-troubleshooting.md": "a825482deffcc74e927ccf3e44eabb22f76281a2",
+  "src/content/chapters/computer-literacy/written/computer-basics/printer-installation-default.md": "e63bc6228405d5d782e67df227516bbddea1c49c",
+  "src/content/chapters/computer-literacy/written/computer-basics/print-spooling-queue.md": "0b83b571cfc4531437e92796914a821e949ad2b0",
+  "src/content/chapters/computer-literacy/written/computer-basics/malware-prevention.md": "269ee3ebcb70ccd73c1d929be354e5358cbc7ceb",
+  "src/content/chapters/computer-literacy/written/computer-basics/malware-infection-propagation.md": "d1007f1c88c60e6fd606c7c8e7fbf88cfe15f95b",
+  "src/content/chapters/computer-literacy/written/computer-basics/ddos-service-disruption.md": "f8946e99df0ff583bb8900227a6f16151f72af92",
+  "src/content/chapters/computer-literacy/written/computer-basics/copying-moving-files.md": "d861ed0b66396aadcfad65a7559bf3de3c994d58",
+  "src/config/chapterConsolidations.json": "b9b630ad407a447b78497f64223ef3d045202e6d",
   "src/content/chapters/chemical/fire-classification.md": "95b667ded2a669d6ba57cdf13bbcd4b23c4aedf7",
   "src/content/chapters/computer-literacy/written/computer-basics/drive-optimization.md": "933ff1a9fd5cf5cb86c99514026737778ec2d416",
   "src/content/chapters/computer-literacy/written/spreadsheets/worksheet-rename-move-copy-delete.md": "b0773116a2769505fa64e97d7d5a83acf8f96881",
@@ -70,7 +103,7 @@ const learningReleaseBlobs = {
   "src/pages/[cert]/index.astro": "1b9fde42df998d3db3400824270f4a42ba8e5a53",
   "src/pages/about.astro": "40b3ee97d42b2b7eef46f4e329738edc306e4dd2",
   "src/pages/certifications/index.astro": "1e62b60bc1b0d9ae1f637683364528b58af09a1d",
-  "src/pages/fire-safety-manager-level2/practice/index.astro": "b19cac99444a79423538f6dabd8c57107b8557d1",
+  "src/pages/fire-safety-manager-level2/practice/index.astro": "7b8ce917113f4f53609544804842a23f1d85da65",
   "src/pages/index.astro": "7e9b711d8ac723ae1939229adb98970ff305c9ee", // Render the facility magazine directly at the root.
   "src/pages/practice-data/[cert].json.ts": "f1b0ba79b4e1fa9a6a7e5084ae23c109c8ae1008",
   "src/styles/catalog.css": "55e02d8a98d2066cfb20185a52fc64b51262f4c8",
@@ -201,7 +234,7 @@ const files = [
   ...walk('public'),
   ...walk('dist').filter(file => /\.(html|xml)$/.test(file)),
 // Daily GA4 snapshots are validated by their dedicated analytics workflow, not UI fingerprints.
-].filter(file => file !== cavitationAsset && file !== readingShare && file !== 'src/config/publicFeatures.ts' && !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
+].filter(file => !(file === 'src/config/chapterConsolidations.json' && isLearningReleaseSource(file)) && file !== cavitationAsset && file !== readingShare && file !== 'src/config/publicFeatures.ts' && !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
 assert.deepEqual(files, Object.keys(facilityReview.current).filter(file => !facilityIAFiles.has(file)).sort(), 'same non-IA source and public URL inventory');
 const reviewedEditorialPaths = [];
 let generated = 0;

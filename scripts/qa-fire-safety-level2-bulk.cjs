@@ -9,6 +9,7 @@ for(const r of JSON.parse(fs.readFileSync('docs/audits/2026-10-28-fire-practice-
 const originalPlan=JSON.parse(fs.readFileSync('docs/audits/2026-10-28-fire-original-plan/completion-ledger.json')).items;
 for(const r of JSON.parse(fs.readFileSync('docs/audits/2026-10-28-fire-original-plan/figure-briefs.json')).figures){const row=reviews.find(x=>x.chapterId===r.id);if(row)row.visuals=[{file:r.asset,sourceWidth:380,zoomWidth:760}];}
 reviews.find(r=>r.chapterId==='FSM2-031').visuals=[{file:'hydrant-water-tank-v1.svg',zoomWidth:760},{file:'shared-tank-effective-section-v1.svg',sourceWidth:380,zoomWidth:760}];
+reviews.find(r=>r.chapterId==='FSM2-009').visuals=[...reviews.find(r=>r.chapterId==='FSM2-010').visuals];
 const placement=reviews.find(r=>r.chapterId==='FSM2-044');
 placement.visuals=[...reviews.find(r=>r.chapterId==='FSM2-043').visuals,...placement.visuals];
 // The combined lessons keep both original teaching figures in their reading order.

@@ -26,11 +26,10 @@ function currentQuestions(route, prior) {
 async function checkRedirect(page, base, source) {
   const destination = redirects[source.replace(/\/$/, '')];
   assert(destination, source);
-  const response = await page.goto(base + source, { waitUntil: 'domcontentloaded' });
-  const original = response.url() === base + source ? response : await page.request.get(base + source);
+  const original = await page.request.get(base + source, { maxRedirects: 0 });
   assert.equal(original.status(), 200);
-  const html = typeof original.text === 'function' ? await original.text() : (await original.body()).toString();
-  assert(html.includes(`content="0;url=${destination}"`), source);
+  assert((await original.text()).includes(`content="0;url=${destination}"`), source);
+  await page.goto(base + source, { waitUntil: 'domcontentloaded' });
   await page.waitForURL(base + destination);
   assert.equal(await page.locator('main h1').count(), 1, destination);
 }
