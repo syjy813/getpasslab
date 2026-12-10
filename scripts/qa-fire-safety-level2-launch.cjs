@@ -55,7 +55,7 @@ fs.mkdirSync(dir, {recursive:true});
       let chapterLink;
       if(width>=1024){
         assert(!await page.locator('.gnb-menu').isVisible(),'PC header chapter TOC hidden');
-        assert(!await page.locator('.gnb-cert-menu').isVisible(),'PC header certification picker hidden');
+        assert(await page.locator('.gnb-cert-menu').isVisible(),'PC header certification picker visible');
         assert(await page.locator('.chapter-side').isVisible(),'PC navigation uses chapter sidebar');
         chapterLink=page.locator('.chapter-side .side-nav a:not([aria-current])').first();
       }else{
@@ -67,7 +67,7 @@ fs.mkdirSync(dir, {recursive:true});
       await chapterLink.click();
       await page.waitForURL(base+chapterHref);
       assert.equal(await page.locator('h1').count(),1);
-      // General pages retain certification navigation; chapter pages use the TOC.
+      // Check certification navigation from the certification home.
       await page.goto(base+certificationHome);
       await page.locator('.gnb-menu summary').click();
       assert.equal(await page.locator('.gnb-menu summary').getAttribute('aria-label'),'자격증 선택');

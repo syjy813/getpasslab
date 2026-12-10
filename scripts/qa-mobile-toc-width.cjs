@@ -23,7 +23,7 @@ const report={result:'RUNNING',cases:[],limitations:['Chromium responsive emulat
     assert.equal((await page.goto(base+route)).status(),200);await page.evaluate(()=>document.fonts.ready);
     if(width>=1024){
      assert(!await page.locator('.gnb-menu').isVisible(),'PC header TOC hidden when sidebar is present');
-     assert(!await page.locator('.gnb-cert-menu').isVisible(),'PC chapter certification menu hidden');
+     assert(await page.locator('.gnb-cert-menu').isVisible(),'PC chapter certification menu visible');
      assert(await page.locator('.chapter-side').isVisible(),'PC sidebar remains available');
      assert(await page.locator('.chapter-side .side-nav a').count()>0,'sidebar retains chapter links');
      report.cases.push({route,viewport:width,desktopSidebar:'PASS'});

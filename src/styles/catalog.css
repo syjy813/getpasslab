@@ -15,7 +15,6 @@
 .catalog-page .card-title{margin:0;font-size:var(--fs-h3);line-height:1.4;word-break:keep-all;overflow-wrap:break-word}
 .catalog-page .card-description{line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
 .catalog-card-action{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-4);font-size:var(--fs-caption);font-weight:var(--fw-semibold);color:var(--primary-600)}
-.catalog-page .learning-summary{border:0;padding:var(--space-4)}
 .catalog-page .learning-guide{background:var(--white);border-color:var(--gray-200)}
 .catalog-page .scope-meta{font-weight:var(--fw-medium);color:var(--gray-600)}
 .catalog-group-nav{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-6)}
