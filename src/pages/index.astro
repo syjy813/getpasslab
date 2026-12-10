@@ -1,21 +1,5 @@
 ---
-import { SITE } from '../config/site';
 import { withBase } from '../config/url';
 
-const destination = withBase('/facility-management/');
-const canonical = new URL(destination, Astro.site ?? SITE.url);
+return Astro.rewrite(withBase('/facility-management/'));
 ---
-<!doctype html>
-<html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>시설관리 매거진 | 겟패랩(GetPassLab)</title>
-    <meta name="robots" content="noindex, follow" />
-    <link rel="canonical" href={canonical} />
-    <meta http-equiv="refresh" content={`0;url=${destination}`} />
-  </head>
-  <body>
-    <a href={destination}>시설관리 매거진으로 이동</a>
-  </body>
-</html>

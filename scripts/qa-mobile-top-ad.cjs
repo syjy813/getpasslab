@@ -36,7 +36,6 @@ let browser;
   }
   for(const route of ['/','/privacy/','/computer-literacy/','/fire-safety-manager-level2/practice/']){
    await page.goto(base+route);
-   if(route==='/') await page.waitForURL(base+'/facility-management/');
    assert.equal(await page.locator('[data-mobile-top-ad]').count(),0,'no chapter ad on this page');
   }
   await context.close();
