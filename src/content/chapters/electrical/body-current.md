@@ -8,7 +8,7 @@ summary: Ik = V/R (옴의 법칙)
 questions: [20180819_070]
 order: 3
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

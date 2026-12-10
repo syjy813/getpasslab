@@ -12,7 +12,7 @@ questions:
 - '20180428_073'
 order: 1.1
 priority: 1차
-status: 완료
+status: "통합"
 related:
 - leakage-breaker-types
 - leakage-breaker-ratings

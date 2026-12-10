@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 87
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 프린터 장애는 **증상을 먼저 읽고 연결·드라이버·소모품·헤드·스풀러 중 점검 대상을 선택**함

@@ -9,7 +9,7 @@ summary: 누전 검출·차단의 구조와 감도전류·동작시간·설치 �
 questions: []
 order: 1
 priority: 1차
-status: 완료
+status: "통합"
 related:
 - leakage-breaker-operation
 - leakage-breaker-ratings

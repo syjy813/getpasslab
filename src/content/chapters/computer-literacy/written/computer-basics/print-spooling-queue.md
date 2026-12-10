@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 86
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 스풀은 **인쇄할 데이터를 저장장치의 대기 영역에 보내 CPU·응용 프로그램이 출력 완료를 계속 기다리지 않도록 하는 방식**임

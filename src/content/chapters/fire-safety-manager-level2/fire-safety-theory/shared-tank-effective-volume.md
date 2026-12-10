@@ -13,7 +13,7 @@ practiceChapter: "indoor-hydrant-water-performance"
 related: ["indoor-hydrant-water-performance"]
 order: 37.1
 priority: "2차"
-status: "완료"
+status: "통합"
 ---
 
 <link rel="stylesheet" href="/styles/fire-bulk-visual.css">

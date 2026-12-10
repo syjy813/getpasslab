@@ -88,6 +88,36 @@ const omitQuestionImages = {
 };
 
 const permanentRedirects = {
+  '/computer-literacy/written/computer-basics/copying-moving-files':
+    '/computer-literacy/written/computer-basics/recycle-bin-recovery/',
+  '/computer-literacy/written/computer-basics/malware-infection-propagation':
+    '/computer-literacy/written/computer-basics/malware-prevention/',
+  '/computer-literacy/written/computer-basics/print-spooling-queue':
+    '/computer-literacy/written/computer-basics/printer-installation-default/',
+  '/computer-literacy/written/computer-basics/printer-troubleshooting':
+    '/computer-literacy/written/computer-basics/printer-installation-default/',
+  '/computer-literacy/written/computer-basics/selecting-files-folders':
+    '/computer-literacy/written/computer-basics/recycle-bin-recovery/',
+  '/computer-literacy/written/computer-basics/sign-in-and-account-types':
+    '/computer-literacy/written/computer-basics/user-accounts-uac/',
+  '/fire-safety-manager-level2/written/fire-safety-theory/shared-tank-effective-volume':
+    '/fire-safety-manager-level2/written/fire-safety-theory/indoor-hydrant-water-performance/',
+  '/industrial-safety/written/construction/steel-frame-scaffold':
+    '/industrial-safety/written/construction/steel-pipe-scaffold/',
+  '/industrial-safety/written/electrical/body-current':
+    '/industrial-safety/written/electrical/ventricular-fibrillation-current/',
+  '/industrial-safety/written/electrical/body-current-effect':
+    '/industrial-safety/written/electrical/ventricular-fibrillation-current/',
+  '/industrial-safety/written/electrical/body-resistance-factors':
+    '/industrial-safety/written/electrical/ventricular-fibrillation-current/',
+  '/industrial-safety/written/electrical/leakage-breaker-exception':
+    '/industrial-safety/written/electrical/leakage-breaker-ratings/',
+  '/industrial-safety/written/electrical/leakage-breaker-operation':
+    '/industrial-safety/written/electrical/leakage-breaker-ratings/',
+  '/industrial-safety/written/electrical/leakage-breaker-types':
+    '/industrial-safety/written/electrical/leakage-breaker-ratings/',
+  '/industrial-safety/written/mechanical/press-safety-distance':
+    '/industrial-safety/written/mechanical/press-device-conditions/',
   '/industrial-safety/written/mechanical/roller-surface-speed':
     '/industrial-safety/written/mechanical/roller-stopping-distance/',
   '/industrial-safety/written/chemical/flameproof-flange-distance':
