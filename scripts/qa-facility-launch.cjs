@@ -408,13 +408,10 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
         if (['facility-management','career','first-job'].includes(slug)) await page.screenshot({path:`${output}/${slug}-${width}.png`,fullPage:true});
         if (path.includes('/computer-classification/')) {
           const selector = page.locator('summary[aria-label="자격증 선택"]');
-          if (width<768) {
-            assert(!(await selector.isVisible()),'mobile chapter hides certificate menu');
-            assert(await page.locator('summary[aria-label="챕터 목차"]').isVisible());
-          } else if (width>=1024) {
-            assert(!(await selector.isVisible()),'desktop chapter hides certificate menu');
-            assert(!(await page.locator('summary[aria-label="챕터 목차"]').isVisible()),'desktop chapter uses sidebar');
-          } else {
+          assert.equal(await selector.isVisible(), width >= 768, 'chapter certification menu visibility');
+          const chapterMenu = page.locator('summary[aria-label="챕터 목차"]');
+          assert.equal(await chapterMenu.isVisible(), width < 1024, 'desktop chapter uses the sidebar');
+          if (width >= 768) {
             await selector.click();
             assert(await page.locator('.gnb-cert-dropdown').isVisible());
             await selector.press('Escape');

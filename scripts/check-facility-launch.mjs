@@ -41,7 +41,7 @@ const walk = dir => fs.existsSync(dir)
 // Accept only these exact source changes; keep the existing facility asset and URL guards.
 const learningReleaseBlobs = {
   "src/components/Footer.astro": "b998df43b782363a3d8897c37137d6a3d4be5b57",
-  "src/components/GNB.astro": "ef5ceec58fbea3b189b04799c5342b011e8a29d5",
+  "src/components/GNB.astro": "11c07c9b70d3611a3a1b17368190a63601f11efd",
   "src/config/certifications.ts": "562326e857473b752bea7f253f93662c494469c9",
   "src/content/chapters/computer-literacy/written/computer-basics/computer-specifications.md": "1c54695809afa47bc9cb7ecdd8202977b875d601",
   "src/content/chapters/computer-literacy/written/computer-basics/cpu-operations-control.md": "1d5aaf4d9ca15371be1b094dc2bc2906d31aa4df",
@@ -58,6 +58,7 @@ const learningReleaseBlobs = {
   "src/pages/fire-safety-manager-level2/practice/index.astro": "b19cac99444a79423538f6dabd8c57107b8557d1",
   "src/pages/index.astro": "7e9b711d8ac723ae1939229adb98970ff305c9ee", // Render the facility magazine directly at the root.
   "src/pages/practice-data/[cert].json.ts": "f1b0ba79b4e1fa9a6a7e5084ae23c109c8ae1008",
+  "src/styles/catalog.css": "55e02d8a98d2066cfb20185a52fc64b51262f4c8",
   "src/config/publicFeatures.ts": "48ff652f24263a36d9aa8b82ec5deda01801f500"
 };
 const isLearningReleaseSource = file =>
