@@ -47,7 +47,7 @@ const learningReleaseBlobs = {
   "src/content/chapters/ergonomics/reliability-rt.md": "86959baee20bdbfb38b465a04a4ca8b870146208",
   "src/content/chapters/ergonomics/safety-assessment-basic-principles.md": "4c05f241fad8c1a09b6591d43225110018d04dc4",
   "src/content/chapters/fire-safety-manager-level2/fire-safety-practice/preaction-cross-zone-test.md": "6a7e3e187773f9dc4e39faeae966de5d42d3fc24",
-  "src/content/chapters/fire-safety-manager-level2/fire-safety-practice/pump-performance-tests.md": "644eff6e694669a81b7e982880b0e1fa9309c26e",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-practice/pump-performance-tests.md": "b413b5c9364f355ba3d5cd4f63cd5d3214775e31",
   "src/content/chapters/safety-management/severity-rate.md": "5bdc781761e75917676ce10271a044b8472e1746",
   "src/components/Footer.astro": "b998df43b782363a3d8897c37137d6a3d4be5b57",
   "src/components/GNB.astro": "11c07c9b70d3611a3a1b17368190a63601f11efd",
