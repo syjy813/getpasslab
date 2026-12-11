@@ -100,7 +100,7 @@ status: "완료"
 
 ### 임시 저장의 목적 구별
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>개념</th><th>문제의 핵심 단서</th></tr></thead><tbody><tr><td>버퍼</td><td>장치·처리 단계 사이의 속도 차이 완화</td></tr><tr><td>가상 메모리</td><td>디스크 일부를 이용해 주기억 용량 부족 보완</td></tr><tr><td>연관 메모리</td><td>주소 대신 저장된 내용의 일부로 검색</td></tr><tr><td>플래시 메모리</td><td>EEPROM 계열의 비휘발성 저장</td></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>개념</th><th>문제의 핵심 단서</th></tr></thead><tbody><tr><td>캐시</td><td>CPU와 주기억장치 사이의 속도 차이 완화</td></tr><tr><td>버퍼</td><td>장치·처리 단계 사이의 속도 차이 완화</td></tr><tr><td>가상 메모리</td><td>디스크 일부를 이용해 주기억 용량 부족 보완</td></tr><tr><td>연관 메모리</td><td>주소 대신 저장된 내용의 일부로 검색</td></tr><tr><td>플래시 메모리</td><td>EEPROM 계열의 비휘발성 저장</td></tr></tbody></table></div>
 
 <p>캐시는 자주 사용할 가능성이 높은 명령·데이터를 고속 메모리에 임시 저장</p>
 
