@@ -3,8 +3,18 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const {gunzipSync}=require('node:zlib');
 const {routes}=JSON.parse(gunzipSync(fs.readFileSync('docs/audits/2026-10-27-mobile-chapter-top-ad/review.json.gz')));
+const {currentRoute,openChapter}=require('./current-chapter-consolidations.cjs');
+const {held}=require('./current-chapter-holds.cjs');
 const slugs=['energy-laws-and-inspection','draft-flue-gas','character-codes','goal-seek','concentration-conversion','power-formula','management-target-grades','sprinkler-types-operation'];
-const samples=slugs.map(slug=>routes.find(r=>r.endsWith('/'+slug+'/')));assert(samples.every(Boolean));
+const original=slugs.map(slug=>routes.find(r=>r.endsWith('/'+slug+'/')));assert(original.every(Boolean));
+const samples=[...new Set(original.map(route=>{
+ const destination=currentRoute(route);
+ if(!held(destination))return destination;
+ const scope=destination.slice(0,destination.lastIndexOf('/',destination.length-2)+1);
+ const replacement=routes.map(currentRoute).find(r=>r.startsWith(scope)&&!held(r)&&fs.existsSync('dist'+r+'index.html'));
+ assert(replacement,'public replacement sample: '+destination);
+ return replacement;
+}))];
 const base=(process.env.QA_BASE_URL||'http://127.0.0.1:4321').replace(/\/$/,'');
 const out='qa-results/mobile-chapter-top-ad';fs.mkdirSync(out,{recursive:true});
 const report={base,commit:process.env.QA_COMMIT,cases:[],errors:[],device:'Chromium responsive emulation; SDK stub, no live advertising impressions'};
@@ -20,7 +30,7 @@ let browser;
   await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
   const page=await context.newPage();page.on('pageerror',e=>report.errors.push(String(e)));
   for(const route of samples){
-   await page.goto(base+route);await page.evaluate(()=>document.fonts.ready);const d=await page.evaluate(layout);
+   await openChapter(page,base,route);await page.evaluate(()=>document.fonts.ready);const d=await page.evaluate(layout);
    assert.equal(await page.locator('[data-mobile-top-ad]').count(),1);assert.equal(await page.locator('.adfit-placement').count(),1,'existing article advertisement remains');
    assert.equal(d.shown,width<768);assert(d.scroll<=d.client+1,'no page overflow');assert.equal(d.ins,0);assert.equal(d.sdk,0);
    if(width<768){assert.equal(d.height,82);assert.equal(d.mountWidth,320);assert.equal(d.mountHeight,50);assert(Math.abs(d.center-width/2)<=1);assert.equal(d.top,d.gnbBottom);assert(d.breadcrumb>d.bottom);}

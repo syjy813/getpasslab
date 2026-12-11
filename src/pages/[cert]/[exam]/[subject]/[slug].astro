@@ -102,13 +102,14 @@ const deferredQuestionDataset = (
   ? chapter.data.cert_id as DeferredQuestionDataset
   : undefined;
 
-const allChapters = (await getCollection('chapters')).filter(
-  candidate => candidate.data.status === '완료'
+const authoredChapters = (await getCollection('chapters')).filter(
+  candidate => (candidate.data.status === '완료' || candidate.data.status === '비공개')
     && candidate.data.cert_id === chapter.data.cert_id
     && candidate.data.exam === chapter.data.exam,
 );
+const allChapters = authoredChapters.filter(candidate => candidate.data.status === '완료');
 const practiceChapter = chapter.data.practiceChapter
-  ? allChapters.find(candidate => candidate.data.slug === chapter.data.practiceChapter)
+  ? authoredChapters.find(candidate => candidate.data.slug === chapter.data.practiceChapter)
   : chapter;
 if (chapter.data.practiceChapter && (chapter.data.cert_id !== 'fire-safety-manager-level2'
   || !practiceChapter || practiceChapter.data.subject_id !== chapter.data.subject_id
@@ -118,7 +119,7 @@ if (chapter.data.practiceChapter && (chapter.data.cert_id !== 'fire-safety-manag
 const supporting = (questionPracticeEnabled ? chapter.data.supportingQuestions : []).map(reference => {
   const question = questionsById.get(reference.id);
   const target = reference.chapter
-    ? allChapters.find(candidate => candidate.data.slug === reference.chapter)
+    ? authoredChapters.find(candidate => candidate.data.slug === reference.chapter)
     : undefined;
   if (!question || question.review === 'jpg 확필'
     || (reference.chapter && (!target || !target.data.questions.includes(reference.id)))
@@ -133,7 +134,7 @@ const supporting = (questionPracticeEnabled ? chapter.data.supportingQuestions :
     caution: getQuestionCaution(question.cert_id, question.exam, question.id),
     learningContext: {
       note: reference.note,
-      ...(target && subject ? {
+      ...(target && subject && target.data.status === '완료' ? {
         href: withBase(`/${target.data.cert_id}/${target.data.exam}/${subject.slug}/${target.data.slug}/`),
         title: target.data.title,
       } : {}),

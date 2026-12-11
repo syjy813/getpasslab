@@ -1,7 +1,10 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { facilityCategorySlugs, facilityRouteCategorySlugs } from './config/facility';
-import { CERTIFICATIONS } from './config/certifications';
+import { CERTIFICATIONS, getSubject } from './config/certifications';
+import chapterPublicationHolds from './config/chapterPublicationHolds.json';
+
+const heldChapterRoutes = new Set(chapterPublicationHolds);
 import { questionFiles } from './loaders/questions';
 
 const chapterTypeTag = z.enum(['개념', '계산', '절차']);
@@ -32,7 +35,11 @@ const chapters = defineCollection({
     examComment: z.string().optional(),          // 섹션 4 출제 경향 코멘트 (챕터당 1줄)
     order: z.number().default(0),                 // 그룹 내 정렬 순서 (노션 매핑 DB 이관)
     priority: z.enum(['출시 필수', '1차', '2차']).default('1차'), // 작성 우선순위
-    status: z.enum(['미시작', '완료', '통합']).default('미시작'),  // 작성·공개 상태
+    status: z.enum(['미시작', '완료', '통합']).default('미시작'),  // 원본 작성·통합 상태
+  }).transform(data => {
+    const subject = getSubject(data.cert_id, data.exam, data.subject_id);
+    const route = `/${data.cert_id}/${data.exam}/${subject?.slug}/${data.slug}/`;
+    return { ...data, status: data.status === '완료' && heldChapterRoutes.has(route) ? '비공개' as const : data.status };
   }),
 });
 

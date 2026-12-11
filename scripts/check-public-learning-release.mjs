@@ -5,6 +5,8 @@ import { join } from 'node:path';
 const readPage = route => readFileSync(join('dist', route, 'index.html'), 'utf8');
 const chapterConsolidations = JSON.parse(readFileSync('src/config/chapterConsolidations.json', 'utf8'));
 const siteUrl = 'https://getpasslab.co.kr';
+const heldRoutes = new Set(JSON.parse(readFileSync('src/config/chapterPublicationHolds.json', 'utf8')));
+assert.equal(heldRoutes.size, 212, 'approved temporary hold inventory');
 const issue = /data-(?:question-role|deferred-question|instant-practice|practice-src|fire-payload|fire-practice-entry|adfit-(?:unit|floating|responsive)|home-ad|footer-ad|mobile-top-ad)\b|kakaocdn\.net\/kas\/static\/ba\.min\.js|광고 영역 미리보기/;
 if (process.argv.includes('--production')) {
   const base = 'https://getpasslab.co.kr';
@@ -51,7 +53,8 @@ for (const file of readdirSync('dist', { recursive: true })) {
   assert(!/href=["'][^"']*\/fire-safety-manager-level2\/practice\//.test(html)
     || file === 'fire-safety-manager-level2/practice/index.html', `${file} links to the paused exam`);
 }
-assert(pageCount > 500, 'expected the full public site to be built');
+assert.equal(chapterCount, 136, 'approved public chapter count after holds');
+assert(pageCount > 300, 'expected the remaining public site to be built');
 assert(chapterCount > 0, 'expected chapter pages to be checked for hidden header summaries');
 console.log(`[Chapter header] ${chapterCount} chapter pages checked; only exam frequency may appear between title and article.`);
 assert(!existsSync('dist/practice-data'), 'question datasets were published');
@@ -91,5 +94,20 @@ for (const [oldRoute, target] of Object.entries(chapterConsolidations)) {
   const subjectRoute = target.slice(0, target.lastIndexOf('/', target.length - 2) + 1);
   assert(readPage(subjectRoute).includes(`href="${target}"`), `${target}: missing from subject catalog`);
 }
+for (const route of heldRoutes) {
+  assert(!existsSync(join('dist', route, 'index.html')), `${route}: held article emitted`);
+  assert(!sitemapUrls.has(siteUrl + route) && !sitemapUrls.has(siteUrl + route.slice(0,-1)), `${route}: held URL in sitemap`);
+  assert(!Object.hasOwn(chapterConsolidations, route.slice(0,-1)) && !Object.values(chapterConsolidations).includes(route), `${route}: hold overlaps consolidation`);
+}
+for (const file of readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html'))) {
+  const html = readFileSync(join('dist', file), 'utf8');
+  for (const [,href] of html.matchAll(/<a\\b[^>]*\\bhref=["']([^"']+)["']/gi)) {
+    const url = new URL(href, siteUrl + '/' + file.replace(/index\\.html$/, ''));
+    if (url.origin !== siteUrl) continue;
+    const route = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
+    assert(!heldRoutes.has(route), `${file}: link to held chapter ${route}`);
+  }
+}
+console.log(`[Chapter holds] ${heldRoutes.size} unpublished routes checked; no HTML, sitemap entries or internal anchor links.`);
 console.log(`[Chapter consolidation] ${Object.keys(chapterConsolidations).length} redirects verified.`);
 console.log(`[Public learning release] ${pageCount} HTML pages checked; no public practice payloads, source question images, or ad placements.`);
