@@ -1,6 +1,7 @@
 const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
+const { currentQuestions, openChapter } = require('./current-chapter-consolidations.cjs');
 const review = JSON.parse(fs.readFileSync('docs/audits/2026-10-07-industrial-unassigned-links/review.json'));
 const questions = JSON.parse(fs.readFileSync('src/data/questions/industrial-safety.json'));
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
@@ -22,9 +23,15 @@ let browser;
     page.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400) result.errors.push(`${r.status()} ${r.url()}`); });
     const viewport = { width, pages: [] }; result.viewports.push(viewport);
     for (const row of review.chapters) {
-      await page.goto(base + new URL(row.url).pathname, { waitUntil: 'domcontentloaded' }); await page.evaluate(() => document.fonts.ready);
-      assert.equal(await page.locator('h1').count(), 1); assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), row.url);
-      assert.deepEqual(await page.locator('main [data-open]').evaluateAll(es => es.map(e => e.dataset.open)), row.questions);
+      const original = new URL(row.url).pathname;
+      const destination = await openChapter(page, base, original);
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.locator('h1').count(), 1);
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://getpasslab.co.kr' + destination);
+      const assignment = currentQuestions(original, { primary: row.questions, support: [] });
+      const ids = [...assignment.primary, ...assignment.support];
+      assert.deepEqual(await page.locator('main [data-open]').evaluateAll(es => es.map(e => e.dataset.open)), ids);
+      assert(row.questions.every(id => ids.includes(id)), original + ': original question assignments were retained');
       const layout = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, mathErrors: document.querySelectorAll('.katex-error').length }));
       assert(layout.scroll <= layout.width + 1); assert.equal(layout.mathErrors, 0);
       if (row.slug === 'safety-factor') assert((await page.locator('article').textContent()).includes('200/5 = 40 ton'));

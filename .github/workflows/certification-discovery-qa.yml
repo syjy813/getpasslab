@@ -6,6 +6,10 @@ on:
       - 'src/**'
       - 'scripts/*certification*'
       - 'scripts/qa-content-column.cjs'
+      - 'scripts/current-chapter-consolidations.cjs'
+      - 'scripts/qa-chapter-paragraph-spacing.cjs'
+      - 'scripts/qa-question-button-readability.cjs'
+      - 'scripts/qa-image-copy-update.cjs'
       - '.github/workflows/certification-discovery-qa.yml'
 permissions:
   contents: read

@@ -6,7 +6,7 @@ const review=JSON.parse(fs.readFileSync(audit+'/review.json'));
 review.chapters=require('./current-20190804-review.cjs').chapters(review.chapters);
 const questions=JSON.parse(fs.readFileSync('src/data/questions/industrial-safety.json')).filter(q=>q.id.startsWith('20190804_')).sort((a,b)=>a.number-b.number);
 const registry=JSON.parse(fs.readFileSync('src/data/question-assets/industrial-safety.json'));
-const { retired, currentQuestions, checkRedirect } = require('./current-chapter-consolidations.cjs');
+const { retired, currentQuestions, checkRedirect, openChapter } = require('./current-chapter-consolidations.cjs');
 const base=(process.env.QA_BASE_URL||'http://127.0.0.1:4321').replace(/\/$/,'');
 const out=path.resolve('qa-results/industrial-20190804-review');fs.mkdirSync(out,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -27,7 +27,7 @@ let browser;
   for(const row of review.chapters){const route=new URL(row.url).pathname;if(retired(route)){await checkRedirect(page,base,route);continue;}const expected=currentQuestions(route,{primary:row.questions,support:[]});await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),row.url);assert.deepEqual(await page.locator('main [data-open]').evaluateAll(es=>es.map(e=>e.dataset.open)),[...expected.primary,...expected.support]);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
    for(const id of expected.primary.filter(id=>id.startsWith('20190804_'))){const q=questions.find(q=>q.id===id),d=page.locator('#deferred-question-dialog');await page.locator(`[data-open="${id}"]`).click();await d.locator('[data-reveal]').waitFor({state:'visible'});assert.equal(await d.locator('[data-question-body]').textContent(),q.body);await page.keyboard.press('Escape');viewport.publicPopups.push(id)}viewport.pages.push(row.slug);
   }
-  await page.goto(base+'/industrial-safety/written/ergonomics/cutset-pathset/',{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);
+  await openChapter(page,base,'/industrial-safety/written/ergonomics/cutset-pathset/');await page.evaluate(()=>document.fonts.ready);
   await page.locator('[data-open="20190804_033"]').click();await page.locator('dialog[open] [data-reveal]').waitFor({state:'visible'});assert.equal(await page.locator('dialog[open] [data-question-body]').textContent(),questions.find(q=>q.number===33).body);await page.keyboard.press('Escape');viewport.publicPopups.push('20190804_033');
   await page.locator('[data-open="20190804_033"]').evaluate(el=>el.id='qa-source-question');
   for(const q of questions){const img=images[q.id];await page.locator('#qa-source-question').evaluate((el,{q,img})=>{el.dataset.open=q.id;for(const key of ['questionImageSrc','questionImageWidth','questionImageHeight'])delete el.dataset[key];if(img){el.dataset.questionImageSrc=img.url;el.dataset.questionImageWidth=String(img.width);el.dataset.questionImageHeight=String(img.height)}},{q,img});

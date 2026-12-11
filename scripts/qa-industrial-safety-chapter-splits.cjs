@@ -8,7 +8,7 @@ const questions = new Map(JSON.parse(fs.readFileSync('src/data/questions/industr
 const images = new Set(JSON.parse(fs.readFileSync('src/data/question-assets/industrial-safety.json')).map(q => q.id));
 const subjects = { 1: 'safety-management', 2: 'ergonomics', 3: 'mechanical', 4: 'electrical', 5: 'chemical', 6: 'construction' };
 review.chapters = require('./current-20190804-review.cjs').chapters(review.chapters);
-const { retired, currentRoute, currentQuestions, checkRedirect } = require('./current-chapter-consolidations.cjs');
+const { retired, currentRoute, currentQuestions, checkRedirect, openChapter } = require('./current-chapter-consolidations.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const out = path.resolve(process.env.QA_OUTPUT_DIR || 'qa-results/industrial-safety-chapter-splits');
 fs.mkdirSync(out, { recursive: true });
@@ -106,22 +106,27 @@ async function layout(page) {
     }
     // Follow every parent-child return link using the real rendered UI.
     for (const family of review.families) {
-      const parent = bySlug.get(family.parent);
-      if (retired(url(parent))) continue;
+      const source = url(bySlug.get(family.parent));
+      const parent = currentRoute(source);
       for (const slug of family.children) {
-        const child = bySlug.get(slug);
-        await page.goto(base + url(parent), { waitUntil: 'networkidle' });
-        await page.locator(`.related-list a[href="${url(child)}"]`).click();
-        await page.waitForURL(base + url(child));
-        await page.locator(`.related-list a[href="${url(parent)}"]`).click();
-        await page.waitForURL(base + url(parent));
+        const child = currentRoute(url(bySlug.get(slug)));
+        await openChapter(page, base, source);
+        if (parent === child) {
+          assert.equal(await page.locator(`.related-list a[href="${child}"]`).count(), 0, child + ': no link to the current chapter');
+          viewport.navigation.push({ parent: family.parent, child: slug, consolidated: true });
+          continue;
+        }
+        await page.locator(`.related-list a[href="${child}"]`).click();
+        await page.waitForURL(base + child);
+        await page.locator(`.related-list a[href="${parent}"]`).click();
+        await page.waitForURL(base + parent);
         viewport.navigation.push({ parent: family.parent, child: slug, passed: true });
       }
     }
     for (const target of ['/industrial-safety/written/mechanical/lathe-safety/', '/industrial-safety/written/safety-management/accident-analysis-tools/', '/computer-literacy/written/computer-basics/ipv4-ipv6-addresses/', '/energy-management/written/thermal-equipment/boiler-types-construction/']) {
       assert(fs.existsSync('dist' + target + 'index.html'), `missing regression route ${target}`);
       current = `${width}/regression${target}`;
-      assert.equal((await page.goto(base + target, { waitUntil: 'networkidle' })).status(), 200);
+      await openChapter(page, base, target);
       await layout(page);
       viewport.regression.push({ url: target, passed: true });
     }
