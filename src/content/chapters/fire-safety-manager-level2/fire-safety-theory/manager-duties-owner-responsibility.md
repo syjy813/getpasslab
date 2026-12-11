@@ -43,7 +43,7 @@ status: "완료"
 
 <p>다음 업무는 법 제24조제5항에 따라 소방안전관리대상물에만 적용함</p>
 
-<ul><li>소방계획서 작성 및 시행</li><li>자위소방대 및 초기대응체계의 구성, 운영 및 교육</li></ul>
+<ul><li>제1호: 피난계획을 포함한 소방계획서 작성 및 시행</li><li>제2호: 자위소방대 및 초기대응체계의 구성·운영·교육</li><li>제5호: 소방훈련 및 교육</li><li>제7호: 소방안전관리 업무수행 기록 및 유지</li></ul>
 
 ## 업무대행의 범위와 감독
 
@@ -79,7 +79,7 @@ status: "완료"
 
 <p>화재예방법 제24조제5항제7호의 기록 및 유지는 같은 항 <strong>제3호·제4호·제6호</strong>의 업무에 대한 것</p>
 
-<ul><li>피난시설·방화구획·방화시설 관리</li><li>소방시설이나 그 밖의 소방 관련 시설 관리</li></ul>
+<ul><li>제3호: 피난시설·방화구획·방화시설 관리</li><li>제4호: 소방시설이나 그 밖의 소방 관련 시설 관리</li><li>제6호: 화기 취급 감독</li></ul>
 
 <p>자위소방대 조직이나 소방계획서 수립은 별도의 관리 업무<br>해당 번호의 업무수행 기록 대상과 전체 소방안전관리 업무를 구별하되, 별도 교육 및 훈련 기록 등의 의무는 함께 이행</p>
 
@@ -89,4 +89,6 @@ status: "완료"
 
 ## 근거와 기준
 
-- <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1032138549">화재예방법 제24조</a>
+- <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032138435">화재예방법 제24조</a> (제5항 업무 범위)
+- <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=287849">화재예방법 시행규칙</a> 제10조 (업무수행 기록·유지)
+- <a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287389&amp;efYd=20260701&amp;efYn=Y&amp;nwJoYnInfo=Y&amp;chrClsCd=010202&amp;ancYnChk=0">화재예방법 시행령</a> (업무대행 대상 및 업무 · 기존 원고 2026-10-14 확인본)

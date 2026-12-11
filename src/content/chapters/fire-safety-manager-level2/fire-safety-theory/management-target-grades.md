@@ -100,6 +100,10 @@ status: "완료"
 ## 근거와 기준
 
 - <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1032138549">화재예방법 제24조</a>
+- <a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287389&amp;efYd=20260701&amp;efYn=Y&amp;nwJoYnInfo=Y&amp;chrClsCd=010202&amp;ancYnChk=0">화재예방법 시행령</a> (대상물 등급, 관리자 자격, 보조자 선임)
+- <a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287849&amp;efYd=20260701&amp;efYn=Y&amp;nwJoYnInfo=Y&amp;chrClsCd=010202&amp;ancYnChk=0">화재예방법 시행규칙</a> (선임·신고·게시·교육)
+
+통합 전 원고의 법령 확인일: 2026-10-14
 
 <dialog id="fire-bulk-image-dialog" class="sample-image-layer" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="320" height="320" alt=""></div></dialog>
 

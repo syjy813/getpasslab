@@ -111,7 +111,7 @@ status: "완료"
 
 ### 이름이 비슷한 장치 구별
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th scope="col">장치</th><th scope="col">역할</th></tr></thead><tbody><tr><th scope="row">압력챔버</th><td>배관 압력의 검지와 펌프 기동 신호</td></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th scope="col">장치</th><th scope="col">역할</th></tr></thead><tbody><tr><th scope="row">압력챔버</th><td>배관 압력의 검지와 펌프 기동 신호</td></tr><tr><th scope="row">물올림수조</th><td>수원이 펌프보다 낮을 때 흡입측과 펌프에 물 유지</td></tr></tbody></table></div>
 
 <p>압력챔버를 기동용수압개폐장치로 사용하는 경우 용적은 <strong>100L 이상</strong><br>물올림수조도 100L 이상이라는 수치가 나오지만 두 장치의 목적은 다름</p>
 
@@ -123,6 +123,8 @@ status: "완료"
 
 ## 근거와 기준
 
+- <a href="https://www.law.go.kr/admRulLsInfoP.do?admRulId=83615&amp;efYd=0">NFTC 102</a> (순환배관, 압력챔버 및 물올림장치)
+- <a href="https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000248748">기동용수압개폐장치의 형식승인 및 제품검사의 기술기준</a> 제2조·제7조·제9조 (통합 이전 원고의 근거)
 - <a href="https://www.law.go.kr/lbook/lbInfoR.do?lbookSeq=105439">소방청 화재안전성능기준 목록</a>
 
 <dialog id="fire-bulk-image-dialog" class="sample-image-layer fire-original-dialog" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="380" height="600" alt=""></div></dialog>
