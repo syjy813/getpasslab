@@ -8,7 +8,7 @@ summary: "평균동작시간, 고장률 λ의 역수"
 questions: [20200926_039]
 order: 3
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

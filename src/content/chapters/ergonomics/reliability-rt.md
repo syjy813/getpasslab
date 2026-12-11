@@ -5,7 +5,7 @@ subject_id: 2
 group: 신뢰도·수명
 tags: [계산]
 summary: "욕조곡선, 평균동작시간, 독립 요소의 직렬·병렬 신뢰도 계산"
-questions: [20220424_024]
+questions: ["20220424_024", "20200926_039", "20210814_035", "20190804_037", "20180819_040"]
 order: 2
 priority: 1차
 status: 완료
@@ -71,7 +71,3 @@ MTTF는 고장까지 걸리는 시간의 평균임
 따라서 전체 신뢰도는 0.99 × 0.95 = 0.9405임
 센서 두 개를 병렬로 묶어도 그 뒤의 제어기가 정지하면 시스템 전체가 작동하지 않음
 구성요소가 몇 개인지보다 어느 부분의 성공이 최종 기능에 반드시 필요한지를 먼저 표시한 뒤, 묶음별로 계산함
-
-## 평균동작시간과 시스템 구성 기출
-
-운전시간과 고장 수를 사용하는 [MTTF 계산](/industrial-safety/written/ergonomics/mttf/)과 전체 기능의 성공 조건을 따지는 [직렬·병렬 신뢰도](/industrial-safety/written/ergonomics/series-parallel-reliability/)의 문항을 비교함

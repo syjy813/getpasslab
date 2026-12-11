@@ -8,7 +8,7 @@ summary: 금속외함·150V 초과·물기 장소
 questions: [20200926_067]
 order: 1
 priority: 1차
-status: 완료
+status: "통합"
 ---
 
 ## 핵심 개념

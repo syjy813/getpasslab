@@ -9,7 +9,7 @@ group: "소방시설 점검"
 tags: ["절차"]
 summary: "감지기 A·B와 수동 입력에서 밸브 개방 및 실제 방수까지 상태 구분"
 questions: []
-related: ["preaction-panel-state-reading", "pump-manual-auto-reading"]
+related: ["pump-manual-auto-reading", "sprinkler-types-operation"]
 order: 54
 priority: "출시 필수"
 status: "완료"
@@ -89,10 +89,6 @@ status: "완료"
 표시가 초기화되었다는 설명만으로 밸브 복귀, 누설 여부, 2차측 수로와 펌프 자동 상태까지 확인된 것으로 읽지 않음
 수록된 복구 순서 문제는 1차측 차단과 배수 상태 확인, 수신기 및 솔레노이드 복귀, 밸브의 재설정과 누설 확인, 2차측 개방 및 펌프 자동 상태 확인을 구별해 읽음
 밸브의 재설정 방식은 설비 형식에 따라 달라지므로 문제에 제시된 계통과 복구 조건을 함께 확인함
-
-## 감시제어반 판독 연습
-
-입력 표시, 기동 명령, 개방 확인을 구별하는 문제는 [준비작동식 감시제어반 상태 판독](/fire-safety-manager-level2/written/fire-safety-practice/preaction-panel-state-reading/)에서 그림과 함께 다시 확인함
 
 ## 근거와 기준
 

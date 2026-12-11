@@ -36,7 +36,7 @@ status: "완료"
 
 그림은 분기 위치와 밸브 작동 원리를 설명한 부분 도식이며 흡입계통과 성능시험배관은 생략
 
-[체절·정격·최대운전의 판정](/fire-safety-manager-level2/written/fire-safety-practice/pump-performance-tests/)과 [성능시험 배관의 밸브 상태](/fire-safety-manager-level2/written/fire-safety-practice/pump-test-piping-valves/)는 별도 챕터에서 확인
+[체절·정격·최대운전의 판정](/fire-safety-manager-level2/written/fire-safety-practice/pump-performance-tests/)과 [성능시험 배관의 밸브 상태](/fire-safety-manager-level2/written/fire-safety-practice/pump-performance-tests/)는 별도 챕터에서 확인
 
 <p class="fire-source-note">확인 근거: <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000281772" target="_blank" rel="noopener">NFTC 102</a> 2.2.1.8 및 2.3.8, 기존 소방펌프 구성 문항과 대조</p>
 

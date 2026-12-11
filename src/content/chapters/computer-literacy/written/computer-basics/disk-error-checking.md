@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150307_007", "note": "파일 손상 복구와 �
 related: []
 order: 66
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 무엇을 검사하는가

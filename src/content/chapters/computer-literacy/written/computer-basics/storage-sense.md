@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 64
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 저장 공간 확인

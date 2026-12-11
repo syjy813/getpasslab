@@ -9,7 +9,7 @@ group: "소방시설 점검"
 tags: ["절차"]
 summary: "전체 판에서 감시제어반과 동력제어반의 역할을 구분하고 평상시 선택 위치와 수동 기동 절차를 확인함"
 questions: []
-related: ["pump-manual-auto-reading", "pump-test-piping-valves"]
+related: ["pump-manual-auto-reading", "pump-performance-tests"]
 order: 50
 priority: "출시 필수"
 status: "완료"

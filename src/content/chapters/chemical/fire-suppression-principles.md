@@ -8,7 +8,7 @@ summary: 냉각·질식·제거·억제(부촉매)
 questions: [20210307_093]
 order: 2
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

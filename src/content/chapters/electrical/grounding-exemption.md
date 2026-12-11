@@ -8,7 +8,7 @@ summary: "교류 150V·직류 300V (함정: 반대 출제)"
 questions: [20210307_062, 20200822_075]
 order: 3
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

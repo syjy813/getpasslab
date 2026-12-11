@@ -12,7 +12,7 @@ examComment: 수록 기출 86문항이 25개 회차에서 확인되며, 수면·
 related: [boiler-auxiliary-equipment, boiler-protection-devices, environmental-pollution-control]
 order: 4
 priority: 출시 필수
-status: 완료
+status: "통합"
 ---
 
 ## 주요 계측장치
