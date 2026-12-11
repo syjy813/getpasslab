@@ -15,6 +15,10 @@ priority: "출시 필수"
 status: "완료"
 ---
 
+<link rel="stylesheet" href="/styles/fire-bulk-visual.css">
+<link rel="stylesheet" href="/styles/fire-panel-lessons.css?v=fire-image-copy-20261028">
+<link rel="stylesheet" href="/styles/fire-original-plan.css">
+
 <p>가스계 설비 그림은 기동을 전달하는 경로와 실제로 방출됐음을 알리는 확인 신호를 나누어 읽음.</p>
 
 ## 설비의 구성과 방출 방식
@@ -23,7 +27,7 @@ status: "완료"
 
 <p><strong>전역방출</strong>은 구획된 방호구역 전체, <strong>국소방출</strong>은 특정 방호대상물 주변에 약제를 적용<br><strong>호스릴</strong>은 사람이 호스와 노즐을 조작하는 방식</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/gas-discharge-methods-v2.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/gas-discharge-methods-v2.svg" alt="구획된 공간 전체의 전역방출, 기계 주변의 국소방출, 사람이 호스와 노즐을 조작하는 호스릴 방식을 비교"></a><figcaption>구획된 공간 전체의 전역방출, 기계 주변의 국소방출, 사람이 호스와 노즐을 조작하는 호스릴 방식을 비교</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>가스계 소화설비의 세 방출 방식</strong></figcaption><img src="/images/fire-safety-manager-level2/gas-discharge-methods-v2.svg" alt="구획된 공간 전체의 전역방출, 기계 주변의 국소방출, 사람이 호스와 노즐을 조작하는 호스릴 방식을 비교" width="380" height="628" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/gas-discharge-methods-v2.svg" data-fire-alt="구획된 공간 전체의 전역방출, 기계 주변의 국소방출, 사람이 호스와 노즐을 조작하는 호스릴 방식을 비교" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 ### ①전역방출은 구획 공간 전체
 
@@ -63,7 +67,7 @@ status: "완료"
 
 <p>가스계 설비의 신호와 연동을 점검할 때에는 감지기를 작동시키기 전에 <strong>실제 방출 경로의 차단과 분리를 확인</strong><br>사람을 대피시킨 것만으로 오방출 방지조치를 대신하지 않음</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/gas-pretest-safety-stages-v1.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/gas-pretest-safety-stages-v1.svg" alt="실제 방출 차단 확인 후 신호와 경보를 시험하고, 정지 또는 분리한 장치를 기록과 대조해 복구하는 점검 구분"></a><figcaption>실제 방출 차단 확인 후 신호와 경보를 시험하고, 정지 또는 분리한 장치를 기록과 대조해 복구하는 점검 구분</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>가스계 점검의 준비와 복구</strong></figcaption><img src="/images/fire-safety-manager-level2/gas-pretest-safety-stages-v1.svg" alt="실제 방출 차단 확인 후 신호와 경보를 시험하고, 정지 또는 분리한 장치를 기록과 대조해 복구하는 점검 구분" width="380" height="600" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/gas-pretest-safety-stages-v1.svg" data-fire-alt="실제 방출 차단 확인 후 신호와 경보를 시험하고, 정지 또는 분리한 장치를 기록과 대조해 복구하는 점검 구분" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 <p>방출 회로, 솔레노이드, 기동용 배관 등 확인할 부분은 설비별 승인 회로도와 점검 절차로 판단</p>
 
@@ -99,7 +103,7 @@ status: "완료"
 
 <p><strong>기동 명령</strong>은 설비를 작동시키도록 내보내는 신호<br><strong>확인 신호</strong>는 감시하는 장치나 배관의 상태를 검지해 들어오는 신호</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/gas-actuation-feedback-v1.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/gas-actuation-feedback-v1.svg" alt="위는 제어반 기동 명령이 솔레노이드와 기동용기로 전달되는 쪽, 아래는 감시 대상 배관의 압력스위치 입력으로 표시를 확인하는 쪽의 개념 비교"></a><figcaption>위는 제어반 기동 명령이 솔레노이드와 기동용기로 전달되는 쪽, 아래는 감시 대상 배관의 압력스위치 입력으로 표시를 확인하는 쪽의 개념 비교</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>기동 명령과 압력 검지 신호</strong></figcaption><img src="/images/fire-safety-manager-level2/gas-actuation-feedback-v1.svg" alt="위는 제어반 기동 명령이 솔레노이드와 기동용기로 전달되는 쪽, 아래는 감시 대상 배관의 압력스위치 입력으로 표시를 확인하는 쪽의 개념 비교" width="380" height="640" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/gas-actuation-feedback-v1.svg" data-fire-alt="위는 제어반 기동 명령이 솔레노이드와 기동용기로 전달되는 쪽, 아래는 감시 대상 배관의 압력스위치 입력으로 표시를 확인하는 쪽의 개념 비교" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 <p>그림은 기동용기 쪽과 압력스위치의 확인 신호를 나눠 설명한 예시이며 전체 기동관과 약제배관의 연결은 생략</p>
 
@@ -130,3 +134,7 @@ status: "완료"
 ## 학습용 적용 사례
 
 <p>학습용 그림에 기동 신호는 들어왔지만 방출 확인 표시가 나타나지 않았다고 가정함. 솔레노이드와 기동용기 쪽의 명령을 봤다는 사실만으로 실제 방출이 확인됐다고 해석하지 않음. 시험 상태를 묻는 문제에서는 그림이 실제 방출인지 점검용으로 격리된 상태인지 먼저 확인함.</p>
+
+<dialog id="fire-bulk-image-dialog" class="sample-image-layer fire-original-dialog" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="380" height="600" alt=""></div></dialog>
+
+<script src="/scripts/fire-bulk-zoom.js" defer></script>

@@ -3,6 +3,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const readPage = route => readFileSync(join('dist', route, 'index.html'), 'utf8');
+const chapterConsolidations = JSON.parse(readFileSync('src/config/chapterConsolidations.json', 'utf8'));
+const siteUrl = 'https://getpasslab.co.kr';
 const issue = /data-(?:question-role|deferred-question|instant-practice|practice-src|fire-payload|fire-practice-entry|adfit-(?:unit|floating|responsive)|home-ad|footer-ad|mobile-top-ad)\b|kakaocdn\.net\/kas\/static\/ba\.min\.js|광고 영역 미리보기/;
 if (process.argv.includes('--production')) {
   const base = 'https://getpasslab.co.kr';
@@ -68,4 +70,26 @@ frequencyBeforeArticle('industrial-safety/written/safety-management/safety-educa
 assert(!readPage('fire-safety-manager-level2/written/fire-safety-theory/management-target-grades').includes('번 나왔어요.'));
 assert(readPage('fire-safety-manager-level2/practice').includes('문제 풀이를 잠시 쉬어갑니다'));
 assert(existsSync('dist/ads.txt') && existsSync('dist/robots.txt'));
+
+const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url));
+const verifiedTargets = new Set();
+for (const [oldRoute, target] of Object.entries(chapterConsolidations)) {
+  const formerUrl = siteUrl + oldRoute;
+  const redirect = readPage(oldRoute);
+  assert(redirect.includes(`content="0;url=${target}"`), `${oldRoute}: redirect destination changed`);
+  assert(!redirect.includes('<article'), `${oldRoute}: source article still public`);
+  assert(!sitemapUrls.has(formerUrl) && !sitemapUrls.has(formerUrl + '/'),
+    `${oldRoute}: redirected URL still in sitemap`);
+  if (verifiedTargets.has(target)) continue;
+  verifiedTargets.add(target);
+  const canonicalUrl = siteUrl + target;
+  const chapter = readPage(target);
+  assert(chapter.includes('<article>'), `${target}: missing representative article`);
+  assert(chapter.includes(`rel="canonical" href="${canonicalUrl}"`), `${target}: incorrect canonical URL`);
+  assert(sitemapUrls.has(canonicalUrl), `${target}: representative article missing from sitemap`);
+  const subjectRoute = target.slice(0, target.lastIndexOf('/', target.length - 2) + 1);
+  assert(readPage(subjectRoute).includes(`href="${target}"`), `${target}: missing from subject catalog`);
+}
+console.log(`[Chapter consolidation] ${Object.keys(chapterConsolidations).length} redirects verified.`);
 console.log(`[Public learning release] ${pageCount} HTML pages checked; no public practice payloads, source question images, or ad placements.`);

@@ -15,6 +15,9 @@ priority: "출시 필수"
 status: "완료"
 ---
 
+<link rel="stylesheet" href="/styles/fire-bulk-visual.css">
+<link rel="stylesheet" href="/styles/fire-panel-lessons.css?v=fire-image-copy-20261028">
+
 <p>제어반에서 펌프를 어떻게 기동하도록 선택했는지와 표시등이 보여 주는 현재 운전을 따로 읽음.</p>
 
 ## 감시제어반의 명령과 동력제어반의 운전
@@ -23,7 +26,7 @@ status: "완료"
 
 <p><strong>감시제어반</strong>은 펌프, 전원, 수위 및 밸브 상태를 감시하고 제어 명령을 내림<br><strong>동력제어반(MCC)</strong>은 전동기에 실제 전원을 공급하고 운전을 제어</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/pump-control-full-panel-v2.webp" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/pump-control-full-panel-v2.webp" alt="감시제어반은 연동, 두 펌프의 수동 명령 스위치는 정지. 동력제어반 주펌프는 수동, 충압펌프는 자동 선택이며 두 펌프의 기동 표시는 꺼지고 정지 표시는 켜진 상태"></a><figcaption>감시제어반은 연동, 두 펌프의 수동 명령 스위치는 정지. 동력제어반 주펌프는 수동, 충압펌프는 자동 선택이며 두 펌프의 기동 표시는 꺼지고 정지 표시는 켜진 상태</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>펌프 제어반의 선택 위치와 운전 상태</strong></figcaption><div class="fire-panel-artwork" style="--panel-ratio:1536/818;--panel-offset:-10.51344743%"><img src="/images/fire-safety-manager-level2/pump-control-full-panel-v2.webp" alt="감시제어반은 연동, 두 펌프의 수동 명령 스위치는 정지. 동력제어반 주펌프는 수동, 충압펌프는 자동 선택이며 두 펌프의 기동 표시는 꺼지고 정지 표시는 켜진 상태" width="1536" height="1024" loading="lazy" decoding="async"></div><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/pump-control-full-panel-v2.webp" data-fire-alt="감시제어반은 연동, 두 펌프의 수동 명령 스위치는 정지. 동력제어반 주펌프는 수동, 충압펌프는 자동 선택이며 두 펌프의 기동 표시는 꺼지고 정지 표시는 켜진 상태" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">전체 판 확대 ↗</button></figure></div>
 
 ### 전체 판에서 조작부와 표시등 구분
 
@@ -78,3 +81,7 @@ status: "완료"
 ## 학습용 적용 사례
 
 <p>주펌프 선택스위치는 수동 쪽이고 주펌프 정지등이 켜져 있다고 가정함. 수동으로 설정돼 있다는 사실만으로 현재 운전 중이라고 해석하지 않음. 충압펌프가 자동에 놓여 있고 현재 정지 상태라면 자동 대기 여부와 실제 기동에 필요한 조건을 따로 봄. 조작 버튼과 상태 표시등도 서로 다른 정보로 읽음.</p>
+
+<dialog id="fire-bulk-image-dialog" class="sample-image-layer fire-panel-dialog" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">전체 판 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><div class="fire-panel-artwork" style="--panel-ratio:1536/818;--panel-offset:-10.51344743%"><img width="1536" height="1024" alt=""></div></div></dialog>
+
+<script src="/scripts/fire-bulk-zoom.js" defer></script>

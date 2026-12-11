@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const yaml = require('js-yaml');
 const redirects = require('../src/config/chapterConsolidations.json');
 
 const targets = new Set(Object.values(redirects));
@@ -12,15 +13,19 @@ const sources = new Map(fs.readdirSync(contentRoot, { recursive: true })
   .map(file => [path.basename(file, '.md'), file]));
 
 const retired = route => Object.hasOwn(redirects, route.replace(/\/$/, ''));
+const currentRoute = route => redirects[route.replace(/\/$/, '')] ?? route;
 
 function currentQuestions(route, prior) {
+  route = currentRoute(route);
   if (!targets.has(route)) return prior;
   const slug = route.split('/').at(-2);
   const source = fs.readFileSync(path.join(contentRoot, sources.get(slug)), 'utf8').split('---', 2)[1];
-  const value = name => source.match(new RegExp('^' + name + ': (.+)$', 'm'))?.[1];
-  const primary = JSON.parse(value('questions') || '[]');
-  const support = JSON.parse(value('supportingQuestions') || '[]').map(row => row.id);
-  return { title: JSON.parse(value('title')), primary, support };
+  const fields = yaml.load(source, { schema: yaml.FAILSAFE_SCHEMA });
+  return {
+    title: fields.title,
+    primary: fields.questions ?? [],
+    support: (fields.supportingQuestions ?? []).map(row => row.id),
+  };
 }
 
 async function checkRedirect(page, base, source) {
@@ -34,4 +39,4 @@ async function checkRedirect(page, base, source) {
   assert.equal(await page.locator('main h1').count(), 1, destination);
 }
 
-module.exports = { redirects, retired, currentQuestions, checkRedirect };
+module.exports = { redirects, retired, currentRoute, currentQuestions, checkRedirect };

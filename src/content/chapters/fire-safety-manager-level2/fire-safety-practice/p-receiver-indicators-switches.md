@@ -15,6 +15,10 @@ priority: "출시 필수"
 status: "완료"
 ---
 
+<link rel="stylesheet" href="/styles/fire-bulk-visual.css">
+<link rel="stylesheet" href="/styles/fire-panel-lessons.css?v=fire-image-copy-20261028">
+<link rel="stylesheet" href="/styles/fire-original-plan.css">
+
 <p>P형 수신기에서는 입력이 들어온 지구, 시험으로 만들어진 표시, 현장에서 실제 확인해야 할 조건을 함께 읽음.</p>
 
 ## 수신기 표시등·스위치와 회로 번호
@@ -23,7 +27,7 @@ status: "완료"
 
 <p><strong>교류전원</strong>은 상용전원이 들어오는지, <strong>스위치주의</strong>는 시험이나 정지 선택이 정상 위치를 벗어났는지 알려줌</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/receiver-normal-major-v2.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/receiver-normal-major-v2.svg" alt="평상시 교류전원과 전압지시 정상 켜짐, 예비전원감시와 스위치주의 꺼짐. 별도 카드의 스위치주의 켜짐 또는 점멸은 스위치 위치 확인 대상"></a><figcaption>평상시 교류전원과 전압지시 정상 켜짐, 예비전원감시와 스위치주의 꺼짐. 별도 카드의 스위치주의 켜짐 또는 점멸은 스위치 위치 확인 대상</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>평상시 표시와 스위치주의</strong></figcaption><img src="/images/fire-safety-manager-level2/receiver-normal-major-v2.svg" alt="평상시 교류전원과 전압지시 정상 켜짐, 예비전원감시와 스위치주의 꺼짐. 별도 카드의 스위치주의 켜짐 또는 점멸은 스위치 위치 확인 대상" width="380" height="534" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/receiver-normal-major-v2.svg" data-fire-alt="평상시 교류전원과 전압지시 정상 켜짐, 예비전원감시와 스위치주의 꺼짐. 별도 카드의 스위치주의 켜짐 또는 점멸은 스위치 위치 확인 대상" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 <p>그림은 예비전원감시등이 배터리 이상을 알리는 P형 수신기의 주요 표시부 예시</p>
 
@@ -61,7 +65,7 @@ status: "완료"
 
 <p>동작시험은 수신기에 화재 신호를 수동으로 입력해 화재 표시, 지구 표시 및 음향장치의 작동을 확인하는 시험</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/receiver-operation-full-panel-v2.webp" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/receiver-operation-full-panel-v2.webp" alt="동작시험과 자동복구가 선택된 P형 5회로 수신기 전체 판. 회로선택 1, 화재 및 1회로 표시 켜짐, 발신기 및 도통시험 결과 표시는 꺼짐"></a><figcaption>동작시험과 자동복구가 선택된 P형 5회로 수신기 전체 판. 회로선택 1, 화재 및 1회로 표시 켜짐, 발신기 및 도통시험 결과 표시는 꺼짐</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>동작시험과 자동복구 선택</strong></figcaption><div class="fire-panel-artwork" style="--panel-ratio:1536/818;--panel-offset:-11.00244499%"><img src="/images/fire-safety-manager-level2/receiver-operation-full-panel-v2.webp" alt="동작시험과 자동복구가 선택된 P형 5회로 수신기 전체 판. 회로선택 1, 화재 및 1회로 표시 켜짐, 발신기 및 도통시험 결과 표시는 꺼짐" width="1536" height="1024" loading="lazy" decoding="async"></div><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/receiver-operation-full-panel-v2.webp" data-fire-alt="동작시험과 자동복구가 선택된 P형 5회로 수신기 전체 판. 회로선택 1, 화재 및 1회로 표시 켜짐, 발신기 및 도통시험 결과 표시는 꺼짐" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">전체 판 확대 ↗</button></figure></div>
 
 <p><strong>회로도통시험은 배선의 연결 상태를 확인하는 별도 시험</strong>이며, 동작시험이 정상이어도 현장의 감지기까지 정상이라고 단정할 수 없음</p>
 
@@ -103,7 +107,7 @@ status: "완료"
 
 <p><strong>화재 표시는 신호의 수신, 지구 표시는 해당 경계구역, 발신기 표시는 발신기 조작 여부를 판독하는 단서</strong></p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/receiver-transmitter-full-panel-v2.webp" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/receiver-transmitter-full-panel-v2.webp" alt="동작시험 등 시험 선택이 해제된 수신기 전체 판. 회로선택 OFF, 화재 및 3회로 지구 표시와 발신기 표시가 켜져 있음"></a><figcaption>동작시험 등 시험 선택이 해제된 수신기 전체 판. 회로선택 OFF, 화재 및 3회로 지구 표시와 발신기 표시가 켜져 있음</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>발신기 입력과 3회로 표시</strong></figcaption><div class="fire-panel-artwork" style="--panel-ratio:1536/818;--panel-offset:-11.00244499%"><img src="/images/fire-safety-manager-level2/receiver-transmitter-full-panel-v2.webp" alt="동작시험 등 시험 선택이 해제된 수신기 전체 판. 회로선택 OFF, 화재 및 3회로 지구 표시와 발신기 표시가 켜져 있음" width="1536" height="1024" loading="lazy" decoding="async"></div><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/receiver-transmitter-full-panel-v2.webp" data-fire-alt="동작시험 등 시험 선택이 해제된 수신기 전체 판. 회로선택 OFF, 화재 및 3회로 지구 표시와 발신기 표시가 켜져 있음" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">전체 판 확대 ↗</button></figure></div>
 
 <p>먼저 동작시험이 선택되어 있는지 확인<br>수신기 자체 시험 중인 상태와 현장 장치에서 신호가 들어온 상태를 구별</p>
 
@@ -168,3 +172,7 @@ status: "완료"
 ## 학습용 적용 사례
 
 <p>화재 표시가 들어온 순서만으로 감지기 동작과 발신기 조작을 같은 입력이라고 보지 않음. 수신기가 시험 모드인지와 어느 회로의 표시가 올라왔는지 확인함. 비화재보라고 의심되는 사례에서도 실제 현장 상태 확인과 시험 표시 해제 또는 원인 제거 후 수신기 복구는 서로 다른 단계임.</p>
+
+<dialog id="fire-bulk-image-dialog" class="sample-image-layer fire-original-dialog" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="380" height="600" alt=""></div></dialog>
+
+<script src="/scripts/fire-bulk-zoom.js" defer></script>

@@ -42,11 +42,8 @@ jobs:
           SITE_QUESTION_PRACTICE: "true"
         run: npm run build
 
-      - name: Validate computer literacy publication
-        run: npm run check:computer-literacy
-
-      - name: Validate C1 chapters and canonical question assignments
-        run: npm run check:computer-literacy-c1
+      - name: Validate the frozen computer literacy publication and C1 review
+        run: node scripts/ci-archived-history.cjs "node scripts/check-computer-literacy-publication.mjs && node scripts/check-computer-literacy-c1.mjs"
 
       - name: Validate deferred question delivery
         run: npm run check:deferred-question-content

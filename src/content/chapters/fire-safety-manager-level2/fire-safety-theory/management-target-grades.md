@@ -15,6 +15,8 @@ priority: "출시 필수"
 status: "완료"
 ---
 
+<link rel="stylesheet" href="/styles/fire-bulk-visual.css">
+
 <p>선임 문제에서는 대상물의 등급을 먼저 정하고 관리자 자격, 보조자 요건, 선임 이후 발생하는 의무를 나누어 판정함.</p>
 
 ## 대상물의 등급 조건
@@ -71,7 +73,7 @@ status: "완료"
 
 <p>사용승인·소유권 취득·종전 관리자 해임 등 법정 사유가 발생하면 <strong>30일 이내 선임 → 선임한 날부터 14일 이내 신고</strong></p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/appointment-timeline-v1.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/appointment-timeline-v1.svg" alt="사유 발생 → 30일 이내 선임 → 선임 후 14일 신고 → 선임 후 6개월 교육"></a><figcaption>사유 발생 → 30일 이내 선임 → 선임 후 14일 신고 → 선임 후 6개월 교육</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals"><figure><figcaption><strong>선임·신고·교육의 서로 다른 기한</strong></figcaption><img src="/images/fire-safety-manager-level2/appointment-timeline-v1.svg" alt="사유 발생 → 30일 이내 선임 → 선임 후 14일 신고 → 선임 후 6개월 교육" width="320" height="327" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/appointment-timeline-v1.svg" data-fire-alt="사유 발생 → 30일 이내 선임 → 선임 후 14일 신고 → 선임 후 6개월 교육" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>절차</th><th>기간·판별 단서</th></tr></thead><tbody><tr><td>선임</td><td>사유 발생일부터 30일 이내</td></tr><tr><td>선임신고</td><td><ul><li>선임일부터 14일 이내</li><li>관할 소방본부장 또는 소방서장</li></ul></td></tr><tr><td>현황표 게시</td><td><ul><li>출입자가 쉽게 알 수 있는 위치</li><li>관리자 성명·연락처 등 표시</li></ul></td></tr><tr><td>관리자 최초 실무교육</td><td>선임일부터 6개월 이내</td></tr><tr><td>이후 실무교육</td><td>최초 교육일을 기준으로 2년마다 1회 이상</td></tr></tbody></table></div>
 
@@ -98,3 +100,7 @@ status: "완료"
 ## 근거와 기준
 
 - <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1032138549">화재예방법 제24조</a>
+
+<dialog id="fire-bulk-image-dialog" class="sample-image-layer" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="320" height="320" alt=""></div></dialog>
+
+<script src="/scripts/fire-bulk-zoom.js" defer></script>

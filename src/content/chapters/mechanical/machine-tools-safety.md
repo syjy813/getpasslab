@@ -53,7 +53,12 @@ examComment: 수록 기출은 절삭가공에서 프레스 제외와 전기용�
 
 <p>선반은 <strong>일감을 회전시키고 바이트로 깎는 기계</strong>임</p>
 
-<figure class="chapter-figure"><a href="/images/industrial-safety/lathe-motion-illustrated-v3.webp" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/industrial-safety/lathe-motion-illustrated-v3.webp" alt="전체 선반과 가공부 확대 그림. ① 척이 ② 일감을 잡고 함께 회전하며, ③ 바이트 끝이 일감 표면을 깎는다. 회전 화살표는 움직임의 예시이며 방호장치는 생략했다"></a><figcaption>전체 선반과 가공부 확대 그림. ① 척이 ② 일감을 잡고 함께 회전하며, ③ 바이트 끝이 일감 표면을 깎는다. 회전 화살표는 움직임의 예시이며 방호장치는 생략했다</figcaption></figure>
+<div class="learning-visuals learning-visuals--single learning-visuals--lathe">
+<figure>
+<figcaption><strong>선반의 일감·척·바이트</strong><span>방호장치 생략 · 회전방향은 예시</span></figcaption>
+<img src="/images/industrial-safety/lathe-motion-illustrated-v3.webp" alt="전체 선반과 가공부 확대 그림. ① 척이 ② 일감을 잡고 함께 회전하며, ③ 바이트 끝이 일감 표면을 깎는다. 회전 화살표는 움직임의 예시이며 방호장치는 생략했다" width="1200" height="1800" loading="lazy" decoding="async" />
+</figure>
+</div>
 
 <ul><li><strong>척</strong>: 일감을 잡아 회전시키는 장치</li><li><strong>일감(공작물)</strong>: 가공할 재료</li><li><strong>바이트</strong>: 재료를 깎는 날이 달린 공구</li></ul>
 
@@ -91,7 +96,12 @@ examComment: 수록 기출은 절삭가공에서 프레스 제외와 전기용�
 
 <p>밀링은 <strong>여러 날이 달린 커터가 회전하며 일감을 깎는 기계</strong>임</p>
 
-<figure class="chapter-figure"><a href="/images/industrial-safety/milling-motion-illustrated-v1.webp" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/industrial-safety/milling-motion-illustrated-v1.webp" alt="전체 수평형 밀링과 가공부 확대 그림. ① 컬럼 옆의 ② 커터가 회전하고, ④ 바이스에 고정된 ③ 일감은 테이블과 함께 이동한다. 화살표는 움직임 예시이며 방호장치는 생략했다"></a><figcaption>전체 수평형 밀링과 가공부 확대 그림. ① 컬럼 옆의 ② 커터가 회전하고, ④ 바이스에 고정된 ③ 일감은 테이블과 함께 이동한다. 화살표는 움직임 예시이며 방호장치는 생략했다</figcaption></figure>
+<div class="learning-visuals learning-visuals--single learning-visuals--milling">
+<figure>
+<figcaption><strong>밀링의 커터·컬럼·바이스</strong><span>수평형 예시, 방호장치 생략</span></figcaption>
+<img src="/images/industrial-safety/milling-motion-illustrated-v1.webp" alt="전체 수평형 밀링과 가공부 확대 그림. ① 컬럼 옆의 ② 커터가 회전하고, ④ 바이스에 고정된 ③ 일감은 테이블과 함께 이동한다. 화살표는 움직임 예시이며 방호장치는 생략했다" width="1200" height="2000" loading="lazy" decoding="async" />
+</figure>
+</div>
 
 <p>일감은 테이블에 고정하고 커터에 대해 이동시켜 가공함</p>
 
@@ -127,7 +137,12 @@ examComment: 수록 기출은 절삭가공에서 프레스 제외와 전기용�
 
 <p>드릴은 <strong>드릴날을 회전시켜 일감에 구멍을 뚫는 기계</strong>임</p>
 
-<figure class="chapter-figure"><a href="/images/industrial-safety/drill-motion-illustrated-v1.webp" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/industrial-safety/drill-motion-illustrated-v1.webp" alt="전체 고정식 드릴과 가공부 확대 그림. ① 스핀들에 연결된 ② 척이 ③ 드릴날을 잡고 함께 회전하며, ⑤ 바이스에 고정된 ④ 일감에 구멍을 뚫는다. 척 렌치는 꽂혀 있지 않으며 방호장치는 생략했다"></a><figcaption>전체 고정식 드릴과 가공부 확대 그림. ① 스핀들에 연결된 ② 척이 ③ 드릴날을 잡고 함께 회전하며, ⑤ 바이스에 고정된 ④ 일감에 구멍을 뚫는다. 척 렌치는 꽂혀 있지 않으며 방호장치는 생략했다</figcaption></figure>
+<div class="learning-visuals learning-visuals--single learning-visuals--drill">
+<figure>
+<figcaption><strong>드릴의 척·스핀들·일감</strong><span>고정식 예시, 방호장치 생략</span></figcaption>
+<img src="/images/industrial-safety/drill-motion-illustrated-v1.webp" alt="전체 고정식 드릴과 가공부 확대 그림. ① 스핀들에 연결된 ② 척이 ③ 드릴날을 잡고 함께 회전하며, ⑤ 바이스에 고정된 ④ 일감에 구멍을 뚫는다. 척 렌치는 꽂혀 있지 않으며 방호장치는 생략했다" width="1200" height="2000" loading="lazy" decoding="async" />
+</figure>
+</div>
 
 <ul><li><strong>척</strong>: 드릴날을 잡는 장치</li><li><strong>척 렌치</strong>: 척을 조이거나 푸는 공구</li><li><strong>스핀들</strong>: 드릴날을 회전시키는 주축</li></ul>
 
@@ -163,7 +178,12 @@ examComment: 수록 기출은 절삭가공에서 프레스 제외와 전기용�
 
 <p>플레이너(평삭기)는 <strong>일감을 실은 테이블이 왕복하면서 바이트로 평면을 깎는 기계</strong>임</p>
 
-<figure class="chapter-figure"><a href="/images/industrial-safety/planer-motion-illustrated-v1.webp" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/industrial-safety/planer-motion-illustrated-v1.webp" alt="전체 플레이너와 가공부 확대 그림. ③ 테이블과 고정된 ② 일감이 ④ 베드 위에서 왕복하며, 공구대에 짧게 설치된 ① 바이트가 일감의 평면을 깎는다. 방호장치·구동부·피트는 생략했다"></a><figcaption>전체 플레이너와 가공부 확대 그림. ③ 테이블과 고정된 ② 일감이 ④ 베드 위에서 왕복하며, 공구대에 짧게 설치된 ① 바이트가 일감의 평면을 깎는다. 방호장치·구동부·피트는 생략했다</figcaption></figure>
+<div class="learning-visuals learning-visuals--single learning-visuals--planer">
+<figure>
+<figcaption><strong>플레이너의 테이블·베드·바이트</strong><span>방호장치·구동부·피트 생략</span></figcaption>
+<img src="/images/industrial-safety/planer-motion-illustrated-v1.webp" alt="전체 플레이너와 가공부 확대 그림. ③ 테이블과 고정된 ② 일감이 ④ 베드 위에서 왕복하며, 공구대에 짧게 설치된 ① 바이트가 일감의 평면을 깎는다. 방호장치·구동부·피트는 생략했다" width="1200" height="1900" loading="lazy" decoding="async" />
+</figure>
+</div>
 
 <ul><li><strong>바이트</strong>: 재료를 깎는 공구</li><li><strong>베드</strong>: 테이블의 움직임을 받치는 기계의 바탕 부분</li></ul>
 

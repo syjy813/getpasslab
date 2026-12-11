@@ -53,13 +53,30 @@ status: 완료
 
 <p>통풍은 연소용 공기를 공급하고 연소가스를 배출하면서 보일러·연도·집진장치의 저항을 이김<br>필요한 공기량뿐 아니라 노내압과 누설도 함께 관리함</p>
 
-<figure class="chapter-figure"><a href="/images/energy-management/draft-natural-mobile-v2.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/energy-management/draft-natural-mobile-v2.svg" alt="자연통풍: 팬 없이 외부 공기가 연소실에 유입되고 배기가스가 굴뚝을 통해 상승 배출됨. 노내는 부압 경향"></a><figcaption>자연통풍: 팬 없이 외부 공기가 연소실에 유입되고 배기가스가 굴뚝을 통해 상승 배출됨. 노내는 부압 경향</figcaption></figure>
+<div class="learning-visuals">
+<figure>
+<figcaption><strong>① 자연통풍</strong><span>팬 없이 굴뚝 안팎 기체의 밀도차 이용</span></figcaption>
+<img src="/images/energy-management/draft-natural-mobile-v2.svg" width="390" height="290" loading="lazy" decoding="async" alt="자연통풍: 팬 없이 외부 공기가 연소실에 유입되고 배기가스가 굴뚝을 통해 상승 배출됨. 노내는 부압 경향" />
+</figure>
+<figure>
+<figcaption><strong>② 압입통풍</strong><span>앞의 FD 송풍기가 연소용 공기를 밀어 넣음</span></figcaption>
+<img src="/images/energy-management/draft-forced-mobile-v2.svg" width="390" height="290" loading="lazy" decoding="async" alt="압입통풍: 연소실 앞 FD 송풍기가 연소용 공기를 밀어 넣고 버너·연소실을 거친 배기가스가 연돌로 배출됨. 노내는 양압 경향" />
+</figure>
+<figure>
+<figcaption><strong>③ 흡입통풍</strong><span>뒤의 ID 유인통풍기가 배기가스를 끌어냄</span></figcaption>
+<img src="/images/energy-management/draft-induced-mobile-v2.svg" width="390" height="290" loading="lazy" decoding="async" alt="흡입통풍: 연소실 뒤 ID 유인통풍기가 배기가스를 빨아내어 외부 공기가 자연 유입됨. 노내 부압 경향" />
+</figure>
+<figure>
+<figcaption><strong>④ 평형통풍</strong><span>FD 송풍기와 ID 유인통풍기를 함께 사용해 압력 조절</span></figcaption>
+<img src="/images/energy-management/draft-balanced-mobile-v2.svg" width="390" height="290" loading="lazy" decoding="async" alt="평형통풍: 연소실 앞 FD 송풍기가 공기를 밀어 넣고 뒤 ID 유인통풍기가 배기가스를 끌어냄. 노내압을 조절하며 보통 약한 부압으로 운전" />
+</figure>
+</div>
 
-<figure class="chapter-figure"><a href="/images/energy-management/draft-forced-mobile-v2.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/energy-management/draft-forced-mobile-v2.svg" alt="압입통풍: 연소실 앞 FD 송풍기가 연소용 공기를 밀어 넣고 버너·연소실을 거친 배기가스가 연돌로 배출됨. 노내는 양압 경향"></a><figcaption>압입통풍: 연소실 앞 FD 송풍기가 연소용 공기를 밀어 넣고 버너·연소실을 거친 배기가스가 연돌로 배출됨. 노내는 양압 경향</figcaption></figure>
 
-<figure class="chapter-figure"><a href="/images/energy-management/draft-induced-mobile-v2.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/energy-management/draft-induced-mobile-v2.svg" alt="흡입통풍: 연소실 뒤 ID 유인통풍기가 배기가스를 빨아내어 외부 공기가 자연 유입됨. 노내 부압 경향"></a><figcaption>흡입통풍: 연소실 뒤 ID 유인통풍기가 배기가스를 빨아내어 외부 공기가 자연 유입됨. 노내 부압 경향</figcaption></figure>
 
-<figure class="chapter-figure"><a href="/images/energy-management/draft-balanced-mobile-v2.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/energy-management/draft-balanced-mobile-v2.svg" alt="평형통풍: 연소실 앞 FD 송풍기가 공기를 밀어 넣고 뒤 ID 유인통풍기가 배기가스를 끌어냄. 노내압을 조절하며 보통 약한 부압으로 운전"></a><figcaption>평형통풍: 연소실 앞 FD 송풍기가 공기를 밀어 넣고 뒤 ID 유인통풍기가 배기가스를 끌어냄. 노내압을 조절하며 보통 약한 부압으로 운전</figcaption></figure>
+
+
+
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>방식</th><th>동력과 유체</th><th>노내압의 경향</th></tr><tr><td>자연통풍</td><td>굴뚝 안팎 기체의 온도·밀도차</td><td>설비 저항의 영향을 크게 받음</td></tr><tr><td>압입통풍</td><td>송풍기가 공기를 밀어 넣음</td><td>양압이 되기 쉬움</td></tr><tr><td>흡입통풍</td><td>유인통풍기가 연소가스를 끌어냄</td><td>부압이 됨</td></tr><tr><td>평형통풍</td><td>송풍기와 유인통풍기를 함께 사용</td><td>필요한 공기량과 노내압을 조절함</td></tr></tbody></table></div>
 

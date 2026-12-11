@@ -15,6 +15,10 @@ priority: "출시 필수"
 status: "완료"
 ---
 
+<link rel="stylesheet" href="/styles/fire-bulk-visual.css">
+<link rel="stylesheet" href="/styles/fire-panel-lessons.css?v=fire-image-copy-20261028">
+<link rel="stylesheet" href="/styles/fire-original-plan.css">
+
 <p>소방펌프 문제는 물이 흐르는 경로와 압력이 내려갔을 때 기동 신호를 만드는 장치를 분리해 읽음.</p>
 
 ## 주펌프·충압펌프와 배관의 역할
@@ -23,7 +27,7 @@ status: "완료"
 
 <p>주 공급 경로는 <strong>수원 → 흡입배관 → 펌프 → 체크밸브와 개폐밸브 → 소화설비</strong><br>체크밸브는 역류를 막고 개폐밸브는 배관을 열거나 닫는 역할</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/pump-system-overview-v2.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/pump-system-overview-v2.svg" alt="수원에서 펌프, 체크밸브, 개폐밸브를 거쳐 설비로 물을 공급하고 설비측 배관의 압력 변동을 압력스위치에서 검지하는 부분 계통도"></a><figcaption>수원에서 펌프, 체크밸브, 개폐밸브를 거쳐 설비로 물을 공급하고 설비측 배관의 압력 변동을 압력스위치에서 검지하는 부분 계통도</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>소화수 공급과 압력 검지</strong></figcaption><img src="/images/fire-safety-manager-level2/pump-system-overview-v2.svg" alt="수원에서 펌프, 체크밸브, 개폐밸브를 거쳐 설비로 물을 공급하고 설비측 배관의 압력 변동을 압력스위치에서 검지하는 부분 계통도" width="380" height="620" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/pump-system-overview-v2.svg" data-fire-alt="수원에서 펌프, 체크밸브, 개폐밸브를 거쳐 설비로 물을 공급하고 설비측 배관의 압력 변동을 압력스위치에서 검지하는 부분 계통도" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 <p>그림은 주 공급 경로와 압력 검지의 관계만 나타낸 부분 도식이며 계기와 상세 분기 및 펌프별 병렬 연결은 생략</p>
 
@@ -59,7 +63,7 @@ status: "완료"
 
 <p><strong>체절운전</strong>은 펌프 토출측 개폐밸브를 닫은 상태에서 펌프를 운전하는 시험 조건<br>물이 설비 쪽으로 나가지 못하는 동안 펌프 안의 수온이 올라갈 수 있음</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/circulation-relief-section-v1.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/circulation-relief-section-v1.svg" alt="순환배관은 펌프와 체크밸브 사이에서 분기하고 릴리프밸브를 통해 배수. 아래는 물의 압력과 스프링으로 열리는 밸브의 개념 단면"></a><figcaption>순환배관은 펌프와 체크밸브 사이에서 분기하고 릴리프밸브를 통해 배수. 아래는 물의 압력과 스프링으로 열리는 밸브의 개념 단면</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>순환배관 분기와 릴리프밸브</strong></figcaption><img src="/images/fire-safety-manager-level2/circulation-relief-section-v1.svg" alt="순환배관은 펌프와 체크밸브 사이에서 분기하고 릴리프밸브를 통해 배수. 아래는 물의 압력과 스프링으로 열리는 밸브의 개념 단면" width="380" height="710" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/circulation-relief-section-v1.svg" data-fire-alt="순환배관은 펌프와 체크밸브 사이에서 분기하고 릴리프밸브를 통해 배수. 아래는 물의 압력과 스프링으로 열리는 밸브의 개념 단면" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 <p><strong>순환배관</strong>은 일부 물을 빼내 수온 상승을 막는 경로이며, 유량과 압력을 측정하는 성능시험배관과 역할이 다름</p>
 
@@ -89,7 +93,7 @@ status: "완료"
 
 <p><strong>기동용수압개폐장치</strong>는 배관의 압력변동을 검지해 펌프를 기동하거나 정지시키는 장치<br>압력챔버 방식과 기동용압력스위치 방식 등을 포함하는 말</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/pressure-chamber-parts-v1.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/pressure-chamber-parts-v1.svg" alt="압력챔버의 압력계, 압력스위치, 안전밸브, 배수밸브를 번호로 구분한 예시. 압력스위치의 신호와 배관의 물 흐름은 구분"></a><figcaption>압력챔버의 압력계, 압력스위치, 안전밸브, 배수밸브를 번호로 구분한 예시. 압력스위치의 신호와 배관의 물 흐름은 구분</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>압력챔버의 계기와 밸브</strong></figcaption><img src="/images/fire-safety-manager-level2/pressure-chamber-parts-v1.svg" alt="압력챔버의 압력계, 압력스위치, 안전밸브, 배수밸브를 번호로 구분한 예시. 압력스위치의 신호와 배관의 물 흐름은 구분" width="380" height="620" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/pressure-chamber-parts-v1.svg" data-fire-alt="압력챔버의 압력계, 압력스위치, 안전밸브, 배수밸브를 번호로 구분한 예시. 압력스위치의 신호와 배관의 물 흐름은 구분" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 <p><strong>압력챔버</strong>는 탱크에 압력스위치 등을 붙여 압력을 검지하는 방식이며 소화수를 저장하는 주 수조나 물올림수조와 역할이 다름</p>
 
@@ -120,3 +124,7 @@ status: "완료"
 ## 근거와 기준
 
 - <a href="https://www.law.go.kr/lbook/lbInfoR.do?lbookSeq=105439">소방청 화재안전성능기준 목록</a>
+
+<dialog id="fire-bulk-image-dialog" class="sample-image-layer fire-original-dialog" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="380" height="600" alt=""></div></dialog>
+
+<script src="/scripts/fire-bulk-zoom.js" defer></script>

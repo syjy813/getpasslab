@@ -15,6 +15,8 @@ priority: "출시 필수"
 status: "완료"
 ---
 
+<link rel="stylesheet" href="/styles/fire-bulk-visual.css">
+
 <p>연소가 성립하는 조건, 가스가 모이는 위치, 그 위치에서의 농도와 온도 조건을 차례로 분리함.</p>
 
 ## 가연물과 연소 성립
@@ -23,7 +25,7 @@ status: "완료"
 
 <p>연소의 3요소는 <strong>가연물·산소공급원·점화원</strong><br>여기에 연쇄반응을 더하면 4요소임</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/combustion-triangle-v1.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/combustion-triangle-v1.svg" alt="가연물·산소공급원·점화원이 이루는 연소의 3요소"></a><figcaption>가연물·산소공급원·점화원이 이루는 연소의 3요소</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals"><figure><figcaption><strong>연소의 3요소 중 하나를 제거하면 연소 억제</strong></figcaption><img src="/images/fire-safety-manager-level2/combustion-triangle-v1.svg" alt="가연물·산소공급원·점화원이 이루는 연소의 3요소" width="320" height="230" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/combustion-triangle-v1.svg" data-fire-alt="가연물·산소공급원·점화원이 이루는 연소의 3요소" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>요소</th><th>문제에서 찾는 예</th></tr></thead><tbody><tr><td>가연물</td><td>목재·종이·유류·가연성가스</td></tr><tr><td>산소공급원</td><td><ul><li>공기</li><li>산소</li><li>산화성 물질</li></ul></td></tr><tr><td>점화원</td><td>불꽃·전기불꽃·고온 표면·마찰열</td></tr><tr><td>연쇄반응</td><td>활성 입자에 의해 이어지는 연소 반응</td></tr></tbody></table></div>
 
@@ -51,7 +53,7 @@ status: "완료"
 
 <p>가연성가스·증기가 공기와 섞였을 때 연소 가능한 농도 범위가 연소범위임</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/flammability-range-v1.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/flammability-range-v1.svg" alt="하한계 미만은 연료 부족, 범위 안은 연소 가능, 상한계 초과는 산소 부족"></a><figcaption>하한계 미만은 연료 부족, 범위 안은 연소 가능, 상한계 초과는 산소 부족</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals"><figure><figcaption><strong>농도가 낮아지거나 높아질 때 연소범위 진입 가능</strong></figcaption><img src="/images/fire-safety-manager-level2/flammability-range-v1.svg" alt="하한계 미만은 연료 부족, 범위 안은 연소 가능, 상한계 초과는 산소 부족" width="320" height="250" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/flammability-range-v1.svg" data-fire-alt="하한계 미만은 연료 부족, 범위 안은 연소 가능, 상한계 초과는 산소 부족" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 <ul><li><strong>하한계 미만</strong>: 연료가 부족한 희박한 혼합</li><li><strong>하한계~상한계</strong>: 점화원이 있으면 연소·폭발 가능</li><li><strong>상한계 초과</strong>: 산소가 부족한 과농한 혼합</li></ul>
 
@@ -111,7 +113,7 @@ status: "완료"
 
 <p>주거용 주방자동소화장치의 가스 탐지부는 가벼운 가스의 경우 <strong>천장 면에서 30cm 이하</strong>, 무거운 가스의 경우 <strong>바닥 면에서 30cm 이하</strong><br>연소가스의 배기 위치와 누설가스의 탐지 위치를 혼동하지 않음</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/gas-detector-heights-v1.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/gas-detector-heights-v1.svg" alt="메탄 탐지부는 천장에서 30cm 이하, LPG 탐지부는 바닥에서 30cm 이하 · 주방자동소화장치 기준"></a><figcaption>메탄 탐지부는 천장에서 30cm 이하, LPG 탐지부는 바닥에서 30cm 이하 · 주방자동소화장치 기준</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals"><figure><figcaption><strong>가스 비중에 따라 천장·바닥 가까이 설치</strong></figcaption><img src="/images/fire-safety-manager-level2/gas-detector-heights-v1.svg" alt="메탄 탐지부는 천장에서 30cm 이하, LPG 탐지부는 바닥에서 30cm 이하 · 주방자동소화장치 기준" width="320" height="270" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/gas-detector-heights-v1.svg" data-fire-alt="메탄 탐지부는 천장에서 30cm 이하, LPG 탐지부는 바닥에서 30cm 이하 · 주방자동소화장치 기준" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 ### 누설 시 행동
 
@@ -134,3 +136,7 @@ status: "완료"
 ## 학습용 적용 사례
 
 <p>가스가 공기보다 무겁다는 정보는 어디에 체류할 가능성이 큰지를 판단하는 데 사용함. 그것만으로 가스 농도가 연소 범위에 들어갔다거나 점화가 시작됐다고 판단할 수 없음. 탐지기 설치 위치를 묻는 보기와, 점화원 유무에 따라 어떤 온도 기준을 묻는 보기가 같은 조건을 사용하지 않는 이유임.</p>
+
+<dialog id="fire-bulk-image-dialog" class="sample-image-layer" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="320" height="320" alt=""></div></dialog>
+
+<script src="/scripts/fire-bulk-zoom.js" defer></script>

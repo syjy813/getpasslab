@@ -15,6 +15,8 @@ priority: "출시 필수"
 status: "완료"
 ---
 
+<link rel="stylesheet" href="/styles/fire-bulk-visual.css">
+
 <p>화재 대응 문제에서는 신고할 정보와 피난 경로의 상태, 다른 사람의 피난을 도울 때 필요한 조치를 순서대로 구분함.</p>
 
 ## 피난약자에게 맞는 신호·이동 보조
@@ -39,7 +41,7 @@ status: "완료"
 
 <p>내 집·내 구역 화재인지, 다른 구역 화재인지와 <strong>불·연기 유입 및 대피 경로의 안전</strong>을 함께 확인</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/apartment-evacuation-decision-v1.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/apartment-evacuation-decision-v1.svg" alt="불·연기와 경로 확인 → 대피 가능 → 안전 대피 → 대피 불가 → 안전 공간 → 문 닫기·119 구조 요청"></a><figcaption>불·연기와 경로 확인 → 대피 가능 → 안전 대피 → 대피 불가 → 안전 공간 → 문 닫기·119 구조 요청</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals"><figure><figcaption><strong>대피 경로가 막혔으면 무리한 진입 대신 구조 요청</strong></figcaption><img src="/images/fire-safety-manager-level2/apartment-evacuation-decision-v1.svg" alt="불·연기와 경로 확인 → 대피 가능 → 안전 대피 → 대피 불가 → 안전 공간 → 문 닫기·119 구조 요청" width="320" height="327" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/apartment-evacuation-decision-v1.svg" data-fire-alt="불·연기와 경로 확인 → 대피 가능 → 안전 대피 → 대피 불가 → 안전 공간 → 문 닫기·119 구조 요청" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>상황</th><th>아파트 피난 판단의 기본 방향</th></tr><tr><td>내 집 화재·대피 가능</td><td><ul><li>안전한 계단 등으로 대피</li><li>문 닫기·119 신고</li></ul></td></tr><tr><td>내 집 화재·대피 불가</td><td><ul><li>대피공간 등 안전한 곳으로 이동</li><li>문 닫고 구조 요청</li></ul></td></tr><tr><td>다른 집 화재·불·연기 유입 없음</td><td><ul><li>무리하게 나오지 않고 실내 대기</li><li>상황 확인</li></ul></td></tr><tr><td>다른 집 화재·불·연기 유입</td><td><ul><li>안전한 경로로 대피</li><li>불가능하면 안전한 곳에서 구조 요청</li></ul></td></tr></tbody></table></div>
 
@@ -78,3 +80,7 @@ status: "완료"
 ## 학습용 적용 사례
 
 <p>학습 사례에서 한 피난로에 연기가 이미 차 있고 다른 안내 경로를 이용할 수 있다고 제시되면, 최초 발견 사실만으로 기존 경로를 그대로 이용한다고 고르지 않음. 도움이 필요한 이용자를 발견했다면 장애 특성에 맞는 안내 방법을 비교함. 현장과 대피 가능성을 살피는 단계와 신고에서 전달할 내용을 구분함.</p>
+
+<dialog id="fire-bulk-image-dialog" class="sample-image-layer" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="320" height="320" alt=""></div></dialog>
+
+<script src="/scripts/fire-bulk-zoom.js" defer></script>

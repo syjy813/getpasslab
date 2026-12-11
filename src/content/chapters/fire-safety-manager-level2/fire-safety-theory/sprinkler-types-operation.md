@@ -15,13 +15,19 @@ priority: 출시 필수
 status: 완료
 ---
 
+<link rel="stylesheet" href="/styles/fire-sprinkler-visual.css">
+<link rel="stylesheet" href="/styles/fire-bulk-visual.css">
+<link rel="stylesheet" href="/styles/fire-panel-lessons.css?v=fire-image-copy-20261028">
+<link rel="stylesheet" href="/styles/fire-original-plan.css">
+<link rel="stylesheet" href="/styles/fire-practice-phase2.css">
+
 <p>스프링클러는 헤드와 2차측 배관의 평상시 상태부터 비교하고, 습식 시험에서는 방수와 경보가 각각 확인됐는지 읽음.</p>
 
 ## 습식·건식·준비작동식·일제살수식
 
 <p>스프링클러 방식은 <strong>2차측 배관의 상태 → 헤드 형태 → 밸브 기동 조건</strong>으로 판별함</p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/sprinkler-standby-v1.png" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/sprinkler-standby-v1.png" alt="습식의 평상시 개념도. 밸브 공급측과 헤드측 모두 물이 차 있으며 헤드는 감열체로 닫혀 있음"></a><figcaption>습식의 평상시 개념도. 밸브 공급측과 헤드측 모두 물이 차 있으며 헤드는 감열체로 닫혀 있음</figcaption></figure>
+<div class="learning-visuals"><figure id="method-wet"><figcaption><strong>① 습식</strong><span>2차측 가압수 · 폐쇄형 헤드</span></figcaption><div class="sprinkler-crop top-left"><img class="sprite" src="/images/fire-safety-manager-level2/sprinkler-standby-v1.png" decoding="async" width="1254" height="1254" alt="습식의 평상시 개념도. 밸브 공급측과 헤드측 모두 물이 차 있으며 헤드는 감열체로 닫혀 있음"></div><button class="zoom-button" data-position="top-left" data-title="습식 평상시 구조" aria-haspopup="dialog" aria-controls="image-dialog">그림 확대 ↗</button></figure><figure id="method-dry"><figcaption><strong>② 건식</strong><span>2차측 압축공기·질소 · 폐쇄형 헤드</span></figcaption><div class="sprinkler-crop top-right"><img class="sprite" src="/images/fire-safety-manager-level2/sprinkler-standby-v1.png" decoding="async" width="1254" height="1254" alt="건식의 평상시 개념도. 밸브 공급측은 물, 헤드측은 압축공기. 공기압축기의 관은 밸브 위 2차측에 연결되며 헤드는 폐쇄형"></div><button class="zoom-button" data-position="top-right" data-title="건식 평상시 구조" aria-haspopup="dialog" aria-controls="image-dialog">그림 확대 ↗</button></figure><figure id="method-preaction"><figcaption><strong>③ 준비작동식</strong><span>2차측 대기압·저압 · 폐쇄형 헤드</span></figcaption><div class="sprinkler-crop bottom-left"><img class="sprite" src="/images/fire-safety-manager-level2/sprinkler-standby-v1.png" decoding="async" width="1254" height="1254" alt="준비작동식의 평상시 개념도. 공급측만 물이 차 있고 헤드측은 대기압 또는 저압의 기체. 감지기 신호로 밸브를 기동하며 헤드는 폐쇄형"></div><button class="zoom-button" data-position="bottom-left" data-title="준비작동식 평상시 구조" aria-haspopup="dialog" aria-controls="image-dialog">그림 확대 ↗</button></figure><figure id="method-deluge"><figcaption><strong>④ 일제살수식</strong><span>2차측 대기압 · 개방형 헤드</span></figcaption><div class="sprinkler-crop bottom-right"><img class="sprite" src="/images/fire-safety-manager-level2/sprinkler-standby-v1.png" decoding="async" width="1254" height="1254" alt="일제살수식의 평상시 개념도. 공급측은 물, 헤드측은 대기압. 감열체 없는 개방형 헤드의 방수구는 이미 열려 있지만 밸브가 물을 차단해 아직 방수되지 않음"></div><button class="zoom-button" data-position="bottom-right" data-title="일제살수식 평상시 구조" aria-haspopup="dialog" aria-controls="image-dialog">그림 확대 ↗</button></figure></div>
 
 <ul><li><strong>1차측</strong>: 밸브로 물이 공급되는 쪽</li><li><strong>2차측</strong>: 밸브를 지나 헤드로 이어지는 쪽</li><li><strong>폐쇄형 헤드</strong>: 감열체로 닫혀 있다가 열을 받으면 개방</li><li><strong>개방형 헤드</strong>: 감열체 없이 방수구가 이미 열린 상태</li></ul>
 
@@ -55,7 +61,7 @@ status: 완료
 
 <p>습식 스프링클러 시험밸브함은 2차측 배관의 물을 배출해 유수검지와 경보를 확인하는 장치<br>그림은 <strong>시험밸브를 열어 물을 배출하는 상태</strong></p>
 
-<figure class="chapter-figure"><a href="/images/fire-safety-manager-level2/wet-test-valve-assembly-v2.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/fire-safety-manager-level2/wet-test-valve-assembly-v2.svg" alt="유수검지장치 2차측에서 시험밸브함으로 연결된 배관. 압력계용 콕밸브와 시험밸브가 열려 있고 시험용 방수구에서 물받이와 배수관으로 물이 흐름. 폐쇄형 헤드는 닫혀 있음"></a><figcaption>유수검지장치 2차측에서 시험밸브함으로 연결된 배관. 압력계용 콕밸브와 시험밸브가 열려 있고 시험용 방수구에서 물받이와 배수관으로 물이 흐름. 폐쇄형 헤드는 닫혀 있음</figcaption></figure>
+<div class="learning-visuals fire-bulk-visuals fire-panel-overview"><figure><figcaption><strong>습식 시험밸브함의 시험 상태</strong></figcaption><img src="/images/fire-safety-manager-level2/wet-test-valve-assembly-v2.svg" alt="유수검지장치 2차측에서 시험밸브함으로 연결된 배관. 압력계용 콕밸브와 시험밸브가 열려 있고 시험용 방수구에서 물받이와 배수관으로 물이 흐름. 폐쇄형 헤드는 닫혀 있음" width="640" height="620" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/wet-test-valve-assembly-v2.svg" data-fire-alt="유수검지장치 2차측에서 시험밸브함으로 연결된 배관. 압력계용 콕밸브와 시험밸브가 열려 있고 시험용 방수구에서 물받이와 배수관으로 물이 흐름. 폐쇄형 헤드는 닫혀 있음" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
 ### ①2차측에서 시험배관으로 분기
 
@@ -96,3 +102,11 @@ status: 완료
 - <a href="https://www.law.go.kr/admRulLsInfoP.do?admRulId=35312&amp;efYd=0">스프링클러설비의 화재안전성능기준</a>
 
 - <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000281674">스프링클러설비의 화재안전기술기준</a>
+
+<dialog id="image-dialog" class="sample-image-layer" aria-labelledby="image-dialog-title"><div class="image-layer-head"><h2 id="image-dialog-title">그림 확대</h2><button class="sample-close" data-close-modal autofocus>닫기</button></div><div class="zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><div class="sprinkler-crop zoom-crop top-left"><img class="sprite" src="/images/fire-safety-manager-level2/sprinkler-standby-v1.png" decoding="async" width="1254" height="1254" alt="선택한 스프링클러 방식의 평상시 구조 확대"></div></div><p class="zoom-help">작은 화면에서는 그림 안에서 좌우·위아래 이동</p></dialog>
+
+<dialog id="fire-bulk-image-dialog" class="sample-image-layer fire-practice-dialog" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="640" height="640" alt=""></div></dialog>
+
+<script src="/scripts/fire-sprinkler-zoom.js" defer></script>
+
+<script src="/scripts/fire-bulk-zoom.js" defer></script>

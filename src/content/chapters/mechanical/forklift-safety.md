@@ -27,7 +27,7 @@ examComment: 안정도 4개 수치와 헤드가드 강도(2배·4톤 한도)가 
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>장치</th><th>기준</th></tr></thead><tbody><tr><td>헤드가드</td><td>강도는 최대하중의 2배(그 값이 4톤을 넘으면 4톤)의 등분포정하중에 견딜 것, 상부틀 개구부 폭·길이 16cm 미만</td></tr><tr><td>백레스트</td><td>마스트 후방 화물 낙하 방지 (낙하 위험이 없으면 제외 가능)</td></tr><tr><td>전조등·후미등</td><td>원칙적으로 설치, 작업에 필요한 조명이 확보된 장소는 예외</td></tr></tbody></table></div>
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>기호</th><th>명칭</th><th>단위</th><th>주의점</th></tr></thead><tbody><tr><td>안정도</td><td>(높이/수평거리)×100</td><td>%</td><td>기울기 시험 기준</td></tr><tr><td>V</td><td>구내최고속도</td><td>km/h</td><td>좌우 주행 안정도에만 사용, 계산값은 최대 40%</td></tr><tr><td>등분포정하중</td><td>헤드가드 강도 기준</td><td>톤</td><td>2배 또는 4톤 중 작은 값</td></tr></tbody></table></div>
+<div class="industrial-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>기호</th><th>명칭</th><th>단위</th><th>주의점</th></tr></thead><tbody><tr><td>안정도</td><td>(높이/수평거리)×100</td><td>%</td><td>기울기 시험 기준</td></tr><tr><td>V</td><td>구내최고속도</td><td>km/h</td><td>좌우 주행 안정도에만 사용, 계산값은 최대 40%</td></tr><tr><td>등분포정하중</td><td>헤드가드 강도 기준</td><td>톤</td><td>2배 또는 4톤 중 작은 값</td></tr></tbody></table></div>
 
 <p>작업시작 전 점검 — 제동·조종 장치, 하역장치·유압장치, 바퀴 이상 유무, 전조등·후미등·방향지시기·경보장치</p>
 

@@ -27,16 +27,11 @@ jobs:
       - run: npm run build
       - name: Check content and regressions
         run: |
-          node scripts/check-accident-analysis-figures.mjs
-          node scripts/check-industrial-safety-machine-tools-split.mjs
+          node scripts/ci-archived-history.cjs "node scripts/check-accident-analysis-figures.mjs && node scripts/check-industrial-safety-machine-tools-split.mjs && node scripts/check-computer-literacy-publication.mjs && node scripts/check-computer-literacy-c1.mjs && node scripts/check-computer-literacy-001-081.mjs && node scripts/check-computer-literacy-082-159.mjs"
           npm run check:contrast
           npm run check:seo
           npm run check:public-content
           npm run check:deferred-question-content
-          npm run check:computer-literacy
-          npm run check:computer-literacy-c1
-          npm run check:computer-literacy-001-081
-          npm run check:computer-literacy-082-159
       - name: Prepare browser and Korean SVG fonts
         run: |
           npm install --prefix /tmp/getpasslab-browser-tools --no-package-lock playwright@1.62.1

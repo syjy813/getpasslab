@@ -71,9 +71,19 @@ status: "완료"
 
 <p>학습 예시: <code>첫범위</code>는 A1:A2, <code>둘째범위</code>는 B1:B2이며 모두 숫자</p>
 
-<figure class="chapter-figure"><a href="/images/computer-literacy/named-range-products.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/computer-literacy/named-range-products.svg" alt="첫범위 A1:A2의 값 2와 4, 둘째범위 B1:B2의 값 3과 5 — 첫 위치 2×3=6, 둘째 위치 4×5=20을 더해 SUMPRODUCT 결과 26"></a><figcaption>첫범위 A1:A2의 값 2와 4, 둘째범위 B1:B2의 값 3과 5 — 첫 위치 2×3=6, 둘째 위치 4×5=20을 더해 SUMPRODUCT 결과 26</figcaption></figure>
+<div class="learning-visuals">
+<figure>
+<figcaption><strong>SUMPRODUCT</strong><span>이름을 범위로 바꾸고 같은 위치끼리 곱하기</span></figcaption>
+<img src="/images/computer-literacy/named-range-products.svg" width="480" height="360" alt="첫범위 A1:A2의 값 2와 4, 둘째범위 B1:B2의 값 3과 5 — 첫 위치 2×3=6, 둘째 위치 4×5=20을 더해 SUMPRODUCT 결과 26" />
+</figure>
+</div>
 
-<figure class="chapter-figure"><a href="/images/computer-literacy/named-range-index.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/computer-literacy/named-range-index.svg" alt="성적 B2:D4의 값은 첫째 행 70·80·90, 둘째 행 60·85·95, 셋째 행 75·88·100 — INDEX(성적,2,1)은 범위 안의 두 번째 행과 첫 번째 열이 만나는 B3의 60"></a><figcaption>성적 B2:D4의 값은 첫째 행 70·80·90, 둘째 행 60·85·95, 셋째 행 75·88·100 — INDEX(성적,2,1)은 범위 안의 두 번째 행과 첫 번째 열이 만나는 B3의 60</figcaption></figure>
+<div class="learning-visuals">
+<figure>
+<figcaption><strong>INDEX</strong><span>시트 번호가 아닌 지정 범위 안에서 행·열 세기</span></figcaption>
+<img src="/images/computer-literacy/named-range-index.svg" width="480" height="360" alt="성적 B2:D4의 값은 첫째 행 70·80·90, 둘째 행 60·85·95, 셋째 행 75·88·100 — INDEX(성적,2,1)은 범위 안의 두 번째 행과 첫 번째 열이 만나는 B3의 60" />
+</figure>
+</div>
 
 <ul><li><code>COUNT(첫범위,둘째범위)</code> → 숫자 셀 <strong>4개</strong></li><li><code>SUM(첫범위,둘째범위)</code> → 2+4+3+5 = <strong>14</strong></li><li><code>AVERAGE(첫범위,둘째범위)</code> → 14÷4 = <strong>3.5</strong></li></ul>
 
