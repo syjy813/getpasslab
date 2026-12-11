@@ -4,7 +4,7 @@ slug: gas-group-classification
 subject_id: 4
 order: 4
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: 방폭 구조
 tags: [개념]
 summary: IIA 프로판 / IIB 에틸렌 / IIC 수소·아세틸렌, C로 갈수록 위험

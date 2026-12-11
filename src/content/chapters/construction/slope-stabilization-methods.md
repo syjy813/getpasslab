@@ -8,7 +8,7 @@ summary: 주입·이온교환·전기화학·시멘트·석회·소결
 questions: [20220305_117]
 order: 1
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

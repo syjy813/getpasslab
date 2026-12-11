@@ -9,7 +9,7 @@ group: "Windows 화면과 조작"
 tags: ["개념"]
 summary: "Windows 구성 데이터베이스를 CPU 레지스터·CMOS·캐시와 구별"
 questions: ["20151017_020"]
-supportingQuestions: [{"id": "20180303_013", "note": "CPU 레지스터와 Windows 레지스트리의 역할 차이에만 적용", "chapter": "cpu-registers"}]
+supportingQuestions: [{"id": "20180303_013", "note": "CPU 레지스터와 Windows 레지스트리의 역할 차이에만 적용", "chapter": "cpu-operations-control"}]
 related: []
 order: 73
 priority: "1차"

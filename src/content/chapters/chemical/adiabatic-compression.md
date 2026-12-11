@@ -8,7 +8,7 @@ summary: "T₂ = T₁(P₂/P₁)^((k-1)/k), K변환"
 questions: [20190427_084, 20210814_091]
 order: 3
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

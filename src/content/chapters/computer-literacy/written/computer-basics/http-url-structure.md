@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20180303_008", "note": "웹 자원 주소인 URL�
 related: []
 order: 106
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 HTTP는 **웹 브라우저와 웹 서버 사이에서 웹 자원을 주고받는 프로토콜**, URL은 **인터넷 자원의 위치를 나타내는 주소 표현**임

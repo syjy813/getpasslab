@@ -11,7 +11,7 @@ questions: ["20151017_031"]
 related: []
 order: 2
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 함수와 인수

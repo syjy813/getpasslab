@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 50
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 연결의 목적

@@ -8,7 +8,7 @@ summary: 경사 완화·배수 철저·높이 제한
 questions: [20220305_118]
 order: 4
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

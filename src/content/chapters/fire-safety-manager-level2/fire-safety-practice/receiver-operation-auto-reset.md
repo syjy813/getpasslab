@@ -13,7 +13,7 @@ practiceChapter: "p-receiver-indicators-switches"
 related: ["p-receiver-indicators-switches", "detector-transmitter-signal-reading", "receiver-circuit-continuity-test"]
 order: 56.1
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 <link rel="stylesheet" href="/styles/fire-bulk-visual.css">

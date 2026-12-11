@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 76
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 업데이트 확인

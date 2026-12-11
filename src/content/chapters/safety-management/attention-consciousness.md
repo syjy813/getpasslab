@@ -15,7 +15,7 @@ questions:
 - '20220305_012'
 order: 6.1
 priority: 1차
-status: 완료
+status: "통합"
 related:
 - carelessness-misjudgment
 - human-error-by-process

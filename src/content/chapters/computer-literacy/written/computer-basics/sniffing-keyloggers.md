@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 146
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 스니핑은 **네트워크를 지나는 패킷을 엿보는 행위**, 키로거는 **사용자의 키보드 입력을 기록해 정보를 빼내는 행위**임

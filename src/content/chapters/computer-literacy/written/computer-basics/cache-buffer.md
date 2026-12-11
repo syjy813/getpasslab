@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150627_012", "note": "캐시·버퍼를 가상 �
 related: ["memory-speed-hierarchy"]
 order: 13
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 임시 저장의 목적 구별

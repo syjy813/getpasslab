@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20200229_002", "note": "미디어 재생 기능과
 related: []
 order: 133
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 Windows 7의 Windows Media Player는 **미디어 재생·CD 리핑·음악 CD 굽기**에는 사용할 수 있지만 사진·영상을 편집해 UCC를 제작하는 편집 도구는 아님

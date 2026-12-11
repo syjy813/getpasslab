@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 137
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 AI 결과의 신뢰성은 **학습 데이터가 실제 상황을 얼마나 잘 대표하는지, 오류·편향이 있는지, 평가 데이터를 학습과 분리해 확인했는지**에 영향을 받음

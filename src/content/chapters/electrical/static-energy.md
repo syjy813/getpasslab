@@ -9,7 +9,7 @@ group: 정전기
 tags: [계산]
 summary: E = ½CV², 최소착화에너지와 결합한 착화전압 역산
 questions: [20210307_069, 20210515_061, 20200606_076, 20200822_074, 20200926_064, 20190804_064]
-related: [charge-capacitance, static-prevention, electrostatic-induction]
+related: ["charge-capacitance", "static-occurrence-factors", "electrostatic-induction"]
 examComment: 정직한 대입형과 착화한계전압 역산형(V=√(2E/C))이 번갈아 출제되는 안정적 계산 주제
 ---
 

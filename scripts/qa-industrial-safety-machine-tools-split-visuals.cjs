@@ -3,6 +3,7 @@ const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const { currentRoute } = require('./current-chapter-consolidations.cjs');
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
 const out = path.resolve('qa-results/industrial-safety-machine-tools-split');
 const brief = JSON.parse(fs.readFileSync('docs/audits/2026-10-04-machine-tools-visuals/brief.json'));
@@ -26,9 +27,10 @@ const results = { base, type: 'CI preview image QA', pages: [], errors: [] };
       const page = await context.newPage();
       for (const f of brief.figures) {
         const expected = illustration[f.slug] || { src: `/images/industrial-safety/${f.slug.replace('-safety', '')}-motion.svg`, alt: f.alt, width: 360, minFontSize: 22 };
-        const response = await page.goto(`${base}/industrial-safety/written/mechanical/${f.slug}/`, { waitUntil: 'networkidle' });
+        const route = currentRoute(`/industrial-safety/written/mechanical/${f.slug}/`);
+        const response = await page.goto(base + route, { waitUntil: 'networkidle' });
         assert.equal(response.status(), 200);
-        const figure = page.locator('article .learning-visuals figure');
+        const figure = page.locator('article .learning-visuals figure').filter({ has: page.locator(`img[src="${expected.src}"]`) });
         assert.equal(await figure.count(), 1);
         const img = figure.locator('img');
         await img.scrollIntoViewIfNeeded();
@@ -45,8 +47,8 @@ const results = { base, type: 'CI preview image QA', pages: [], errors: [] };
         if (f.slug === 'lathe-safety') {
           const definitionOrder = await page.evaluate(() => {
             const article = document.querySelector('article');
-            const visual = article.querySelector('.learning-visuals');
-            const headings = [...article.querySelectorAll('h2')];
+            const visual = article.querySelector('.learning-visuals--lathe');
+            const headings = [...article.querySelectorAll('h2,h3')];
             const movement = headings.find(h => h.textContent === '선반의 움직임');
             const chips = headings.find(h => h.textContent === '칩을 끊는 장치와 막는 장치');
             const definitions = visual.previousElementSibling;
@@ -59,7 +61,7 @@ const results = { base, type: 'CI preview image QA', pages: [], errors: [] };
             const visual = el.closest('.learning-visuals');
             const definitions = visual.previousElementSibling;
             const table = visual.nextElementSibling;
-            return definitions?.tagName === 'UL' && definitions.textContent.includes('기계의 기둥') && definitions.textContent.includes('일감을 물려 고정하는 장치') && table?.tagName === 'TABLE';
+            return definitions?.tagName === 'UL' && definitions.textContent.includes('기계의 기둥') && definitions.textContent.includes('일감을 물려 고정하는 장치') && (table?.tagName === 'TABLE' || table?.querySelector('table'));
           });
           assert(definitionOrder, 'milling illustration must follow column/vise definitions and precede the safety table');
         }

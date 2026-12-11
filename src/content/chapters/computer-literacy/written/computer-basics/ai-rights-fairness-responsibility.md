@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 144
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 AI를 사용할 때는 **개인정보·저작권 같은 권리, 편향과 차별 가능성, AI 사용 사실과 한계의 투명성, 최종 의사결정에 대한 사람의 책임**을 함께 점검함

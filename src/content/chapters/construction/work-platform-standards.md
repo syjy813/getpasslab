@@ -4,7 +4,7 @@ slug: work-platform-standards
 subject_id: 6
 order: 2
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: 추락 방지
 tags: [개념, 법령]
 summary: 폭 40cm 이상·틈 3cm 이하, 설치 곤란 시 추락방호망 → 안전대

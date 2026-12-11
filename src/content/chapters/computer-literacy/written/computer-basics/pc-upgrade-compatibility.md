@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 26
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 목적에 맞는 부품과 호환성 확인

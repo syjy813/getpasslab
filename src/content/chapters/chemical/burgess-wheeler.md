@@ -4,7 +4,7 @@ slug: burgess-wheeler
 subject_id: 5
 order: 4
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: 폭발 범위
 tags: [계산]
 summary: 폭발하한계(vol%) × 연소열(kcal/mol) ≈ 1,100

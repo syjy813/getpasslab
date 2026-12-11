@@ -4,7 +4,7 @@ slug: electrical-fire-causes
 subject_id: 4
 order: 4
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: 전선·전기 기본
 tags: [개념]
 summary: 기출 통계형의 발화원 1위는 전기배선·배선기구, 출화 경과는 단락·누전·과전류·스파크·트래킹

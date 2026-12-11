@@ -11,7 +11,7 @@ questions:
 - '20180819_012'
 order: 6
 priority: 1차
-status: 완료
+status: "통합"
 related:
 - attention-consciousness
 - human-error-by-process

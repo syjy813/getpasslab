@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150627_006", "note": "DNS의 이름 해석과 UR
 related: []
 order: 102
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 DNS는 **사람이 사용하는 도메인 이름을 IP 주소 등 DNS 레코드 정보로 찾아 주는 이름 해석 체계**임

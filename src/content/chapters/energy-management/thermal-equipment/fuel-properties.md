@@ -12,7 +12,7 @@ examComment: 수록 기출 83문항이 26개 회차에서 확인되며, 연료 �
 related: [boiler-installation-combustion, burners-furnaces-atomization, boiler-efficiency-heat-balance]
 order: 9
 priority: 출시 필수
-status: 완료
+status: "통합"
 ---
 
 ## 연료의 분류와 성질

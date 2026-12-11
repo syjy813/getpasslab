@@ -8,7 +8,7 @@ summary: 근로자 1만명당 사망자 수 (재해자 아님)
 questions: [20220305_004]
 order: 5
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 공식
 

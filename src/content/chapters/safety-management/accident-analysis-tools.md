@@ -9,7 +9,7 @@ group: 재해 분석·이론
 tags: [개념]
 summary: 파레토도·특성요인도(어골상)·클로즈분석·관리도(한계선)
 questions: [20220424_006, 20200822_016, 20210515_008, 20200926_017, 20190303_012]
-related: [accident-cause-classification, accident-ratio-law]
+related: ["heinrich-domino-theory", "accident-ratio-law"]
 examComment: 도구의 정의 문장을 주고 명칭을 고르는 유형 고정 · 어골상=특성요인도, 한계선=관리도가 매칭 열쇠
 ---
 

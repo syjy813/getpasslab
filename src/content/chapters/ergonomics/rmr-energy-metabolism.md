@@ -8,7 +8,7 @@ summary: (작업-안정시) / 기초대사량
 questions: [20190804_021]
 order: 4
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

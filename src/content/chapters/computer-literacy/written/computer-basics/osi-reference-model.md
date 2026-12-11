@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 98
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 OSI는 **서로 다른 시스템 사이 통신 기능을 7개 계층으로 나누어 표준화 작업의 공통 기준을 제공하는 참조 모델**임

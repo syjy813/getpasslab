@@ -37,11 +37,9 @@ jobs:
           npm run check:contrast
           npm run check:seo
           npm run check:public-content
-          npm run check:computer-literacy
-          npm run check:computer-literacy-c1
           npm run check:deferred-question-content
       - name: Check immutable computer literacy release histories
-        run: node scripts/ci-archived-history.cjs "node scripts/check-computer-literacy-001-081.mjs && node scripts/check-computer-literacy-082-159.mjs"
+        run: node scripts/ci-archived-history.cjs "node scripts/check-computer-literacy-publication.mjs && node scripts/check-computer-literacy-c1.mjs && node scripts/check-computer-literacy-001-081.mjs && node scripts/check-computer-literacy-082-159.mjs"
       - name: Prepare browser in temporary tooling directory
         run: |
           mkdir -p /tmp/getpasslab-browser-tools

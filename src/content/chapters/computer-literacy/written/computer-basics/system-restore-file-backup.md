@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150307_007", "note": "복원 지점 준비와 �
 related: []
 order: 153
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 Windows의 **시스템 복원은 복원 지점으로 시스템 파일·설정·레지스트리·설치 프로그램의 변경을 되돌리는 기능**이며 개인 문서·사진을 백업해 복구하는 기능이 아님

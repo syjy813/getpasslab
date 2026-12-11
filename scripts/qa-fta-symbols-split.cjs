@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
+const { retired, currentRoute, currentQuestions, checkRedirect } = require('./current-chapter-consolidations.cjs');
 const review = JSON.parse(fs.readFileSync('docs/audits/2026-10-05-fta-symbols-split/review.json'));
 const canonical = new Map(JSON.parse(fs.readFileSync('src/data/questions/industrial-safety.json')).map(q => [q.id, q]));
 // 20210814_033 uses the existing figure-choice label substitution; its source choices remain protected.
@@ -30,12 +31,19 @@ let browser;
     const viewport = { width, pages: [], navigation: [] }; result.viewports.push(viewport);
     for (const row of review.chapters) {
       current = `${width}/${row.slug}`;
-      await page.goto(base + new URL(row.url).pathname, { waitUntil: 'networkidle' });
+      const original = new URL(row.url).pathname;
+      const destination = currentRoute(original);
+      if (retired(original)) await checkRedirect(page, base, original);
+      await page.goto(base + destination, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
       const layout = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, mathErrors: document.querySelectorAll('.katex-error').length, cells: [...document.querySelectorAll('article th,article td')].map(e => ({ font:parseFloat(getComputedStyle(e).fontSize), width:e.clientWidth, scroll:e.scrollWidth })) }));
       assert(layout.scroll <= layout.width + 1); assert.equal(layout.mathErrors, 0); assert(layout.cells.every(c => c.font >= 13 && c.scroll <= c.width + 2));
-      assert.equal(await page.locator('h1').count(), 1); assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), row.url);
-      assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), row.questions);
+      assert.equal(await page.locator('h1').count(), 1);
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://getpasslab.co.kr' + destination);
+      const expected = currentQuestions(original, { primary: row.questions, support: [] });
+      const ids = [...expected.primary, ...expected.support];
+      assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), ids);
+      assert(row.questions.every(id => ids.includes(id)), original + ': original FTA questions remain available');
       const record = { slug:row.slug, layout, figures:[], dialogs:[] }; viewport.pages.push(record);
       for (const img of await page.locator('article .chapter-figure img').all()) {
         await img.evaluate(img => img.decode());
@@ -85,9 +93,14 @@ let browser;
     }
     const parent = review.chapters[0];
     for (const child of review.chapters.filter(row=>row.newFile)) {
-      await page.goto(base + new URL(parent.url).pathname);
-      await page.locator(`.related-list a[href="${new URL(child.url).pathname}"]`).click(); assert.equal(new URL(page.url()).pathname, new URL(child.url).pathname);
-      await page.locator(`.related-list a[href="${new URL(parent.url).pathname}"]`).click(); assert.equal(new URL(page.url()).pathname, new URL(parent.url).pathname);
+      const parentRoute = currentRoute(new URL(parent.url).pathname);
+      const childRoute = currentRoute(new URL(child.url).pathname);
+      if (parentRoute === childRoute) continue;
+      await page.goto(base + parentRoute);
+      await page.locator(`.related-list a[href="${childRoute}"]`).click();
+      assert.equal(new URL(page.url()).pathname, childRoute);
+      await page.locator(`.related-list a[href="${parentRoute}"]`).click();
+      assert.equal(new URL(page.url()).pathname, parentRoute);
       viewport.navigation.push({child:child.slug,roundTrip:true});
     }
     await context.close(); save();

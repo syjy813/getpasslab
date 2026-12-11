@@ -17,7 +17,7 @@ questions:
 - '20220305_083'
 order: 4
 priority: 1차
-status: 완료
+status: "통합"
 related:
 - hazard-index
 - mixed-gas-explosion-limits

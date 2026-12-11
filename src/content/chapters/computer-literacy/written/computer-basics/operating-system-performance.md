@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20180901_011", "note": "성능 평가 지표를 �
 related: []
 order: 31
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 주요 평가 지표

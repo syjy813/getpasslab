@@ -11,7 +11,7 @@ questions: ["20160305_016", "20170902_017", "20180901_007"]
 related: []
 order: 40
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 **Windows 7·10 기출 기준** — 과거 속성 창과 배열 메뉴를 Windows 11에 그대로 적용하지 않음

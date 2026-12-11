@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 139
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 AI가 자연스럽고 자신 있게 답해도 **그 내용이 사실이라고 자동으로 보장되지 않으므로 원자료·조건·최신성을 다시 확인**해야 함

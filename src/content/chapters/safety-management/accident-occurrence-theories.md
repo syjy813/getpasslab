@@ -9,7 +9,7 @@ group: 재해 분석·이론
 tags: [개념]
 summary: 기회설·암시설·빈발경향자설·미숙설 — 재해 누발의 원인 해석
 questions: [20200926_005, 20210814_016, 20210307_009, 20190427_009]
-related: [heinrich-domino-theory, bird-domino-theory, accident-cause-classification]
+related: ["heinrich-domino-theory"]
 examComment: 기회설 정의 단답형과 상황성 누발자의 유발원인(도덕성 결여는 아님) 소거형이 반복 출제됨
 ---
 

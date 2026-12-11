@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
+const { currentRoute } = require('./current-chapter-consolidations.cjs');
 const review = JSON.parse(fs.readFileSync('docs/audits/2026-10-07-excavator-operation-safety/review.json'));
 const questions = JSON.parse(fs.readFileSync('src/data/questions/industrial-safety.json'));
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
@@ -14,7 +15,7 @@ const save = () => fs.writeFileSync(path.join(out, 'results.json'), JSON.stringi
 let browser;
 (async () => {
   const route = new URL(review.chapter.url).pathname;
-  const related = '/industrial-safety/written/construction/vehicle-overturn-prevention/';
+  const related = currentRoute('/industrial-safety/written/construction/vehicle-overturn-prevention/');
   for (const current of [route, related, '/industrial-safety/written/construction/']) {
     const response = await fetch(base + current);
     assert.equal(response.status, 200);

@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 46
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 개인 설정

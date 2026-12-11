@@ -4,7 +4,7 @@ slug: fta-logic-gates
 subject_id: 2
 order: 1.2
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: FTA·시스템 분석
 tags: [개념]
 summary: AND·OR·부정·억제·조합 AND의 입력과 출력 조건 구분

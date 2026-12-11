@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150307_007", "note": "응답하지 않는 앱을
 related: []
 order: 72
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 실행 중인 앱과 프로세스 확인

@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 138
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 AI 활용 사례는 **무엇을 입력받아 어떤 형태의 결과를 내는지**를 보면 서로 다른 기술을 빠르게 구별할 수 있음

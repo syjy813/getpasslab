@@ -12,7 +12,7 @@ examComment: 수록 기출 47문항이 24개 회차에서 확인되며, 자연·
 related: [boiler-installation-combustion, burners-furnaces-atomization, environmental-pollution-control]
 order: 11
 priority: 출시 필수
-status: 완료
+status: "통합"
 ---
 
 ## 통풍의 목적

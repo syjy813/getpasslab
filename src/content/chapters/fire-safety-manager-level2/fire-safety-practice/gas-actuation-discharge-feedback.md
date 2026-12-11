@@ -13,7 +13,7 @@ practiceChapter: "gas-system-pretest-safety"
 related: ["gas-system-pretest-safety"]
 order: 55.1
 priority: "2차"
-status: "완료"
+status: "통합"
 ---
 
 <link rel="stylesheet" href="/styles/fire-bulk-visual.css">

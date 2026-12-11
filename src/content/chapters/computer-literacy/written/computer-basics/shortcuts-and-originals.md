@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 59
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 하나의 원본에 여러 바로 가기 가능

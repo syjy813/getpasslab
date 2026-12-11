@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 93
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 네트워크 토폴로지는 **노드가 어떻게 연결되는지와 어느 지점의 고장이 전체 통신에 영향을 주는지**를 함께 보면 구별하기 쉬움

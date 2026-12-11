@@ -8,7 +8,7 @@ summary: 기만가다다행 6원리
 questions: [20220305_011, 20180819_009, 20210814_003]
 order: 1
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

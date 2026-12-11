@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150627_015", "note": "작업 표시줄 앱 미�
 related: []
 order: 42
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 문제에서 찾을 핵심 단서

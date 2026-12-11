@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20151017_012", "note": "그림의 CPU 내부와 �
 related: []
 order: 12
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 위치와 속도 연결

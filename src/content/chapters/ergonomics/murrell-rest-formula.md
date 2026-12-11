@@ -8,7 +8,7 @@ summary: "R = T(E-S)/(E-1.5), 남5/여4 kcal"
 questions: [20190804_038, 20220424_023]
 order: 3
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 149
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 컴활 기출에서 피기배킹은 **정당한 사용자가 로그인된 상태를 남겨 두고 자리를 비웠을 때 비인가 사용자가 그 세션을 이어 사용해 무단 접근하는 행위**로 출제됨

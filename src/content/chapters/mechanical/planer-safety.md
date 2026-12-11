@@ -4,7 +4,7 @@ slug: planer-safety
 subject_id: 3
 order: 6.4
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: 공작기계
 tags: [절차]
 summary: 왕복하는 테이블의 위험 · 베드 정리·바이트 돌출·피트 덮개와 칩 처리

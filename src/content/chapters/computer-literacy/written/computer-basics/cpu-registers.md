@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150627_016", "note": "CPU 내부 레지스터의
 related: ["cpu-operations-control"]
 order: 9
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 주요 레지스터

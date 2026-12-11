@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20160625_003", "note": "DDoS의 서비스 방해�
 related: []
 order: 148
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 DDoS는 **여러 시스템에서 특정 서비스로 대량의 요청·트래픽을 집중시켜 정상 사용자가 서비스를 이용하지 못하게 하는 분산 서비스 거부 공격**임

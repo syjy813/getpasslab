@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 143
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 개인정보는 **목적에 필요한 만큼만 제공·수집하고, 누가 볼 수 있는지와 어디에 얼마나 보관되는지까지 확인**하는 것이 기본임

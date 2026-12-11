@@ -12,7 +12,7 @@ questions: []
 related: []
 order: 29
 priority: "출시 필수"
-status: "완료"
+status: "통합"
 ---
 
 ## 주성분과 누설 위치

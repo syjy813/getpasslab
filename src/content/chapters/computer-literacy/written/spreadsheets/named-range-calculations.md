@@ -11,7 +11,7 @@ questions: ["20150307_037"]
 related: []
 order: 3
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 <h2 id="이름과-실제-범위">범위 치환과 함수 계산</h2>

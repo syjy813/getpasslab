@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20160625_016", "note": "Aero Peek와 최근 항목
 related: []
 order: 41
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 점프 목록 열기

@@ -9,7 +9,7 @@ group: "소프트웨어와 운영체제"
 tags: ["개념"]
 summary: "내부 시험·외부 평가·제한 체험·구매 시 제공의 목적 비교"
 questions: ["20160305_010", "20170902_010"]
-supportingQuestions: [{"id": "20150627_010", "note": "내부 시험·외부 시험·배포 후 수정의 목적 비교", "chapter": "patches-and-updates"}]
+supportingQuestions: [{"id": "20150627_010", "note": "내부 시험·외부 시험·배포 후 수정의 목적 비교", "chapter": "programs-and-windows-features"}]
 related: []
 order: 35
 priority: "1차"

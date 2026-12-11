@@ -8,7 +8,7 @@ summary: "현행: 사전준비·파악·결정·대책·기록"
 questions: [20220424_037]
 order: 1
 priority: 1차
-status: 완료
+status: "통합"
 ---
 
 ## 핵심 개념

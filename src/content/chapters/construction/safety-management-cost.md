@@ -9,7 +9,7 @@ group: 건설 법령·기준
 tags: [개념, 법령]
 summary: 총공사금액 2천만 원 이상 적용, 공정률별 최소 사용기준, 대상액 미구분 시 70%
 questions: [20220424_117, 20220305_108, 20180428_103, 20210814_115, 20180304_108, 20210307_119, 20200606_112, 20200822_105, 20190303_110, 20200926_108, 20180819_102, 20190427_119, 20190804_110]
-related: [work-platform-standards, temporary-passage-stairs]
+related: ["safety-handrail-structure", "walkway-board-standard"]
 examComment: 공사 종류·대상액·계상률을 연결하는 계산형과 사용 가능 항목을 구분하는 유형이 확인됨
 ---
 

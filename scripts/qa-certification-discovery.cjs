@@ -1,6 +1,7 @@
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const {currentRoute}=require('./current-chapter-consolidations.cjs');
 const base=(process.env.QA_BASE_URL||'http://127.0.0.1:4321').replace(/\/$/,'');
 const out=process.env.QA_OUTPUT_DIR||'qa-results/certification-discovery';
 fs.mkdirSync(out,{recursive:true});
@@ -11,7 +12,7 @@ const samples=[
  ['fire-safety-manager-level2','fire-safety-practice','pump-performance-tests'],
 ];
 const certHome='/certifications/';
-const routes=[certHome,...samples.flatMap(([c,s,ch])=>[`/${c}/`,`/${c}/written/`,`/${c}/written/${s}/`,`/${c}/written/${s}/${ch}/`]),'/industrial-safety/written/safety-management/'];
+const routes=[certHome,...samples.flatMap(([c,s,ch])=>[`/${c}/`,`/${c}/written/`,`/${c}/written/${s}/`,currentRoute(`/${c}/written/${s}/${ch}/`)]),'/industrial-safety/written/safety-management/'];
 const sizes=[{width:1440,height:900},{width:390,height:844},{width:320,height:700},{width:768,height:1024}];
 const report={commit:process.env.QA_COMMIT||null,device:'Headless Chromium viewport tests; no physical mobile or user PC claim',cases:[],errors:[]};
 const layout=()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,viewport:[innerWidth,innerHeight]});

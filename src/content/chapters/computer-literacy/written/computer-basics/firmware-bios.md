@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150307_019", "note": "BIOS의 부팅 역할에�
 related: []
 order: 22
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 펌웨어의 성격과 저장 위치
