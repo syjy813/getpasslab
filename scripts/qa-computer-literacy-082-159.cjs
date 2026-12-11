@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { retired, currentQuestions, checkRedirect } = require('./current-chapter-consolidations.cjs');
+const {held,checkHeld}=require('./current-chapter-holds.cjs');
 const root = path.resolve(__dirname, '..');
 const evidence = JSON.parse(fs.readFileSync(path.join(root, 'docs/audits/2026-10-02-computer-literacy-082-159/source-verification.json')));
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
@@ -19,7 +20,7 @@ for (const subject of ['computer-basics', 'spreadsheets']) {
     allChapters.push({slug, subject_id: subject === 'computer-basics' ? 1 : 2, order: Number(source.match(/^order: (.+)$/m)[1])});
   }
 }
-const navigation = c => allChapters.filter(i => i.subject_id === c.subject_id && !retired(chapterScope(i) + i.slug + '/')).sort((a,b) => a.order - b.order);
+const navigation = c => allChapters.filter(i => i.subject_id === c.subject_id && !retired(chapterScope(i) + i.slug + '/') && !held(chapterScope(i) + i.slug + '/')).sort((a,b) => a.order - b.order);
 const boundary = previousEvidence.chapters.at(-1);
 const out = path.join(root, 'qa-results/computer-literacy-082-159');
 fs.mkdirSync(out, { recursive: true });
@@ -74,6 +75,7 @@ async function checkLayout(label) {
       viewport.pages.push(record);
       try {
         const route = chapterScope(chapter) + chapter.slug + '/';
+        if (held(route)) { await checkHeld(page,base,route); record.held = true; continue; }
         if (retired(route)) { await checkRedirect(page, base, route); record.redirected = true; continue; }
         const response = await page.goto(record.url, { waitUntil: 'networkidle', timeout: 45000 });
         record.status = response.status();

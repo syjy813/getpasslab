@@ -38,6 +38,11 @@ const walk = dir => fs.existsSync(dir)
       entry.isDirectory() ? walk(dir + '/' + entry.name) : [dir + '/' + entry.name])
   : [];
 // Accept the reviewed learning UI and chapter source blobs while preserving facility asset and URL checks.
+// Preserve the complete historical inventory except the explicitly approved
+// chapter holds. Never exempt any facility route or unrelated asset.
+const holdFile = 'src/config/chapterPublicationHolds.json';
+const heldOutput = new Set(fs.existsSync(holdFile) ? JSON.parse(fs.readFileSync(holdFile,'utf8')).map(route => 'dist'+route+'index.html') : []);
+for (const file of heldOutput) assert(!fs.existsSync(file),file+': held chapter must not be emitted');
 const learningReleaseBlobs = {
   "src/content/chapters/safety-management/frequency-severity-indicator.md": "db65dad3cb96b1d8740625355ff8545ee3ef8924",
   "src/content/chapters/safety-management/frequency-rate.md": "e44809054936b36b370ae47b63d2cb7677f1a167",
@@ -132,6 +137,12 @@ const learningReleaseBlobs = {
   "src/config/publicFeatures.ts": "48ff652f24263a36d9aa8b82ec5deda01801f500",
   ...JSON.parse(fs.readFileSync('docs/audits/2026-12-11-chapter-consolidations/source-blobs.json', 'utf8')),
   ...JSON.parse(fs.readFileSync('docs/audits/2026-12-11-chapter-expansion/source-blobs.json', 'utf8')),
+  ...(fs.existsSync(holdFile) ? {
+    'src/content.config.ts':'020740341c58b28b7b9639a1b39d4de850a2a094',
+    'src/pages/[cert]/[exam]/[subject]/[slug].astro':'a7a668f2197a35f819aaf4b380693c77da9b2adf',
+    'src/pages/fire-safety-manager-level2/practice/index.astro':'26ff7cdf41d3274dd7cffc9b591b1b91afaadea2',
+    'src/config/chapterPublicationHolds.json':'6026c7bf5dcaf37e02271366937f2c3dbf287aab',
+  } : {}),
 };
 const isLearningReleaseSource = file =>
   Object.hasOwn(learningReleaseBlobs, file) && gitBlob(fs.readFileSync(file)) === learningReleaseBlobs[file];
@@ -258,8 +269,8 @@ const files = [
   ...walk('public'),
   ...walk('dist').filter(file => /\.(html|xml)$/.test(file)),
 // Daily GA4 snapshots are validated by their dedicated analytics workflow, not UI fingerprints.
-].filter(file => !(file === 'src/config/chapterConsolidations.json' && isLearningReleaseSource(file)) && file !== cavitationAsset && file !== readingShare && file !== 'src/config/publicFeatures.ts' && !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
-assert.deepEqual(files, Object.keys(facilityReview.current).filter(file => !facilityIAFiles.has(file)).sort(), 'same non-IA source and public URL inventory');
+] .filter(file => !(file === holdFile && isLearningReleaseSource(file)) && !(file === 'src/config/chapterConsolidations.json' && isLearningReleaseSource(file)) && file !== cavitationAsset && file !== readingShare && file !== 'src/config/publicFeatures.ts' && !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
+assert.deepEqual(files, Object.keys(facilityReview.current).filter(file => !facilityIAFiles.has(file) && !heldOutput.has(file)).sort(), 'same non-IA source and public URL inventory');
 const reviewedEditorialPaths = [];
 let generated = 0;
 for (const file of files) {

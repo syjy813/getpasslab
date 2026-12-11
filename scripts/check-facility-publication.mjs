@@ -157,7 +157,12 @@ assert.equal(hash(beforeIntegratedStyles(originalCompiledCSS)),headingCSS.curren
 const learningRelease=fs.existsSync('src/config/publicFeatures.ts');
 const keepStablePath=file=>!learningRelease||!file.startsWith('dist/_astro/');
 // The public learning check asserts the three old datasets are absent.
-const retainedBaselinePath=file=>keepStablePath(file)&&(!learningRelease||!file.startsWith('dist/practice-data/'));
+// Preserve the complete historical inventory except the explicitly approved
+// chapter holds. Never exempt any facility route or unrelated asset.
+const holdFile = 'src/config/chapterPublicationHolds.json';
+const heldOutput = new Set(fs.existsSync(holdFile) ? JSON.parse(fs.readFileSync(holdFile,'utf8')).map(route => 'dist'+route+'index.html') : []);
+for (const file of heldOutput) assert(!fs.existsSync(file),file+': held chapter must not be emitted');
+const retainedBaselinePath=file=>keepStablePath(file)&&(!learningRelease||!file.startsWith('dist/practice-data/'))&&!heldOutput.has(file);
 const files=walk('dist').filter(f=>!f.split('/').some(p=>p.startsWith('.'))&&keepStablePath(f)).sort();
 const addedVisualImages=publicSectorVisuals.images.filter(r=>!r.existing).map(visualOutput);
 for(const row of publicSectorVisuals.images)assert.equal(hash(fs.readFileSync(visualOutput(row))),row.sha256,'approved public-sector output: '+row.publicPath);
