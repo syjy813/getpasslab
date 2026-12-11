@@ -131,6 +131,7 @@ const learningReleaseBlobs = {
   "src/styles/catalog.css": "55e02d8a98d2066cfb20185a52fc64b51262f4c8",
   "src/config/publicFeatures.ts": "48ff652f24263a36d9aa8b82ec5deda01801f500",
   ...JSON.parse(fs.readFileSync('docs/audits/2026-12-11-chapter-consolidations/source-blobs.json', 'utf8')),
+  ...JSON.parse(fs.readFileSync('docs/audits/2026-12-11-chapter-expansion/source-blobs.json', 'utf8')),
 };
 const isLearningReleaseSource = file =>
   Object.hasOwn(learningReleaseBlobs, file) && gitBlob(fs.readFileSync(file)) === learningReleaseBlobs[file];
