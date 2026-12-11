@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 97
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 연결 기술 문제는 **무선 핫스팟 접속인지, 주변기기 무선 연결인지, 유선 LAN 구성인지**를 장면에 대응하면 됨

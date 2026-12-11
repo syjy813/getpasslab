@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 136
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 기계학습은 **학습 단계에서 데이터로 모델의 패턴·매개변수를 맞추고, 예측·추론 단계에서 새 입력을 학습된 모델에 넣어 결과를 얻음**

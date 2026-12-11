@@ -9,7 +9,7 @@ questions: [20200822_072, 20200926_074]
 related: [static-occurrence-factors, static-prevention, static-energy]
 order: 1.1
 priority: 출시 필수
-status: 완료
+status: "통합"
 ---
 
 ## 발생과 방전의 차이

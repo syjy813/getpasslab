@@ -13,7 +13,7 @@ practiceChapter: "fire-pumps-piping-components"
 related: ["fire-pumps-piping-components"]
 order: 39.1
 priority: "2차"
-status: "완료"
+status: "통합"
 ---
 
 <link rel="stylesheet" href="/styles/fire-bulk-visual.css">

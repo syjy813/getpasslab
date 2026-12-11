@@ -18,7 +18,7 @@ questions:
 - '20180428_047'
 order: 9
 priority: 출시 필수
-status: 완료
+status: "통합"
 related:
 - test-types
 - penetrant-test-procedure

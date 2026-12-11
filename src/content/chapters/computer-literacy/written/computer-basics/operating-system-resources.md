@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150307_010", "note": "전원을 켠 채 연결·
 related: []
 order: 29
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 운영체제가 관리하는 대상

@@ -9,7 +9,7 @@ group: 방폭 구조
 tags: [개념]
 summary: 기사 기출 대표 6종 — 내압 d·압력 p·유입 o·안전증 e·본질안전 ia/ib·비점화 n
 questions: [20220424_076, 20210814_071, 20200822_077, 20180819_077, 20190804_075, 20200926_071, 20190427_080, 20210307_080, 20220305_067, 20190303_080, 20200606_072, 20210814_078, 20180428_078, 20180304_063, 20190427_071, 20210515_070]
-related: [explosion-proof-basics, explosion-proof-code, explosion-zones, explosion-grade-vessel]
+related: ["explosion-proof-basics", "explosion-proof-code", "explosion-zones", "gas-group-distance"]
 examComment: 4과목 최다 빈출 축 · "종류가 아닌 것" 소거형과 내압(d) 구조의 정의·필요충분조건 서술형이 양대 유형
 ---
 

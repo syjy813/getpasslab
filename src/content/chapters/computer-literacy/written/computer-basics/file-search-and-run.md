@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 53
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 파일 검색

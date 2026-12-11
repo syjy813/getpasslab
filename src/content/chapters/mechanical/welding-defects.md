@@ -9,7 +9,7 @@ group: 시험·가공·검사
 tags: [개념]
 summary: 언더컷(과대전류·과속)·오버랩·기공·슬래그 혼입·용입불량·균열
 questions: [20210515_048, 20200926_047, 20190303_060]
-related: [test-types, penetrant-test-procedure]
+related: ["test-types"]
 examComment: 발생 조건을 주고 결함명을 고르는 유형이 주류 — 과대전류·빠른 속도로 홈이 생기는 언더컷이 최다 출제
 ---
 

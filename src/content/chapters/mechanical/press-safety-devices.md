@@ -9,7 +9,7 @@ group: 프레스 안전
 tags: [개념]
 summary: 양수조작식·양수기동식·광전자식·게이트가드식·손쳐내기식·수인식의 방호 원리
 questions: [20220424_051, 20220424_059, 20220305_054, 20210814_051, 20210814_056, 20200926_056, 20200926_060, 20190804_057, 20180304_054, 20180428_053, 20190427_048, 20190427_056]
-related: [press-device-conditions, press-pre-work-checklist, hand-pull-device-structure, mold-safety]
+related: ["press-device-conditions", "mold-safety", "hand-pull-device-structure"]
 examComment: 3과목 최다 빈출 축 · 장치명·방호원리 짝짓기와 방호 유형(위치제한·접근거부·접근반응) 분류형이 반복
 ---
 

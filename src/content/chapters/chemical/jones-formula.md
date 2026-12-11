@@ -4,7 +4,7 @@ slug: jones-formula
 subject_id: 5
 order: 3
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: 폭발 범위
 tags: [계산]
 summary: LFL = 0.55 × Cst, UFL = 3.5 × Cst

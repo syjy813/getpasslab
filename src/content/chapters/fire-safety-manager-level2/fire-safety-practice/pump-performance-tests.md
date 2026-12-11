@@ -9,7 +9,7 @@ group: "소방시설 점검"
 tags: ["계산"]
 summary: "성능시험의 밸브 상태, 체절·정격·최대유량에서의 압력 판정과 복구 상태"
 questions: []
-related: ["pump-manual-auto-reading", "pump-control-panels-states"]
+related: ["pump-control-panels-states"]
 order: 51
 priority: "출시 필수"
 status: "완료"

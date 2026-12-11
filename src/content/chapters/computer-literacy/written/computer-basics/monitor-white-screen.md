@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 90
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 모니터에 **전원은 정상적으로 들어오지만 화면 전체가 하얗게 보이는 백화 증상**이라면 단순 전원 코드·해상도보다 액정 패널·내부 보드 계통의 이상을 우선 비교함

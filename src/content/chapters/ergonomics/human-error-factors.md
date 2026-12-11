@@ -9,7 +9,7 @@ questions: [20200606_037]
 related: [swain-human-error]
 order: 2.1
 priority: 1차
-status: 완료
+status: "통합"
 ---
 
 ## 발생 요인 구별

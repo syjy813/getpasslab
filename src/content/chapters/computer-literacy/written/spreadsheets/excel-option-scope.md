@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 155
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 Excel 옵션은 **모든 설정이 같은 범위에 적용되는 것이 아니므로 옵션 이름보다 `이 프로그램`, `열린 통합문서`, `이 통합문서`, `이 워크시트`처럼 적용 대상을 먼저 확인**함

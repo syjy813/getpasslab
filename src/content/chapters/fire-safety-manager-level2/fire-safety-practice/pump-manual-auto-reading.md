@@ -13,7 +13,7 @@ practiceChapter: "pump-control-panels-states"
 related: ["pump-control-panels-states", "pump-performance-tests", "fire-pumps-piping-components"]
 order: 50.1
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 <link rel="stylesheet" href="/styles/fire-bulk-visual.css">

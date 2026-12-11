@@ -12,7 +12,7 @@ questions: []
 related: []
 order: 68
 priority: "출시 필수"
-status: "완료"
+status: "통합"
 ---
 
 ## 대피 경로가 안전한지 먼저 판단

@@ -12,7 +12,7 @@ questions: []
 related: []
 order: 6
 priority: "출시 필수"
-status: "완료"
+status: "통합"
 ---
 
 ## 선임부터 교육까지

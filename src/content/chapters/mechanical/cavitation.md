@@ -8,7 +8,7 @@ summary: 펨프 흡입부 기화 → 날개 손상
 questions: [20190804_096, 20190303_097]
 order: 3
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

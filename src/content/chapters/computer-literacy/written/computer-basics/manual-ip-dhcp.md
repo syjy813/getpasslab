@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150627_006", "note": "수동 IP 구성값·자�
 related: []
 order: 103
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 수동 IP 설정은 **IP 주소·서브넷 마스크·게이트웨이·DNS 서버 주소 같은 네트워크 설정값**을 직접 지정하는 것이고, DHCP는 이 값을 자동으로 할당하는 방식임

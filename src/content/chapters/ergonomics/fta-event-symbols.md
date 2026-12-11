@@ -4,7 +4,7 @@ slug: fta-event-symbols
 subject_id: 2
 order: 1.1
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: FTA·시스템 분석
 tags: [개념]
 summary: 사각형·원·집 모양·마름모를 사상의 의미와 연결

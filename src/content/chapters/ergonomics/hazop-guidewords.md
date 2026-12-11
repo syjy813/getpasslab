@@ -14,7 +14,7 @@ questions:
 - '20200926_038'
 order: 7
 priority: 1차
-status: 완료
+status: "통합"
 related:
 - system-analysis-techniques
 ---

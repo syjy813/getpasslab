@@ -8,7 +8,7 @@ summary: 지반·갓길·유도자·운행경로 중심 전도 예방
 questions: ["20190427_103","20180428_101"]
 order: 3
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

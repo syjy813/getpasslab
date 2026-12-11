@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 30
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 운영체제와 응용 프로그램 구별

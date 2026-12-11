@@ -8,7 +8,7 @@ summary: 지도사 · 기술사 · 3년 경력 기사
 questions: [20180428_038]
 order: 1
 priority: 2차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

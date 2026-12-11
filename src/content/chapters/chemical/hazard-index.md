@@ -13,7 +13,7 @@ questions:
 - '20180304_089'
 order: 5
 priority: 출시 필수
-status: 완료
+status: "통합"
 related:
 - combustion-range-risk
 ---

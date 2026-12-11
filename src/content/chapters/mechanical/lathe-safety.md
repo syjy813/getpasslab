@@ -4,7 +4,7 @@ slug: lathe-safety
 subject_id: 3
 order: 6.1
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: 공작기계
 tags: [절차]
 summary: 회전하는 일감의 위험 · 칩 브레이커·실드·방진구와 정지 후 작업

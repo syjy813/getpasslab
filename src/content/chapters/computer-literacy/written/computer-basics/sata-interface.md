@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 20
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## SATA와 PATA 비교

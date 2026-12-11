@@ -9,7 +9,7 @@ group: "소방시설 점검"
 tags: ["절차"]
 summary: "감지기 A·B와 수동 입력에서 밸브 개방 및 실제 방수까지 상태 구분"
 questions: []
-related: ["pump-manual-auto-reading", "sprinkler-types-operation"]
+related: ["pump-control-panels-states", "sprinkler-types-operation"]
 order: 54
 priority: "출시 필수"
 status: "완료"

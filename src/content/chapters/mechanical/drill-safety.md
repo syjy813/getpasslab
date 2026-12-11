@@ -4,7 +4,7 @@ slug: drill-safety
 subject_id: 3
 order: 6.3
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: 공작기계
 tags: [절차]
 summary: 일감 고정과 척 렌치 제거 · 휴대용 드릴의 반발·날 교환 주의

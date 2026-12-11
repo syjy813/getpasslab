@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 55
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 기출에서의 확장자 구별

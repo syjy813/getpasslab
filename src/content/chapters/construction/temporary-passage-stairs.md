@@ -4,7 +4,7 @@ slug: temporary-passage-stairs
 subject_id: 6
 order: 7
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: 건설 법령·기준
 tags:
 - 개념

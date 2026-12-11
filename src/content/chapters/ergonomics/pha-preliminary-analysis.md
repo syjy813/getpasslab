@@ -12,7 +12,7 @@ questions:
 - '20200606_033'
 order: 5.1
 priority: 출시 필수
-status: 완료
+status: "통합"
 related:
 - system-analysis-techniques
 ---

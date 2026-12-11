@@ -9,7 +9,7 @@ group: "Windows 화면과 조작"
 tags: ["절차"]
 summary: "Windows 파일 탐색기에서 선택·복사·이동 결과와 휴지통 복원 조건 판별"
 questions: ["20190831_015", "20200704_014", "20150307_020", "20200704_010"]
-supportingQuestions: [{"id": "20150307_004", "note": "휴지통 정리로 저장 공간을 확보하는 이유를 확인함 · 다른 정리 대상은 아래 설명도 함께 확인함", "chapter": "drive-optimization"}, {"id": "20200229_019", "note": "Ctrl+Shift 드래그의 바로 가기 생성 결과 비교", "chapter": "shortcuts-and-originals"}]
+supportingQuestions: [{"id": "20150307_004", "note": "휴지통 정리로 저장 공간을 확보하는 이유를 확인함 · 다른 정리 대상은 아래 설명도 함께 확인함", "chapter": "drive-optimization"}, {"id": "20200229_019", "note": "Ctrl+Shift 드래그의 바로 가기 생성 결과 비교", "chapter": "file-folder-properties"}]
 related: []
 order: 61
 priority: "1차"

@@ -15,7 +15,7 @@ supportingQuestions:
 related: []
 order: 39
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 창 조작의 결과

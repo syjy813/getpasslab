@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 60
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 실제 저장 폴더와 구별

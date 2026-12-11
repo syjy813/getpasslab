@@ -8,7 +8,7 @@ summary: 생략·실행·순서·시간·불필요 5종
 questions: [20210814_021, 20210307_038, 20190804_023, 20200822_022, 20200926_022]
 order: 2
 priority: 1차
-status: 완료
+status: "통합"
 related: [human-error-factors, therp-human-error]
 ---
 ## 핵심 개념

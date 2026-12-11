@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150307_011", "note": "기억·저장 기능을 �
 related: []
 order: 10
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## RAM과 ROM

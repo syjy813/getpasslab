@@ -9,7 +9,7 @@ group: "소방시설 점검"
 tags: ["절차"]
 summary: "전체 수신기에서 시험 선택, 회로 선택, 정상·단선 표시를 순서대로 판독함"
 questions: []
-related: ["p-receiver-indicators-switches", "receiver-backup-power-test", "receiver-operation-auto-reset", "detector-wiring-end-resistor-transmitter"]
+related: ["p-receiver-indicators-switches", "receiver-backup-power-test", "detector-wiring-end-resistor-transmitter"]
 order: 57
 priority: "출시 필수"
 status: "완료"

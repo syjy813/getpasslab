@@ -8,7 +8,7 @@ summary: 제3류 금수성 물질에는 적응성 있는 분말약제 사용
 questions: [20190804_089]
 order: 4
 priority: 1차
-status: 완료
+status: "통합"
 examComment: 2019년 기출은 물·포·이산화탄소·할로겐화물 계열과 구분해 탄산수소염류분말소화기를 고르는 유형임
 ---
 

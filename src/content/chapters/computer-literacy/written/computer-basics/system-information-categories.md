@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 70
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 시스템 요약

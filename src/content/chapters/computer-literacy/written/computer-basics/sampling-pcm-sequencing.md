@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20170902_002", "note": "오디오 처리 용어와
 related: []
 order: 131
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 오디오 처리에서는 **샘플링의 일정 간격 측정, PCM의 디지털 부호화, 시퀀싱의 연주 이벤트 편집**을 구별함

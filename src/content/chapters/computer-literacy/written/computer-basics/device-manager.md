@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150307_007", "note": "드라이버 관리 도구
 related: []
 order: 71
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 설치 장치 확인

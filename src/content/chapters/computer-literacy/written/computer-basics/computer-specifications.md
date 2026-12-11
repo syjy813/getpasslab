@@ -13,7 +13,7 @@ supportingQuestions: []
 related: ["cpu-operations-control", "ram-rom-flash", "storage-devices"]
 order: 25
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 사양의 이름과 단위 연결

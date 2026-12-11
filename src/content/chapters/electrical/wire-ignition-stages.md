@@ -8,7 +8,7 @@ summary: 인화·착화·발화·순간용단 (전류밀도)
 questions: [20190804_071]
 order: 1
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

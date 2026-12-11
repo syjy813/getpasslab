@@ -9,7 +9,7 @@ questions: [20200606_008, 20180428_017, 20190303_011]
 related: [safety-education-stages]
 order: 2.1
 priority: 1차
-status: 완료
+status: "통합"
 ---
 
 ## 교육계획의 구성

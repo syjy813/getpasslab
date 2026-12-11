@@ -6,7 +6,7 @@ group: 건설기계 운행 안전
 tags: [개념, 법령]
 summary: 버킷 탑승 금지·운전반경 접근 통제·안전한 주차·붐 선회 전 방호조치
 questions: [20190804_106]
-related: [vehicle-overturn-prevention]
+related: ["forklift-safety"]
 order: 1
 priority: 1차
 status: 완료

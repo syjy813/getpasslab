@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20160305_010", "note": "오류 수정·성능 개�
 related: []
 order: 36
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 패치 프로그램

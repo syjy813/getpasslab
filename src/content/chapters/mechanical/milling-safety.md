@@ -4,7 +4,7 @@ slug: milling-safety
 subject_id: 3
 order: 6.2
 priority: 출시 필수
-status: 완료
+status: "통합"
 group: 공작기계
 tags: [절차]
 summary: 회전 커터의 위험 · 컬럼 가까이 설치·바이스 고정·정지 후 측정

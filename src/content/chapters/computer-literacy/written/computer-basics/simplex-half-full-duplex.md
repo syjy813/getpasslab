@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20160305_011", "note": "통신 방향과 네트워
 related: []
 order: 96
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 통신 방향 문제는 **양쪽이 송수신 가능한가**, 가능하다면 **동시에 가능한가**를 순서대로 보면 됨

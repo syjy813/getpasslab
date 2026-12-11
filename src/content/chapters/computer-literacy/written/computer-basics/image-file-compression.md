@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 125
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 정지영상은 **JPEG·PNG·GIF·BMP·TIFF 등 파일 형식별 압축 방식과 표현 특성**을 비교함

@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 94
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 네트워크 운영 구조는 **처리와 자원을 어디에 두는지**, 정보통신 시스템 구성요소는 **데이터를 이동시키는가 처리하는가**를 기준으로 구별함

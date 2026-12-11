@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 104
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 PING은 **대상 호스트에 시험 패킷을 보내 응답 여부와 왕복 시간을 확인해 네트워크 도달 가능성을 점검**하는 명령임

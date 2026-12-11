@@ -13,7 +13,7 @@ practiceChapter: "p-receiver-indicators-switches"
 related: ["p-receiver-indicators-switches", "receiver-operation-auto-reset", "false-alarm-confirm-reset"]
 order: 56.2
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 <link rel="stylesheet" href="/styles/fire-bulk-visual.css">

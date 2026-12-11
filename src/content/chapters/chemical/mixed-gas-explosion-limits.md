@@ -18,7 +18,7 @@ questions:
 - '20220305_084'
 order: 4.1
 priority: 1차
-status: 완료
+status: "통합"
 related:
 - combustion-range-risk
 - hazard-index
