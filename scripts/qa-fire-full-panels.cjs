@@ -4,6 +4,7 @@ const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const { retired, checkRedirect }=require('./current-chapter-consolidations.cjs');
+const { checkPanelSteps }=require('./current-fire-panel-qa.cjs');
 const rows=[
  ['FSM2-048','receiver-circuit-continuity-test','receiver-continuity-full-panel-v2.webp',3,'FSM2-048'],
  ['FSM2-049','receiver-backup-power-test','receiver-backup-full-panel-v2.webp',3,'FSM2-049'],
@@ -63,19 +64,8 @@ const report={result:'RUNNING',cases:[],errors:[],limitations:['Chromium emulati
      return {frame:frame.height,source:img.height,top:frame.top-img.top,width:frame.width};
     });
     assert(crop.top>0&&crop.frame+crop.top<crop.source,'decorative title and footer are outside the display window');
-    assert.equal(await page.locator('.fire-panel-step').count(),steps);
-    const stepElements=page.locator('.fire-panel-step');const geometry=[];
-    for(let i=0;i<steps;i++){
-     const step=stepElements.nth(i);
-     await step.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
-     assert(await step.locator('.fire-panel-detail').isHidden(),'detail image replaced by text');
-     assert(await step.locator('h3').isVisible());assert(await step.locator('p').isVisible());
-     const g=await step.evaluate(e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e);return {width:b.width,height:b.height,top:b.top,bottom:b.bottom,border:s.borderTopWidth};});
-     assert.equal(g.border,'0px','no oversized image card');
-     if(i){const previous=await stepElements.nth(i-1).boundingBox();const current=await step.boundingBox();assert(current.y>=previous.y+previous.height,'numbered explanations stack vertically');}
-     geometry.push(g);
-    }
-    await page.locator('.fire-panel-steps').screenshot({path:`${output}/${id}-text-steps-${width}.png`});
+    const geometry=await checkPanelSteps(page,id,steps,assert);
+    if(await page.locator('.fire-panel-steps').count())await page.locator('.fire-panel-steps').screenshot({path:`${output}/${id}-text-steps-${width}.png`});
     await figure.screenshot({path:`${output}/${id}-overview-${width}.png`});
     if(id==='FSM2-076'&&(width===390||width===1440)){
      await figure.evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-90));
@@ -85,7 +75,7 @@ const report={result:'RUNNING',cases:[],errors:[],limitations:['Chromium emulati
     const before=await page.evaluate(()=>({y:scrollY,style:document.body.getAttribute('style')||''}));
     await button.click();const dialog=page.locator('#fire-bulk-image-dialog');await dialog.locator('img').evaluate(e=>e.decode());
     assert(await dialog.evaluate(e=>e.open));assert.equal(await dialog.locator('img').getAttribute('src'),src);
-    const expandedWidth=redirected?1000:1280;
+    const expandedWidth=['FSM2-075','FSM2-076','FSM2-078','FSM2-079'].includes(id)?1000:1280;
     assert.equal(await dialog.locator('img').evaluate(e=>e.getBoundingClientRect().width),expandedWidth,'approved expanded panel width');
     const scroll=await dialog.locator('.fire-bulk-zoom-scroll').evaluate(e=>({
      content:e.scrollWidth,available:e.clientWidth,overflow:getComputedStyle(e).overflowX,
