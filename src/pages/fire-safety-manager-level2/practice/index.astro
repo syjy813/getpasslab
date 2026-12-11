@@ -17,7 +17,9 @@ const chapters = questionPracticeEnabled ? (await getCollection('chapters'))
     const subject = getSubject(data.cert_id, data.exam, data.subject_id);
     if (!subject) throw new Error(`Unknown subject for fire practice chapter: ${data.slug}`);
     const route = `/fire-safety-manager-level2/written/${subject.slug}/${data.slug}`;
-    const destination = data.status === '완료' ? `${route}/` : redirects[route];
+    // Preserve the original question pools without linking to held lesson bodies.
+    const destination = data.status === '완료' ? `${route}/` : data.status === '비공개'
+      ? `/fire-safety-manager-level2/written/${subject.slug}/` : redirects[route];
     if (!destination) return [];
     return [{ id: data.chapter_id, title: data.title, subjectId: data.subject_id, href: withBase(destination) }];
   }) : [];
