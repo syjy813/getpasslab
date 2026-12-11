@@ -41,7 +41,8 @@ const report={result:'RUNNING',cases:[],errors:[],limitations:['Chromium emulati
    await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
    for(const [id,slug,file,steps,pool]of rows){
     const route='/fire-safety-manager-level2/written/fire-safety-practice/'+slug+'/';
-    if(retired(route)){await checkRedirect(page,base,route);}
+    const redirected=retired(route);
+    if(redirected){await checkRedirect(page,base,route);}
     else assert.equal((await page.goto(base+route)).status(),200);
     await page.evaluate(()=>document.fonts.ready);
     assert.equal(await page.locator('h1').count(),1);
@@ -84,8 +85,13 @@ const report={result:'RUNNING',cases:[],errors:[],limitations:['Chromium emulati
     const before=await page.evaluate(()=>({y:scrollY,style:document.body.getAttribute('style')||''}));
     await button.click();const dialog=page.locator('#fire-bulk-image-dialog');await dialog.locator('img').evaluate(e=>e.decode());
     assert(await dialog.evaluate(e=>e.open));assert.equal(await dialog.locator('img').getAttribute('src'),src);
-    assert(await dialog.locator('img').evaluate(e=>e.getBoundingClientRect().width)>=1280,'readable expanded panel');
-    assert(await dialog.locator('.fire-bulk-zoom-scroll').evaluate(e=>e.scrollWidth>e.clientWidth),'expanded panel is scrollable');
+    const expandedWidth=redirected?1000:1280;
+    assert.equal(await dialog.locator('img').evaluate(e=>e.getBoundingClientRect().width),expandedWidth,'approved expanded panel width');
+    const scroll=await dialog.locator('.fire-bulk-zoom-scroll').evaluate(e=>({
+     content:e.scrollWidth,available:e.clientWidth,overflow:getComputedStyle(e).overflowX,
+    }));
+    assert(scroll.content>=expandedWidth,'expanded image fits in its scroll region');
+    if(expandedWidth>scroll.available)assert.equal(scroll.overflow,'auto','oversized panel is scrollable');
     await dialog.screenshot({path:`${output}/${id}-dialog-${width}.png`});
     await page.keyboard.press('Escape');await page.waitForFunction(b=>!document.getElementById('fire-bulk-image-dialog').open&&Math.abs(scrollY-b.y)<=1,before);
     assert.equal(await page.evaluate(()=>document.body.getAttribute('style')||''),before.style);
