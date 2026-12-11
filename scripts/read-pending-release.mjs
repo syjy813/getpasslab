@@ -24,6 +24,11 @@ export function beforePendingRelease(file,bytes){
    bytes=Buffer.from(current.replace(replacement,previous).replace(caption,originalCaption));
   }
  }
+ if(file==='src/layouts/ChapterLayout.astro'){
+  const current=bytes.toString('utf8');
+  const mathImport="---\nimport 'katex/dist/katex.min.css';\n";
+  if(current.startsWith(mathImport))bytes=Buffer.from('---\n'+current.slice(mathImport.length));
+ }
  if(hash(bytes)===row.beforeSha256)return bytes;
  // Accept the exact approved frequency summary and its information callout.
  const isLearningHeader=file==='src/layouts/ChapterLayout.astro'
