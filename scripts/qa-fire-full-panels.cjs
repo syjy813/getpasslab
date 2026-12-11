@@ -46,9 +46,9 @@ const report={result:'RUNNING',cases:[],errors:[],limitations:['Chromium emulati
     await page.evaluate(()=>document.fonts.ready);
     assert.equal(await page.locator('h1').count(),1);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' horizontal overflow '+width);
-    const figure=page.locator('.fire-panel-overview figure');
-    const overview=figure.locator('img');await overview.scrollIntoViewIfNeeded();await overview.evaluate(e=>e.decode());
     const src='/images/fire-safety-manager-level2/'+file;
+    const figure=page.locator('.fire-panel-overview figure').filter({has:page.locator(`img[src="${src}"]`)});
+    const overview=figure.locator('img');await overview.scrollIntoViewIfNeeded();await overview.evaluate(e=>e.decode());
     assert.equal(await overview.getAttribute('src'),src);
     assert.equal(await overview.evaluate(e=>e.naturalWidth),1536);
     const type=await figure.evaluate(e=>{

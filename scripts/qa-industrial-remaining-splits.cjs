@@ -8,6 +8,7 @@ const canonical = new Map(JSON.parse(fs.readFileSync('src/data/questions/industr
 // All four registered question figures are reused without changes.
 const assetIds = new Set(JSON.parse(fs.readFileSync('src/data/question-assets/industrial-safety.json')).map(q => q.id));
 review.chapters = require('./current-20190804-review.cjs').chapters(review.chapters);
+const { retired, currentQuestions, checkRedirect } = require('./current-chapter-consolidations.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const out = path.resolve('qa-results/industrial-remaining-splits'); fs.mkdirSync(out, { recursive: true });
 const result = { base, startedAt: new Date().toISOString(), device: 'Chromium viewport emulation', exactHtmlMatches: 0, viewports: [], errors: [] };
@@ -31,14 +32,22 @@ let browser;
     const viewport = { width, pages: [], navigation: [] }; result.viewports.push(viewport);
     for (const row of review.chapters) {
       current = `${width}/${row.slug}`;
-      await page.goto(base + new URL(row.url).pathname, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      const route = new URL(row.url).pathname;
+      if (retired(route)) {
+        await checkRedirect(page, base, route);
+        viewport.navigation.push({ source: row.slug, redirected: true });
+        continue;
+      }
+      const expected = currentQuestions(route, { primary: row.questions, support: [] });
+      const questionIds = [...expected.primary, ...expected.support];
+      await page.goto(base + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await page.evaluate(() => document.fonts.ready);
       const layout = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, mathErrors: document.querySelectorAll('.katex-error').length, cells: [...document.querySelectorAll('article th,article td')].map(e => ({ font:parseFloat(getComputedStyle(e).fontSize), width:e.clientWidth, scroll:e.scrollWidth })) }));
       assert(layout.scroll <= layout.width + 1); assert.equal(layout.mathErrors, 0); assert(layout.cells.every(c => c.font >= 13 && c.scroll <= c.width + 2));
       assert.equal(await page.locator('h1').count(), 1); assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), row.url);
-      assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), row.questions);
+      assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), questionIds);
       const record = { slug:row.slug, layout, figures:[], dialogs:[] }; viewport.pages.push(record);
-      for (const id of row.questions) {
+      for (const id of questionIds) {
         const q = canonical.get(id), dialog = page.locator('#deferred-question-dialog');
         await page.locator(`[data-open="${id}"]`).click(); await dialog.locator('[data-reveal]').waitFor({state:'visible'});
         assert.equal(await dialog.getAttribute('data-revealed'), 'false');
@@ -61,8 +70,10 @@ let browser;
     }
     for (const family of review.families) {
       const parent = review.chapters.find(row => row.slug === family.parent);
+      if (retired(new URL(parent.url).pathname)) continue;
       for (const slug of family.children) {
         const child = review.chapters.find(row => row.slug === slug);
+        if (retired(new URL(child.url).pathname)) continue;
         await page.goto(base + new URL(parent.url).pathname, {waitUntil:'domcontentloaded', timeout:60000});
         await page.locator(`.related-list a[href="${new URL(child.url).pathname}"]`).click(); assert.equal(new URL(page.url()).pathname, new URL(child.url).pathname);
         await page.locator(`.related-list a[href="${new URL(parent.url).pathname}"]`).click(); assert.equal(new URL(page.url()).pathname, new URL(parent.url).pathname);

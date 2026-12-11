@@ -51,7 +51,6 @@ const learningReleaseBlobs = {
   "src/content/chapters/ergonomics/qualitative-assessment-items.md": "4d88b2d77ffa756a87ea01627cbbe16ab74fca46",
   "src/content/chapters/ergonomics/mttf.md": "b0a345a8d2c07fe719d315d4855ced208acab3e3",
   "src/content/chapters/energy-management/thermal-equipment/environmental-pollution-control.md": "48dd4282e5575cbf7734bb6f4306d0e61c8ead7f",
-  "src/content/chapters/energy-management/thermal-equipment/boiler-auxiliary-equipment.md": "b92e5f37e5d8b302f2abcd2ec8097f8ff4a89b25",
   "src/content/chapters/energy-management/thermal-equipment/boiler-accessory-equipment.md": "2e95de231449e7e7e911048548e7293bed62af7f",
   "src/content/chapters/electrical/grounding-targets.md": "3187726c40995be1208cd72adc2c1affb1735ad4",
   "src/content/chapters/electrical/grounding-exemption.md": "c74f7f0c2b05c50fdb56609747f4b04c9e32e643",
