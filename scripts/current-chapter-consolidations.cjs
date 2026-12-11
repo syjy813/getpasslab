@@ -36,7 +36,20 @@ async function checkRedirect(page, base, source) {
   assert((await original.text()).includes(`content="0;url=${destination}"`), source);
   await page.goto(base + source, { waitUntil: 'domcontentloaded' });
   await page.waitForURL(base + destination);
-  assert.equal(await page.locator('main h1').count(), 1, destination);
+  await page.locator('main h1').waitFor();
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://getpasslab.co.kr' + destination);
 }
 
-module.exports = { redirects, retired, currentRoute, currentQuestions, checkRedirect };
+async function openChapter(page, base, source) {
+  const destination = currentRoute(source);
+  if (retired(source)) {
+    await checkRedirect(page, base, source);
+  } else {
+    const response = await page.goto(base + destination, { waitUntil: 'domcontentloaded' });
+    assert.equal(response.status(), 200, destination);
+    await page.locator('main h1').waitFor();
+  }
+  return destination;
+}
+
+module.exports = { redirects, retired, currentRoute, currentQuestions, checkRedirect, openChapter };

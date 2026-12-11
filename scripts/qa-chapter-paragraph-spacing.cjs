@@ -1,6 +1,7 @@
 const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { openChapter } = require('./current-chapter-consolidations.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const out = 'qa-results/certification-discovery'; fs.mkdirSync(out, {recursive:true});
 (async () => {
@@ -8,8 +9,7 @@ const out = 'qa-results/certification-discovery'; fs.mkdirSync(out, {recursive:t
   for (const width of [320, 390, 768, 1440]) {
     const page = await browser.newPage({viewport:{width,height:900}});
     await page.route('**/*', r => new URL(r.request().url()).origin === new URL(base).origin ? r.continue() : r.abort());
-    const response = await page.goto(base + '/computer-literacy/written/computer-basics/cache-buffer/');
-    assert.equal(response.status(), 200);
+    await openChapter(page, base, '/computer-literacy/written/computer-basics/cache-buffer/');
     await page.evaluate(() => document.fonts.ready);
     const data = await page.evaluate(() => {
       const a = document.querySelector('article');
