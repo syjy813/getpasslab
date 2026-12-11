@@ -50,7 +50,7 @@ status: "완료"
 
 ### 비트맵 Bitmap
 
-<ul><li>사진처럼 복잡한 색 표현에 적합</li><li>확대하면 픽셀이 커져 경계가 거칠어질 수 있음</li><li>BMP·GIF·JPEG·PNG 등이 대표적 래스터 파일 형식</li></ul>
+<ul><li>픽셀 단위로 저장</li><li>사진처럼 복잡한 색 표현에 적합</li><li>확대하면 픽셀이 커져 경계가 거칠어질 수 있음</li><li>BMP·GIF·JPEG·PNG 등이 대표적 래스터 파일 형식</li></ul>
 
 ### 벡터 Vector
 
@@ -76,7 +76,7 @@ status: "완료"
 
 ### 이미지 형식과 음성 형식
 
-<ul><li>BMP·GIF·TIFF → 이미지 파일</li></ul>
+<ul><li>BMP·GIF·TIFF → 이미지 파일</li><li>WAV → 오디오 파일</li></ul>
 
 <p>따라서 <code>이미지 형식이 아닌 것</code>은 WAV임</p>
 

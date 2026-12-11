@@ -85,9 +85,9 @@ related: ["static-energy"]
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>대상</th><th>제한 유속</th></tr></thead><tbody><tr><td>이황화탄소·에테르 등 유동대전이 심하고 폭발 위험성이 높은 액체</td><td>1 m/s 이하</td></tr><tr><td>물·기체를 혼합한 비수용성 위험물</td><td>1 m/s 이하</td></tr><tr><td>저항률 10¹⁰ Ω·cm 미만의 도전성 위험물</td><td>7 m/s 이하</td></tr><tr><td>저항률 10¹⁰ Ω·cm 이상의 위험물</td><td>관내경별 제한 (아래 표)</td></tr></tbody></table></div>
 
-<p>저항률 10¹⁰ Ω·cm 이상 액체의 관내경별 제한유속</p>
+<p>저항률 10¹⁰ Ω·cm 이상 액체의 관내경별 제한유속(수록 기출 기준)</p>
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>관내경 (mm)</th><th>제한유속 (m/s)</th></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>관내경 (mm)</th><th>제한유속 (m/s)</th></tr><tr><td>25</td><td>4.9</td></tr><tr><td>50</td><td>3.5</td></tr><tr><td>100</td><td>2.5</td></tr><tr><td>200</td><td>1.8</td></tr></tbody></table></div>
 
 ### 유속 판별
 
