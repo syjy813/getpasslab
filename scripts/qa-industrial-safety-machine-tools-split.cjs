@@ -3,6 +3,7 @@ const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const { currentRoute, currentQuestions, retired, checkRedirect } = require('./current-chapter-consolidations.cjs');
 const root = path.resolve(__dirname, '..');
 const audit = path.join(root, 'docs/audits/2026-10-03-industrial-safety-machine-tools-split');
 const evidence = JSON.parse(fs.readFileSync(path.join(audit, 'source-verification.json')));
@@ -66,11 +67,17 @@ async function goto(url) {
       const record = { slug, url: base + scope + slug + '/', dialogs: [] };
       viewport.pages.push(record);
       try {
-        record.status = await goto(scope + slug + '/');
-        assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://getpasslab.co.kr' + scope + slug + '/');
+        const original = scope + slug + '/';
+        const route = currentRoute(original);
+        if (retired(original)) await checkRedirect(page, base, original);
+        record.status = await goto(route);
+        assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://getpasslab.co.kr' + route);
         record.title = await page.locator('main h1').textContent();
         record.layout = await checkLayout();
-        assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), expected);
+        const assignments = currentQuestions(original, { primary: expected, support: [] });
+        const ids = [...assignments.primary, ...assignments.support];
+        assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), ids);
+        assert(expected.every(id => ids.includes(id)), original + ': original questions remain available');
         if (width === 1440) assert(await page.locator('.chapter-side').isVisible());
         await capture(`${width}-${slug}.png`, true);
         for (const id of expected) {
@@ -108,10 +115,12 @@ async function goto(url) {
         record.related = targets;
         const wanted = slug === 'machine-tools-safety' ? Object.keys(evidence.allocations).filter(s => s !== slug) : ['machine-tools-safety'];
         for (const target of wanted) {
-          assert(targets.includes(scope + target + '/'));
-          await page.locator(`.related-list a[href="${scope}${target}/"]`).click();
-          await page.waitForURL(base + scope + target + '/');
-          await goto(scope + slug + '/');
+          const destination = currentRoute(scope + target + '/');
+          if (destination === route) continue;
+          assert(targets.includes(destination));
+          await page.locator(`.related-list a[href="${destination}"]`).click();
+          await page.waitForURL(base + destination);
+          await goto(route);
         }
         if (width < 768) {
           record.previousNext = [];
@@ -123,7 +132,7 @@ async function goto(url) {
             await page.waitForURL(base + href);
             await checkLayout();
             record.previousNext.push(href);
-            await goto(scope + slug + '/');
+            await goto(route);
           }
         }
         record.passed = true;
@@ -141,10 +150,11 @@ async function goto(url) {
     const toc = { url: base + scope, layout: await checkLayout(), clickedChapters: [] };
     viewport.toc = toc;
     await capture(`${width}-mechanical-toc.png`, true);
-    for (const slug of Object.keys(evidence.allocations)) {
-      await page.locator(`.chapter-group a.card[href="${scope}${slug}/"]`).click();
-      await page.waitForURL(base + scope + slug + '/');
-      toc.clickedChapters.push(slug);
+    const destinations = new Set(Object.keys(evidence.allocations).map(slug => currentRoute(scope + slug + '/')));
+    for (const destination of destinations) {
+      await page.locator(`.chapter-group a.card[href="${destination}"]`).click();
+      await page.waitForURL(base + destination);
+      toc.clickedChapters.push(destination);
       await goto(scope);
     }
     for (const url of ['/', '/industrial-safety/', scope + 'shaper-structure/', '/computer-literacy/written/computer-basics/']) {

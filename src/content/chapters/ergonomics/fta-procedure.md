@@ -41,7 +41,17 @@ examComment: 재해사례 연구순서 나열형, FTA 특징(연역적·정량�
 
 <p>Fussell 알고리즘 — 톱사상부터 AND는 가로(같은 행에 병기), OR은 세로(행 분리)로 전개해 행렬을 만들고, 중복·포함 행을 제거하면 미니멀 컷셋</p>
 
-<figure class="chapter-figure"><a href="/images/chapters/cutset-pathset/cutset-pathset.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/chapters/cutset-pathset/cutset-pathset.svg" alt="톱사상 T를 AND와 OR 게이트로 전개하여 미니멀 컷셋 AB와 AC를 구하는 과정"></a><figcaption>톱사상 T를 AND와 OR 게이트로 전개하여 미니멀 컷셋 AB와 AC를 구하는 과정</figcaption></figure>
+<figure class="chapter-figure chapter-figure-wide">
+  <img
+    src="/images/chapters/cutset-pathset/cutset-pathset.svg"
+    alt="톱사상 T를 AND와 OR 게이트로 전개하여 미니멀 컷셋 AB와 AC를 구하는 과정"
+    width="1000"
+    height="620"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>GetPassLab 자체 제작 · AND·OR 전개 규칙을 설명하기 위한 예시 FT도</figcaption>
+</figure>
 
 <p>정상사상 발생확률 — 미니멀 컷셋이 {q₁q₂}, {q₁q₃}일 때</p>
 

@@ -53,14 +53,14 @@ examComment: 수록 기출은 절삭가공에서 프레스 제외와 전기용�
 
 <p>선반은 <strong>일감을 회전시키고 바이트로 깎는 기계</strong>임</p>
 
+<ul><li><strong>척</strong>: 일감을 잡아 회전시키는 장치</li><li><strong>일감(공작물)</strong>: 가공할 재료</li><li><strong>바이트</strong>: 재료를 깎는 날이 달린 공구</li></ul>
+
 <div class="learning-visuals learning-visuals--single learning-visuals--lathe">
 <figure>
 <figcaption><strong>선반의 일감·척·바이트</strong><span>방호장치 생략 · 회전방향은 예시</span></figcaption>
 <img src="/images/industrial-safety/lathe-motion-illustrated-v3.webp" alt="전체 선반과 가공부 확대 그림. ① 척이 ② 일감을 잡고 함께 회전하며, ③ 바이트 끝이 일감 표면을 깎는다. 회전 화살표는 움직임의 예시이며 방호장치는 생략했다" width="1200" height="1800" loading="lazy" decoding="async" />
 </figure>
 </div>
-
-<ul><li><strong>척</strong>: 일감을 잡아 회전시키는 장치</li><li><strong>일감(공작물)</strong>: 가공할 재료</li><li><strong>바이트</strong>: 재료를 깎는 날이 달린 공구</li></ul>
 
 <p>일감과 척이 회전하므로 손·옷·장갑이 감기는 위험을 먼저 확인함</p>
 
@@ -96,20 +96,20 @@ examComment: 수록 기출은 절삭가공에서 프레스 제외와 전기용�
 
 <p>밀링은 <strong>여러 날이 달린 커터가 회전하며 일감을 깎는 기계</strong>임</p>
 
-<div class="learning-visuals learning-visuals--single learning-visuals--milling">
-<figure>
-<figcaption><strong>밀링의 커터·컬럼·바이스</strong><span>수평형 예시, 방호장치 생략</span></figcaption>
-<img src="/images/industrial-safety/milling-motion-illustrated-v1.webp" alt="전체 수평형 밀링과 가공부 확대 그림. ① 컬럼 옆의 ② 커터가 회전하고, ④ 바이스에 고정된 ③ 일감은 테이블과 함께 이동한다. 화살표는 움직임 예시이며 방호장치는 생략했다" width="1200" height="2000" loading="lazy" decoding="async" />
-</figure>
-</div>
-
 <p>일감은 테이블에 고정하고 커터에 대해 이동시켜 가공함</p>
 
 <p>일감이 회전하는 선반과 달리 밀링에서는 <strong>커터의 회전부</strong>에 손과 옷이 감기는 위험을 확인함</p>
 
 ### 커터와 일감의 고정
 
-<ul><li><strong>바이스</strong>: 일감을 물려 고정하는 장치</li></ul>
+<ul><li><strong>컬럼</strong>: 주축과 가공부를 지지하는 기계의 기둥</li><li><strong>바이스</strong>: 일감을 물려 고정하는 장치</li></ul>
+
+<div class="learning-visuals learning-visuals--single learning-visuals--milling">
+<figure>
+<figcaption><strong>밀링의 커터·컬럼·바이스</strong><span>수평형 예시, 방호장치 생략</span></figcaption>
+<img src="/images/industrial-safety/milling-motion-illustrated-v1.webp" alt="전체 수평형 밀링과 가공부 확대 그림. ① 컬럼 옆의 ② 커터가 회전하고, ④ 바이스에 고정된 ③ 일감은 테이블과 함께 이동한다. 화살표는 움직임 예시이며 방호장치는 생략했다" width="1200" height="2000" loading="lazy" decoding="async" />
+</figure>
+</div>
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>대상</th><th>안전조치</th><th>피해야 할 행동</th></tr><tr><td>커터</td><td>될 수 있는 한 컬럼 가까이 설치</td><td>컬럼에서 멀리 설치</td></tr><tr><td>강력 절삭할 일감</td><td>바이스에 깊게 물려 견고하게 고정</td><td>일감을 짧게 물림</td></tr><tr><td>일감·부속장치</td><td>기계를 정지시킨 뒤 설치·제거</td><td>가동 중 설치·제거</td></tr></tbody></table></div>
 

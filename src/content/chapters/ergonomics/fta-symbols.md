@@ -42,7 +42,12 @@ related: ["fta-procedure"]
 
 <p>사상기호는 <strong>어떤 사건이나 상태를 나타내는지</strong>를 구분하는 기호임</p>
 
-<figure class="chapter-figure"><a href="/images/chapters/fta-symbols/fta-event-symbols.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/chapters/fta-symbols/fta-event-symbols.svg" alt="사각형 결함사상, 원 기본사상, 집 모양 통상사상, 마름모 생략사상을 비교한 그림"></a><figcaption>사각형 결함사상, 원 기본사상, 집 모양 통상사상, 마름모 생략사상을 비교한 그림</figcaption></figure>
+<figure class="chapter-figure">
+  <a class="chapter-figure-zoom-target" href="/images/chapters/fta-symbols/fta-event-symbols.svg" target="_blank" rel="noopener" aria-label="FTA 사상기호 그림 크게 보기">
+    <img src="/images/chapters/fta-symbols/fta-event-symbols.svg" alt="사각형 결함사상, 원 기본사상, 집 모양 통상사상, 마름모 생략사상을 비교한 그림" width="360" height="340" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>사각형·원·집 모양·마름모를 사상의 의미와 연결함 <a class="chapter-figure-zoom-link" href="/images/chapters/fta-symbols/fta-event-symbols.svg" target="_blank" rel="noopener">크게 보기</a></figcaption>
+</figure>
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>모양</th><th>사상</th><th>의미</th></tr></thead><tbody><tr><td>사각형</td><td>결함사상</td><td>고장·결함을 나타내며, 해석 대상인 톱사상이나 중간사상을 표시</td></tr><tr><td>원</td><td>기본사상</td><td>고장 원인이 기본 수준까지 분석되어 더 전개할 필요가 없는 사상</td></tr><tr><td>집 모양</td><td>통상사상</td><td>통상의 작업이나 기계 상태에서 일어날 것으로 기대되는 사상</td></tr><tr><td>마름모</td><td>생략사상<br>미전개사상</td><td>자료 부족 등의 이유로 더 이상 전개하지 않거나 전개를 생략한 사상</td></tr></tbody></table></div>
 
@@ -62,7 +67,12 @@ related: ["fta-procedure"]
 
 <p>게이트 기호는 <strong>입력사상이 어떤 조건으로 출력사상과 연결되는지</strong>를 나타냄</p>
 
-<figure class="chapter-figure"><a href="/images/chapters/fta-symbols/fta-logic-gates.svg" title="원본 이미지 열기" class="chapter-figure-zoom-target"><img loading="lazy" decoding="async" src="/images/chapters/fta-symbols/fta-logic-gates.svg" alt="두 입력을 연결한 AND와 OR, 한 입력과 옆 조건 P를 가진 육각형 억제 게이트를 비교한 그림"></a><figcaption>두 입력을 연결한 AND와 OR, 한 입력과 옆 조건 P를 가진 육각형 억제 게이트를 비교한 그림</figcaption></figure>
+<figure class="chapter-figure">
+  <a class="chapter-figure-zoom-target" href="/images/chapters/fta-symbols/fta-logic-gates.svg" target="_blank" rel="noopener" aria-label="FTA AND·OR·억제 게이트 그림 크게 보기">
+    <img src="/images/chapters/fta-symbols/fta-logic-gates.svg" alt="두 입력을 연결한 AND와 OR, 한 입력과 옆 조건 P를 가진 육각형 억제 게이트를 비교한 그림" width="360" height="400" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>AND·OR의 입력 관계와 억제 게이트 옆 조건 P를 비교함 <a class="chapter-figure-zoom-link" href="/images/chapters/fta-symbols/fta-logic-gates.svg" target="_blank" rel="noopener">크게 보기</a></figcaption>
+</figure>
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>게이트</th><th>출력이 생기는 조건</th></tr><tr><td>AND</td><td>모든 입력이 함께 발생</td></tr><tr><td>OR</td><td>입력 중 하나 이상 발생</td></tr><tr><td>부정(NOT)</td><td>입력과 반대되는 현상이 출력</td></tr><tr><td>억제(Inhibit)</td><td>입력사상과 옆에 표시한 조건사상 P가 함께 성립</td></tr></tbody></table></div>
 

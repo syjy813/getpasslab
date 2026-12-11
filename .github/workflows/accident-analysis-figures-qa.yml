@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          SITE_QUESTION_PRACTICE: "true"
       - name: Check content and regressions
         run: |
           node scripts/ci-archived-history.cjs "node scripts/check-accident-analysis-figures.mjs && node scripts/check-industrial-safety-machine-tools-split.mjs && node scripts/check-computer-literacy-publication.mjs && node scripts/check-computer-literacy-c1.mjs && node scripts/check-computer-literacy-001-081.mjs && node scripts/check-computer-literacy-082-159.mjs"
