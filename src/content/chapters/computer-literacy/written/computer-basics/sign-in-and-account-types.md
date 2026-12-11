@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 77
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 로그인 수단

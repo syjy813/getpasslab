@@ -1,11 +1,12 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
+const { retired, checkRedirect }=require('./current-chapter-consolidations.cjs');
 const audit='docs/audits/2026-10-28-fire-original-plan',ledger=JSON.parse(fs.readFileSync(audit+'/completion-ledger.json'));
 const briefs=JSON.parse(fs.readFileSync(audit+'/figure-briefs.json')).figures;
 const output=process.env.QA_OUTPUT_DIR||'qa-results/fire-original-plan';fs.mkdirSync(output,{recursive:true});
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):[d+'/'+e.name]);
 const value=(s,k)=>s.match(new RegExp('^'+k+':\\s*["\\\']?([^"\\\'\\n]+)','m'))?.[1];
-const chapters=walk('src/content/chapters/fire-safety-manager-level2').filter(f=>f.endsWith('.md')).map(f=>{const s=fs.readFileSync(f,'utf8');return {id:value(s,'chapter_id'),slug:value(s,'slug'),order:Number(value(s,'order')),subject:Number(value(s,'subject_id')),title:value(s,'title'),pool:value(s,'practiceChapter'),s};});
+const chapters=walk('src/content/chapters/fire-safety-manager-level2').filter(f=>f.endsWith('.md')).map(f=>{const s=fs.readFileSync(f,'utf8');return {id:value(s,'chapter_id'),slug:value(s,'slug'),order:Number(value(s,'order')),subject:Number(value(s,'subject_id')),title:value(s,'title'),status:value(s,'status'),pool:value(s,'practiceChapter'),s};});
 const specs=ledger.items.map(r=>{const c=chapters.find(x=>x.id===r.id);const figures=[...c.s.matchAll(/<figure\b[\s\S]*?<\/figure>/g)].map(m=>({src:m[0].match(/<img[^>]*src="([^"]+)"/)[1],width:Number(m[0].match(/<img[^>]*width="(\d+)"/)[1])}));return {...r,...c,figures,poolId:c.pool?chapters.find(x=>x.slug===c.pool).id:c.id};});
 const report={result:'RUNNING',cases:[],svg:[],errors:[],limitations:['Chromium emulation; physical devices and Safari not tested']};
 (async()=>{
@@ -18,6 +19,12 @@ const report={result:'RUNNING',cases:[],svg:[],errors:[],limitations:['Chromium 
    const page=await browser.newPage({viewport:{width,height:900},ignoreHTTPSErrors:!!proxy});page.on('pageerror',e=>report.errors.push(String(e)));
    await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
    for(const r of specs){
+    if(retired(r.route)){
+     await checkRedirect(page,base,r.route);
+     for(const figure of r.figures) assert(await page.locator(`article img[src="${figure.src}"]`).count(),r.id+' merged diagram');
+     report.cases.push({number:r.number,id:r.id,width,route:r.route,figures:r.figures.length,zoomCount:0,redirected:true});
+     continue;
+    }
     assert.equal((await page.goto(base+r.route)).status(),200,r.id);await page.evaluate(()=>document.fonts.ready);assert.equal(await page.locator('h1').textContent(),r.title);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),r.id+' page overflow');assert(!(await page.locator('article').innerText()).includes('**'),r.id+' rendered emphasis');
     const figs=page.locator('article figure');assert.equal(await figs.count(),r.figures.length,r.id+' figures');let zoomCount=0;
     for(let i=0;i<r.figures.length;i++){
@@ -31,7 +38,7 @@ const report={result:'RUNNING',cases:[],svg:[],errors:[],limitations:['Chromium 
      await page.keyboard.press('Escape');await page.waitForFunction(y=>!document.querySelector('dialog[open]')&&Math.abs(scrollY-y)<=1,before.y);assert.equal(await page.evaluate(()=>document.body.getAttribute('style')||''),before.style);assert(await button.evaluate(e=>document.activeElement===e));zoomCount++;
      if(width===390&&(r.work==='new'||r.work==='revise')){await fig.scrollIntoViewIfNeeded();await fig.screenshot({path:output+'/'+r.id+'-figure-'+i+'-390.png'});}
     }
-    const ordered=chapters.filter(c=>c.subject===r.subject).sort((a,b)=>a.order-b.order),index=ordered.findIndex(c=>c.id===r.id),prefix='/fire-safety-manager-level2/written/'+(r.subject===1?'fire-safety-theory':'fire-safety-practice')+'/';
+    const ordered=chapters.filter(c=>c.subject===r.subject && c.status==='완료').sort((a,b)=>a.order-b.order),index=ordered.findIndex(c=>c.id===r.id),prefix='/fire-safety-manager-level2/written/'+(r.subject===1?'fire-safety-theory':'fire-safety-practice')+'/';
     for(const [rel,c]of [['prev',ordered[index-1]],['next',ordered[index+1]]]){const a=page.locator('.chapter-mobile-link[rel="'+rel+'"]');assert.equal(await a.count(),c?1:0);if(c)assert.equal(await a.getAttribute('href'),prefix+c.slug+'/');}
     const practice=page.locator('[data-fire-practice-entry] a').first();assert((await practice.getAttribute('href')).includes('chapter='+r.poolId),r.id+' original question pool');
     if(r.work==='new'){assert((await practice.textContent()).includes('연결 챕터 문제 풀기'));if(width===390){const pop=page.waitForEvent('popup');await practice.click();const p=await pop;await p.waitForLoadState('domcontentloaded');await p.waitForFunction(()=>document.querySelector('[data-start]')?.disabled===false);await p.locator('[data-start]').click();assert(await p.locator('[data-session]').isVisible());await p.close();}}

@@ -2,6 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
+const { retired, checkRedirect }=require('./current-chapter-consolidations.cjs');
 const audit='docs/audits/2026-10-20-fire-persona-corrections';
 const changes=JSON.parse(fs.readFileSync(audit+'/question-corrections.json','utf8'));
 const output=process.env.QA_OUTPUT_DIR||'qa-results/fire-persona-corrections';
@@ -17,11 +18,12 @@ fs.mkdirSync(output,{recursive:true});
         const md=fs.readFileSync(row.path,'utf8');
         const slug=md.match(/^slug: "([^"]+)"/m)[1];
         const route='/fire-safety-manager-level2/written/'+path.basename(path.dirname(row.path))+'/'+slug+'/';
-        const response=await page.goto((process.env.QA_BASE_URL||'http://127.0.0.1:4321')+route,{waitUntil:'networkidle'});
-        assert.equal(response.status(),200,route);
+        const base=process.env.QA_BASE_URL||'http://127.0.0.1:4321';
+        if(retired(route)) await checkRedirect(page,base,route);
+        else assert.equal((await page.goto(base+route,{waitUntil:'networkidle'})).status(),200,route);
         // FSM2-048's former standalone wiring section is now integrated with
         // the test conclusion; retain its three distinct wiring judgments.
-        const currentHeadings={'FSM2-048':'시험 종료와 오답 구분','FSM2-035':'복구와 기동 상태','FSM2-039':'시험장치의 배관과 배수'};
+        const currentHeadings={'FSM2-009':'최초점검, 작동점검, 종합점검','FSM2-071':'제조일부터 따지는 교체·계속 사용 판단','FSM2-048':'시험 종료와 오답 구분','FSM2-035':'복구와 기동 상태','FSM2-039':'시험장치의 배관과 배수'};
         const headingName=currentHeadings[row.chapterId]||row.title;
         const heading=page.getByRole('heading',{name:headingName,exact:true});
         assert.equal(await heading.count(),1,row.chapterId+' addition present');

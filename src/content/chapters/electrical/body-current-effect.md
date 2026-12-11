@@ -8,7 +8,7 @@ summary: 통전전류·시간·경로와 전압 구분
 questions: [20220305_065, 20180428_080]
 order: 6
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

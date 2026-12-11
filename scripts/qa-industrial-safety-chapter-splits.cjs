@@ -8,6 +8,7 @@ const questions = new Map(JSON.parse(fs.readFileSync('src/data/questions/industr
 const images = new Set(JSON.parse(fs.readFileSync('src/data/question-assets/industrial-safety.json')).map(q => q.id));
 const subjects = { 1: 'safety-management', 2: 'ergonomics', 3: 'mechanical', 4: 'electrical', 5: 'chemical', 6: 'construction' };
 review.chapters = require('./current-20190804-review.cjs').chapters(review.chapters);
+const { retired, currentQuestions, checkRedirect } = require('./current-chapter-consolidations.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const out = path.resolve(process.env.QA_OUTPUT_DIR || 'qa-results/industrial-safety-chapter-splits');
 fs.mkdirSync(out, { recursive: true });
@@ -55,23 +56,25 @@ async function layout(page) {
     const viewport = { width, pages: [], navigation: [], regression: [] }; result.viewports.push(viewport);
     for (const row of review.chapters) {
       current = `${width}/${row.slug}`;
+      if (retired(url(row))) { await checkRedirect(page, base, url(row)); viewport.navigation.push({ source: row.slug, redirected: true }); continue; }
+      const expected = currentQuestions(url(row), { primary: row.questions, support: [] });
       assert.equal((await page.goto(base + url(row), { waitUntil: 'networkidle' })).status(), 200);
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator('h1').count(), 1);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), row.url);
       const record = { slug: row.slug, layout: await layout(page), dialogs: [] }; viewport.pages.push(record);
-      assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), row.questions);
+      assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), [...expected.primary, ...expected.support]);
       if (width === 1440) assert(await page.locator('.chapter-side').isVisible());
       const nav = await page.locator('.chapter-mobile-nav a').evaluateAll(els => els.map(e => e.getAttribute('href')));
       for (const target of nav) assert.equal((await context.request.get(base + target)).status(), 200, `${current}: previous/next link`);
       for (const target of row.related) {
         const link = page.locator('.related-list a').filter({ hasText: bySlug.get(target)?.title || '' });
-        if (bySlug.has(target)) assert(await link.count() > 0, `${current}: related ${target}`);
+        if (bySlug.has(target) && !retired(url(bySlug.get(target)))) assert(await link.count() > 0, `${current}: related ${target}`);
       }
       if ((width === 390 && parents.has(row.slug)) || captureTargets.has(row.slug)) {
         await page.screenshot({ path: path.join(out, `${width}-${row.slug}.png`), fullPage: true });
       }
-      for (const id of row.questions) {
+      for (const id of expected.primary) {
         const canonical = questions.get(id), dialog = page.locator('#deferred-question-dialog');
         await page.locator(`[data-open="${id}"]`).click();
         await dialog.locator('[data-reveal]').waitFor({ state: 'visible' });
@@ -101,6 +104,7 @@ async function layout(page) {
     // Follow every parent-child return link using the real rendered UI.
     for (const family of review.families) {
       const parent = bySlug.get(family.parent);
+      if (retired(url(parent))) continue;
       for (const slug of family.children) {
         const child = bySlug.get(slug);
         await page.goto(base + url(parent), { waitUntil: 'networkidle' });

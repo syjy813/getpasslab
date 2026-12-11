@@ -6,6 +6,7 @@ const review=JSON.parse(fs.readFileSync(audit+'/review.json'));
 review.chapters=require('./current-20190804-review.cjs').chapters(review.chapters);
 const questions=JSON.parse(fs.readFileSync('src/data/questions/industrial-safety.json')).filter(q=>q.id.startsWith('20190804_')).sort((a,b)=>a.number-b.number);
 const registry=JSON.parse(fs.readFileSync('src/data/question-assets/industrial-safety.json'));
+const { retired, currentQuestions, checkRedirect } = require('./current-chapter-consolidations.cjs');
 const base=(process.env.QA_BASE_URL||'http://127.0.0.1:4321').replace(/\/$/,'');
 const out=path.resolve('qa-results/industrial-20190804-review');fs.mkdirSync(out,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -23,8 +24,8 @@ let browser;
   await context.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===new URL(base).origin||u.hostname==='cdn.jsdelivr.net'?r.continue():r.abort()});
   const page=await context.newPage();page.on('pageerror',e=>result.errors.push(String(e)));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)result.errors.push(`${r.status()} ${r.url()}`)});
   const viewport={width,pages:[],publicPopups:[],fixturePopups:[]};result.viewports.push(viewport);
-  for(const row of review.chapters){await page.goto(base+new URL(row.url).pathname,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),row.url);assert.deepEqual(await page.locator('main [data-open]').evaluateAll(es=>es.map(e=>e.dataset.open)),row.questions);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
-   for(const id of row.questions.filter(id=>id.startsWith('20190804_'))){const q=questions.find(q=>q.id===id),d=page.locator('#deferred-question-dialog');await page.locator(`[data-open="${id}"]`).click();await d.locator('[data-reveal]').waitFor({state:'visible'});assert.equal(await d.locator('[data-question-body]').textContent(),q.body);await page.keyboard.press('Escape');viewport.publicPopups.push(id)}viewport.pages.push(row.slug);
+  for(const row of review.chapters){const route=new URL(row.url).pathname;if(retired(route)){await checkRedirect(page,base,route);continue;}const expected=currentQuestions(route,{primary:row.questions,support:[]});await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),row.url);assert.deepEqual(await page.locator('main [data-open]').evaluateAll(es=>es.map(e=>e.dataset.open)),[...expected.primary,...expected.support]);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+   for(const id of expected.primary.filter(id=>id.startsWith('20190804_'))){const q=questions.find(q=>q.id===id),d=page.locator('#deferred-question-dialog');await page.locator(`[data-open="${id}"]`).click();await d.locator('[data-reveal]').waitFor({state:'visible'});assert.equal(await d.locator('[data-question-body]').textContent(),q.body);await page.keyboard.press('Escape');viewport.publicPopups.push(id)}viewport.pages.push(row.slug);
   }
   await page.goto(base+'/industrial-safety/written/ergonomics/cutset-pathset/',{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);
   await page.locator('[data-open="20190804_033"]').click();await page.locator('dialog[open] [data-reveal]').waitFor({state:'visible'});assert.equal(await page.locator('dialog[open] [data-question-body]').textContent(),questions.find(q=>q.number===33).body);await page.keyboard.press('Escape');viewport.publicPopups.push('20190804_033');

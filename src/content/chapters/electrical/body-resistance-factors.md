@@ -8,7 +8,7 @@ summary: 전압·면적·시간·습도·전원종류
 questions: [20190427_073, 20180428_069]
 order: 7
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

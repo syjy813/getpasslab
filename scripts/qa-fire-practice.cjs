@@ -20,6 +20,22 @@ const payloadPattern = /(<script[^>]*data-fire-payload[^>]*>)[\s\S]*?(<\/script>
     const payload = await page.locator('[data-fire-payload]').evaluate(element => JSON.parse(element.textContent));
     assert.equal(payload.questions.length, 2328);
     assert.equal(payload.chapters.length, 74);
+    const combinedPracticeEntries = new Map([
+      ['FSM2-010', 'FSM2-009'],
+      ['FSM2-027', 'FSM2-030'],
+      ['FSM2-043', 'FSM2-044'],
+      ['FSM2-071', 'FSM2-030'],
+    ]);
+    const practiceEntries = new Map(payload.chapters.map(chapter => [chapter.id, chapter]));
+    for (const [oldId, representativeId] of combinedPracticeEntries) {
+      const old = practiceEntries.get(oldId);
+      const representative = practiceEntries.get(representativeId);
+      assert.equal(old.href, representative.href, `${oldId} resolves to the representative lesson`);
+      const expectedCount = payload.questions.filter(question => question.chapterId === oldId).length;
+      await page.goto(base + route + '?chapter=' + oldId);
+      await page.waitForFunction(() => document.querySelector('[data-start]')?.disabled === false);
+      assert.match(await page.locator('[data-description]').textContent(), new RegExp(`· ${expectedCount}문제`));
+    }
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       const chapters = width === 390 || width === 1440 ? payload.chapters : [payload.chapters[0]];
@@ -28,7 +44,8 @@ const payloadPattern = /(<script[^>]*data-fire-payload[^>]*>)[\s\S]*?(<\/script>
         assert.equal(await page.locator('[data-fire-practice-entry]').count(), 1);
         const links = page.locator('[data-fire-practice-entry] a');
         assert.equal(await links.count(), 2);
-        assert.equal(await links.nth(0).getAttribute('href'), route + '?chapter=' + chapter.id);
+        const practiceId = combinedPracticeEntries.get(chapter.id) ?? chapter.id;
+        assert.equal(await links.nth(0).getAttribute('href'), route + '?chapter=' + practiceId);
         assert.equal(await links.nth(1).getAttribute('href'), route);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       }

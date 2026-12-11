@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict');const fs=require('node:fs');const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:4321';const dir=process.env.QA_OUTPUT_DIR||'qa-results/fire-safety-level2-bulk';
+const { redirects, retired, checkRedirect }=require('./current-chapter-consolidations.cjs');
 const reviews=JSON.parse(fs.readFileSync('docs/audits/2026-10-14-fire-safety-level2-bulk/chapter-review.json','utf8'));
 for(const row of reviews){if(row.chapterId==='FSM2-034')row.visuals=[{file:'pump-control-full-panel-v2.webp',sourceWidth:1536}];if(row.chapterId==='FSM2-048')row.visuals=[{file:'receiver-continuity-full-panel-v2.webp',sourceWidth:1536}];if(row.chapterId==='FSM2-049')row.visuals=[{file:'receiver-backup-full-panel-v2.webp',sourceWidth:1536}];}
 // Current asset expectations; preserve the original release review unchanged.
@@ -7,7 +8,10 @@ for(const r of JSON.parse(fs.readFileSync('docs/audits/2026-10-28-fire-practice-
 // Original plan: current image and navigation expectations; archived reviews remain unchanged.
 const originalPlan=JSON.parse(fs.readFileSync('docs/audits/2026-10-28-fire-original-plan/completion-ledger.json')).items;
 for(const r of JSON.parse(fs.readFileSync('docs/audits/2026-10-28-fire-original-plan/figure-briefs.json')).figures){const row=reviews.find(x=>x.chapterId===r.id);if(row)row.visuals=[{file:r.asset,sourceWidth:380,zoomWidth:760}];}
-reviews.find(r=>r.chapterId==='FSM2-031').visuals=[{file:'hydrant-water-tank-v1.svg',zoomWidth:760}];
+reviews.find(r=>r.chapterId==='FSM2-031').visuals=[{file:'hydrant-water-tank-v1.svg',zoomWidth:760},{file:'shared-tank-effective-section-v1.svg',sourceWidth:380,zoomWidth:760}];
+reviews.find(r=>r.chapterId==='FSM2-009').visuals=[...reviews.find(r=>r.chapterId==='FSM2-010').visuals];
+const placement=reviews.find(r=>r.chapterId==='FSM2-044');
+placement.visuals=[...reviews.find(r=>r.chapterId==='FSM2-043').visuals,...placement.visuals];
 // The combined lessons keep both original teaching figures in their reading order.
 reviews.find(r=>r.chapterId==='FSM2-035').visuals=[
   {file:'pump-test-system-full-v2.webp',sourceWidth:1536,zoomWidth:1000},
@@ -25,18 +29,19 @@ try{
  await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
  page.on('pageerror',e=>report.errors.push(String(e)));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)report.errors.push(r.status()+' '+r.url())});
  for(const row of reviews.filter(r=>!process.env.QA_CHAPTER_IDS||process.env.QA_CHAPTER_IDS.split(',').includes(r.chapterId))){
+ if(retired(row.route)){await checkRedirect(page,base,row.route);report.cases.push({chapterId:row.chapterId,width,route:row.route,redirected:true});continue;}
  const response=await page.goto(base+row.route);await page.evaluate(()=>document.fonts.ready);await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));assert.equal(response.status(),200);assert.equal(await page.locator('h1').count(),1);
  const fit=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
  assert(fit,row.chapterId+': overflow '+width);
  if(row===reviews[0]){await page.locator('.subject-switcher summary').click();const rect=await page.locator('.subject-switcher-menu').evaluate(e=>{const r=e.getBoundingClientRect();return{left:r.left,right:r.right}});assert(rect.left>=0&&rect.right<=width+1,'subject menu bounds');await page.mouse.move(0,0);await page.locator('h1').click();}
- const ordered=[...reviews,...originalPlan.filter(r=>r.work==='new').map(r=>({chapterId:r.id,order:r.order,route:r.route})),...[{chapterId:'FSM2-075',order:56.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/receiver-operation-auto-reset/'},{chapterId:'FSM2-076',order:56.2,route:'/fire-safety-manager-level2/written/fire-safety-practice/detector-transmitter-signal-reading/'},{chapterId:'FSM2-077',order:50.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/pump-manual-auto-reading/'},{chapterId:'FSM2-078',order:51.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/pump-test-piping-valves/'},{chapterId:'FSM2-079',order:54.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/preaction-panel-state-reading/'}],{chapterId:'FSM2-037',order:40,route:'/fire-safety-manager-level2/written/fire-safety-theory/sprinkler-types-operation/'}].filter(r=>r.route.split('/')[3]===row.route.split('/')[3]).sort((a,b)=>a.order-b.order);const index=ordered.findIndex(r=>r.chapterId===row.chapterId);
+ const ordered=[...reviews,...originalPlan.filter(r=>r.work==='new').map(r=>({chapterId:r.id,order:r.order,route:r.route})),...[{chapterId:'FSM2-075',order:56.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/receiver-operation-auto-reset/'},{chapterId:'FSM2-076',order:56.2,route:'/fire-safety-manager-level2/written/fire-safety-practice/detector-transmitter-signal-reading/'},{chapterId:'FSM2-077',order:50.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/pump-manual-auto-reading/'},{chapterId:'FSM2-078',order:51.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/pump-test-piping-valves/'},{chapterId:'FSM2-079',order:54.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/preaction-panel-state-reading/'}],{chapterId:'FSM2-037',order:40,route:'/fire-safety-manager-level2/written/fire-safety-theory/sprinkler-types-operation/'}].filter(r=>r.route.split('/')[3]===row.route.split('/')[3]&&!retired(r.route)).sort((a,b)=>a.order-b.order);const index=ordered.findIndex(r=>r.chapterId===row.chapterId);
  for(const [rel,expected]of [['prev',ordered[index-1]],['next',ordered[index+1]]]){const link=page.locator(`.chapter-mobile-link[rel="${rel}"]`);assert.equal(await link.count(),expected?1:0,row.chapterId+' '+rel);if(expected)assert.equal(await link.getAttribute('href'),expected.route,row.chapterId+' '+rel+' order')}
  assert.equal(await page.locator('[data-open],[data-practice-open]').count(),0);
  assert.equal(await page.locator('article figure').count(),row.visuals.length);
  const images=[];let hierarchy;
  for(let i=0;i<row.visuals.length;i++){
  const fig=page.locator('article figure').nth(i);const img=fig.locator('img');await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());
- const detail=await img.evaluate(e=>({src:new URL(e.currentSrc).pathname,w:e.getBoundingClientRect().width,nw:e.naturalWidth,nh:e.naturalHeight,alt:e.alt}));assert.equal(detail.src,'/images/fire-safety-manager-level2/'+row.visuals[i].file);assert.equal(detail.nw,row.visuals[i].sourceWidth||320);assert(detail.alt);if(!row.visuals[i].sourceWidth)assert(detail.w*20/320>=14,'smallest label size '+detail.w);else assert(await page.locator('.fire-panel-step').count()>=2,'whole panel has numbered explanations');
+ const detail=await img.evaluate(e=>({src:new URL(e.currentSrc).pathname,w:e.getBoundingClientRect().width,nw:e.naturalWidth,nh:e.naturalHeight,alt:e.alt}));assert.equal(detail.src,'/images/fire-safety-manager-level2/'+row.visuals[i].file);assert.equal(detail.nw,row.visuals[i].sourceWidth||320);assert(detail.alt);if(!row.visuals[i].sourceWidth)assert(detail.w*20/320>=14,'smallest label size '+detail.w);else if(row.visuals[i].sourceWidth>=640)assert(await page.locator('.fire-panel-step').count()>=2,'whole panel has numbered explanations');
  const button=fig.locator('button');await button.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));const before=await page.evaluate(()=>({x:scrollX,y:scrollY,style:document.body.getAttribute('style')||''}));await button.click();
  await page.waitForFunction(()=>document.getElementById('fire-bulk-image-dialog').open);assert.equal(await page.locator('#fire-bulk-image-dialog img').evaluate(e=>e.getBoundingClientRect().width),row.visuals[i].zoomWidth||(row.visuals[i].sourceWidth?1280:640));
  const close=(Number(row.chapterId.slice(-3))+i)%3===0?'button':(Number(row.chapterId.slice(-3))+i)%3===1?'escape':'backdrop';if(close==='button')await page.locator('[data-fire-close]').click();else if(close==='escape')await page.keyboard.press('Escape');else await page.mouse.click(1,1);
@@ -151,7 +156,7 @@ try{
  report.cases.push({chapterId:row.chapterId,width,route:row.route,status:response.status(),overflow:false,images,...(hierarchy?{hierarchy}:{})});
  }
  const prefix='/fire-safety-manager-level2/written/';await page.goto(base+prefix);assert.equal(await page.locator('a.card').count(),2);
- let total=0;for(const subject of ['fire-safety-theory','fire-safety-practice']){await page.goto(base+prefix+subject+'/');const links=await page.locator('a.card').evaluateAll(es=>es.map(e=>e.pathname));total+=links.length;for(const row of reviews.filter(r=>r.route.includes('/'+subject+'/')))assert(links.includes(row.route))}assert.equal(total,83);
+ let total=0;for(const subject of ['fire-safety-theory','fire-safety-practice']){await page.goto(base+prefix+subject+'/');const links=await page.locator('a.card').evaluateAll(es=>es.map(e=>e.pathname));total+=links.length;for(const row of reviews.filter(r=>r.route.includes('/'+subject+'/')))assert.equal(links.includes(row.route),!retired(row.route))}assert.equal(total,83-Object.keys(redirects).filter(route=>route.startsWith(prefix)).length);
  await context.close();
  }
  // SVG typography bounds use the same locally installed Korean font as screenshots.

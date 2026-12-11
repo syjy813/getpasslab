@@ -12,7 +12,7 @@ questions: []
 related: []
 order: 11
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 결과 보고와 보수의 흐름

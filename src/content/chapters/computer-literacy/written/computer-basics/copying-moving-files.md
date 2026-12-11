@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20200229_019", "note": "Ctrl+Shift 드래그의 �
 related: []
 order: 58
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 보조키 없이 드래그

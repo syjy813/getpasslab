@@ -3,6 +3,7 @@ const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const { retired, currentQuestions, checkRedirect } = require('./current-chapter-consolidations.cjs');
 const root = path.resolve(__dirname, '..');
 const evidence = JSON.parse(fs.readFileSync(path.join(root, 'docs/audits/2026-10-02-computer-literacy-082-159/source-verification.json')));
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
@@ -18,7 +19,7 @@ for (const subject of ['computer-basics', 'spreadsheets']) {
     allChapters.push({slug, subject_id: subject === 'computer-basics' ? 1 : 2, order: Number(source.match(/^order: (.+)$/m)[1])});
   }
 }
-const navigation = c => allChapters.filter(i => i.subject_id === c.subject_id).sort((a,b) => a.order - b.order);
+const navigation = c => allChapters.filter(i => i.subject_id === c.subject_id && !retired(chapterScope(i) + i.slug + '/')).sort((a,b) => a.order - b.order);
 const boundary = previousEvidence.chapters.at(-1);
 const out = path.join(root, 'qa-results/computer-literacy-082-159');
 fs.mkdirSync(out, { recursive: true });
@@ -72,15 +73,18 @@ async function checkLayout(label) {
       const record = { order: chapter.order, slug: chapter.slug, url: base + chapterScope(chapter) + chapter.slug + '/', dialogs: [] };
       viewport.pages.push(record);
       try {
+        const route = chapterScope(chapter) + chapter.slug + '/';
+        if (retired(route)) { await checkRedirect(page, base, route); record.redirected = true; continue; }
         const response = await page.goto(record.url, { waitUntil: 'networkidle', timeout: 45000 });
         record.status = response.status();
         assert.equal(record.status, 200);
         await page.evaluate(() => document.fonts.ready);
         const title = chapter.slug === 'worksheet-rename-move-copy-delete' ? 'Excel 워크시트 만들기와 관리' : chapter.title;
-        assert.equal(await page.locator('main h1').textContent(), title);
+        const expected = currentQuestions(route, { title, primary: chapter.primary, support: chapter.support });
+        assert.equal(await page.locator('main h1').textContent(), expected.title);
         record.layout = await checkLayout(current);
         const ids = await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.getAttribute('data-open')));
-        assert.deepEqual(ids, [...chapter.primary, ...chapter.support]);
+        assert.deepEqual(ids, [...expected.primary, ...expected.support]);
         if (samples.includes(chapter.order)) await capture(`${width}-chapter-${chapter.order}.png`, true);
         for (const id of ids) {
           const d = { id };

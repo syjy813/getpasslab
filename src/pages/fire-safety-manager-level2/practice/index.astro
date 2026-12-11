@@ -6,14 +6,21 @@ import { publishedFireQuestions } from '../../../utils/firePracticeData';
 import { getSubject } from '../../../config/certifications';
 import { questionPracticeEnabled } from '../../../config/publicFeatures';
 import { withBase } from '../../../config/url';
+import chapterConsolidations from '../../../config/chapterConsolidations.json';
 
+const practiceChapterIds = new Set(publishedFireQuestions.map(question => question.chapterId));
+const redirects: Readonly<Record<string, string>> = chapterConsolidations;
 const chapters = questionPracticeEnabled ? (await getCollection('chapters'))
-  .filter(chapter => chapter.data.cert_id === 'fire-safety-manager-level2' && chapter.data.exam === 'written' && chapter.data.status === '완료'
-    && publishedFireQuestions.some(question => question.chapterId === chapter.data.chapter_id))
-  .map(({ data }) => ({
-    id: data.chapter_id, title: data.title, subjectId: data.subject_id,
-    href: withBase(`/fire-safety-manager-level2/written/${getSubject(data.cert_id, data.exam, data.subject_id)?.slug}/${data.slug}/`),
-  })) : [];
+  .filter(({ data }) => data.cert_id === 'fire-safety-manager-level2' && data.exam === 'written'
+    && data.chapter_id && practiceChapterIds.has(data.chapter_id))
+  .flatMap(({ data }) => {
+    const subject = getSubject(data.cert_id, data.exam, data.subject_id);
+    if (!subject) throw new Error(`Unknown subject for fire practice chapter: ${data.slug}`);
+    const route = `/fire-safety-manager-level2/written/${subject.slug}/${data.slug}`;
+    const destination = data.status === '완료' ? `${route}/` : redirects[route];
+    if (!destination) return [];
+    return [{ id: data.chapter_id, title: data.title, subjectId: data.subject_id, href: withBase(destination) }];
+  }) : [];
 for (const question of questionPracticeEnabled ? publishedFireQuestions : []) {
   if (!chapters.some(chapter => chapter.id === question.chapterId && chapter.subjectId === question.subjectId)) {
     throw new Error(`Unknown fire practice chapter/subject: ${question.id}`);

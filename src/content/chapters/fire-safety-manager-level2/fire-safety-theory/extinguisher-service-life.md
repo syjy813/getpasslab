@@ -12,7 +12,7 @@ questions: []
 related: []
 order: 36
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 <link rel="stylesheet" href="/styles/fire-bulk-visual.css">

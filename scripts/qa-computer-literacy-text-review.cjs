@@ -5,8 +5,10 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const evidence = JSON.parse(fs.readFileSync(path.join(root, 'docs/audits/2026-09-30-computer-literacy-001-081/source-verification.json')));
+const { retired, currentQuestions, checkRedirect } = require('./current-chapter-consolidations.cjs');
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
 const scope = '/computer-literacy/written/computer-basics/';
+const activeChapters = evidence.chapters.filter(chapter => !retired(scope + chapter.slug + '/'));
 const out = path.join(root, 'qa-results/computer-literacy-text-review');
 fs.mkdirSync(out, { recursive: true });
 const samples = [6, 10, 20, 28, 34, 36, 39, 41, 48, 49, 51, 53, 56, 58, 59, 63, 68, 71, 74, 77, 78, 79, 80, 81];
@@ -59,15 +61,18 @@ async function checkLayout(label) {
       const record = { order: chapter.order, slug: chapter.slug, url: base + scope + chapter.slug + '/', dialogs: [] };
       viewport.pages.push(record);
       try {
+        const route = scope + chapter.slug + '/';
+        if (retired(route)) { await checkRedirect(page, base, route); record.redirected = true; continue; }
         const response = await page.goto(record.url, { waitUntil: 'networkidle', timeout: 45000 });
         record.status = response.status();
         assert.equal(record.status, 200);
         await page.evaluate(() => document.fonts.ready);
         const title = chapter.slug === 'drive-optimization' ? 'Windows 디스크 상태별 관리 도구' : chapter.title;
-        assert.equal(await page.locator('main h1').textContent(), title);
+        const expected = currentQuestions(route, { title, primary: chapter.primary, support: chapter.support });
+        assert.equal(await page.locator('main h1').textContent(), expected.title);
         record.layout = await checkLayout(current);
         const ids = await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.getAttribute('data-open')));
-        assert.deepEqual(ids, [...chapter.primary, ...chapter.support]);
+        assert.deepEqual(ids, [...expected.primary, ...expected.support]);
         if (samples.includes(chapter.order)) await capture(`${width}-chapter-${chapter.order}.png`, true);
         for (const id of ids) {
           const d = { id };
@@ -115,11 +120,12 @@ async function checkLayout(label) {
         if (width < 768) {
           const previous = page.locator('.chapter-mobile-link.previous[href]');
           const next = page.locator('.chapter-mobile-link.next[href]');
-          if (chapter.order > 1) assert.equal(await previous.getAttribute('href'), scope + evidence.chapters[chapter.order - 2].slug + '/');
-          if (chapter.order < 81) assert.equal(await next.getAttribute('href'), scope + evidence.chapters[chapter.order].slug + '/');
-          if (samples.includes(chapter.order) && chapter.order < 81) {
+          const at = activeChapters.indexOf(chapter);
+          if (at > 0) assert.equal(await previous.getAttribute('href'), scope + activeChapters[at - 1].slug + '/');
+          if (at + 1 < activeChapters.length) assert.equal(await next.getAttribute('href'), scope + activeChapters[at + 1].slug + '/');
+          if (samples.includes(chapter.order) && at + 1 < activeChapters.length) {
             await next.click();
-            await page.waitForURL(base + scope + evidence.chapters[chapter.order].slug + '/');
+            await page.waitForURL(base + scope + activeChapters[at + 1].slug + '/');
             await page.locator('.chapter-mobile-link.previous[href]').click();
             await page.waitForURL(record.url);
             record.nextAndPreviousClicked = true;
