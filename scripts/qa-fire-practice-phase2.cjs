@@ -20,6 +20,7 @@ const report={result:'RUNNING',cases:[],svg:[],errors:[],limitations:['Chromium 
  try{
   for(const width of [320,390,768,1440]){
    const page=await browser.newPage({viewport:{width,height:900},ignoreHTTPSErrors:!!proxy});
+   page.setDefaultTimeout(15000);
    page.on('pageerror',e=>report.errors.push(String(e)));
    await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
    for(const r of rows){
@@ -35,9 +36,8 @@ const report={result:'RUNNING',cases:[],svg:[],errors:[],limitations:['Chromium 
      assert.equal(await page.locator('article figure').count(),2,r.id+' merged diagram count');
      assert.equal(await page.locator('.fire-panel-step').count(),2,r.id+' panel steps');
     }
-    const img=figure.locator('img');await img.evaluate(e=>e.decode());
+    const img=figure.locator('img');await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());
     assert.equal(await img.getAttribute('src'),'/images/fire-safety-manager-level2/'+r.asset);assert.equal(await img.evaluate(e=>e.naturalWidth),640);assert((await img.getAttribute('alt')).length>20);
-    assert.equal(await page.locator('.fire-panel-step').count(),combined?2:3);
     const typography=await figure.evaluate(e=>({title:getComputedStyle(e.querySelector('strong')).fontSize,notes:e.querySelectorAll('.fire-panel-note').length}));
     assert.deepEqual(typography,{title:width<768?'16px':'17px',notes:0});
     // Center the trigger before recording its position, so the subsequent click

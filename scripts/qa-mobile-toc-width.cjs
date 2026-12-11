@@ -1,5 +1,8 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
+const { held, checkHeld }=require('./current-chapter-holds.cjs');
+const { openChapter }=require('./current-chapter-consolidations.cjs');
+const { mobileLearningSample }=require('./current-mobile-learning-samples.cjs');
 const out=process.env.QA_OUTPUT_DIR||'/tmp/mobile-toc-width-qa';fs.mkdirSync(out,{recursive:true});
 const baseline=JSON.parse(fs.readFileSync('docs/audits/2026-10-26-mobile-learning-ux/baseline.json'));
 const routes=Object.keys(baseline.html).filter(f=>/\/(power-formula|character-codes|goal-seek|concentration-conversion|draft-flue-gas|management-target-grades|sprinkler-types-operation|cell-entry-edit-navigation)\/index.html$/.test(f)).map(f=>f.slice(4,-10));
@@ -19,8 +22,10 @@ const report={result:'RUNNING',cases:[],limitations:['Chromium responsive emulat
   for(const width of [320,390,767,768,1440]){
    const page=await browser.newPage({viewport:{width,height:844}});
    await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
-   for(const route of routes){
-    assert.equal((await page.goto(base+route)).status(),200);await page.evaluate(()=>document.fonts.ready);
+   for(const source of routes){
+    const route=mobileLearningSample(source);
+    if(held(source)) await checkHeld(page,base,source);
+    await openChapter(page,base,held(source)?route:source);await page.evaluate(()=>document.fonts.ready);
     if(width>=1024){
      assert(!await page.locator('.gnb-menu').isVisible(),'PC header TOC hidden when sidebar is present');
      assert(await page.locator('.gnb-cert-menu').isVisible(),'PC chapter certification menu visible');
@@ -48,8 +53,8 @@ const report={result:'RUNNING',cases:[],limitations:['Chromium responsive emulat
     if(width<1024){const bar=await page.locator('.chapter-mobile-nav').boundingBox();assert(result.bottom<=bar.y-8,'footer clearance');}
     const before=await menu.locator('a').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
     assert.deepEqual(before,await page.locator('.chapter-side .side-nav a').evaluateAll(es=>es.map(e=>e.getAttribute('href'))));
-    if(width===390&&route.includes('power-formula'))await page.screenshot({path:out+'/power-formula-390.png'});
-    if(width===320&&route.includes('character-codes'))await page.screenshot({path:out+'/long-title-320.png'});
+    if(width===390&&source.includes('power-formula'))await page.screenshot({path:out+'/power-formula-390.png'});
+    if(width===320&&source.includes('character-codes'))await page.screenshot({path:out+'/long-title-320.png'});
     const last=menu.locator('a').last();await last.scrollIntoViewIfNeeded();const href=await last.getAttribute('href');await last.click();assert.equal(new URL(page.url()).pathname,href);
     report.cases.push({route,viewport:width,...result});
    }
