@@ -2,13 +2,16 @@ const assert=require('node:assert/strict');const fs=require('node:fs');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:4321';
 const dir=process.env.QA_OUTPUT_DIR||'qa-results/fire-priority-chapters';
-const { redirects, retired, checkRedirect }=require('./current-chapter-consolidations.cjs');
+const { redirects, checkRedirect }=require('./current-chapter-consolidations.cjs');
 const prefix='/fire-safety-manager-level2/written/fire-safety-practice/';
 const routeFor=slug=>prefix+slug+'/';
 const destinationFor=route=>redirects[route.slice(0,-1)]||route;
+const { checkPanelSteps }=require('./current-fire-panel-qa.cjs');
 const briefs=JSON.parse(fs.readFileSync('docs/audits/2026-10-27-fire-priority-chapters/figure-briefs.json')).figures;
 const chapters=fs.readdirSync('src/content/chapters/fire-safety-manager-level2/fire-safety-practice').map(n=>fs.readFileSync('src/content/chapters/fire-safety-manager-level2/fire-safety-practice/'+n,'utf8')).sort((a,b)=>Number(a.match(/^order: ([\d.]+)/m)[1])-Number(b.match(/^order: ([\d.]+)/m)[1]));
-const slugs=chapters.map(s=>s.match(/^slug: "([^"]+)"/m)[1]).filter(slug=>!retired(routeFor(slug)));
+const { currentPublishedChapters }=require('./current-published-chapter-qa.cjs');
+const slugs=currentPublishedChapters().filter(row=>row.route.startsWith(prefix))
+ .sort((a,b)=>Number(a.fields.order)-Number(b.fields.order)).map(row=>row.fields.slug);
 const cases=briefs.map(b=>{const s=chapters.find(s=>s.includes('chapter_id: "'+b.chapterId+'"'));return{...b,slug:s.match(/^slug: "([^"]+)"/m)[1]}});
 const fullPanelFiles={'FSM2-075':'receiver-operation-full-panel-v2.webp','FSM2-076':'receiver-transmitter-full-panel-v2.webp','FSM2-077':'pump-control-full-panel-v2.webp','FSM2-078':'pump-test-system-full-v2.webp','FSM2-079':'preaction-full-panel-v2.webp'};
 for(const row of cases){row.file=fullPanelFiles[row.chapterId];row.sourceWidth=1536;}
@@ -35,7 +38,7 @@ fs.mkdirSync(dir,{recursive:true});
    await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());
    const image=await img.evaluate(e=>({src:new URL(e.currentSrc).pathname,width:e.getBoundingClientRect().width,alt:e.alt,naturalWidth:e.naturalWidth}));
    assert.equal(image.src,'/images/fire-safety-manager-level2/'+row.file);assert.equal(image.naturalWidth,row.sourceWidth||380);assert(image.alt);
-   if(row.sourceWidth===1536){assert.equal(await page.locator('.fire-panel-step').count(),redirected?2:3,'full-panel detail windows');}else{assert(image.width*22/380>=13,'secondary label size '+image.width);assert(image.width*24/380>=14,'core label size '+image.width);}
+   if(row.sourceWidth===1536){await checkPanelSteps(page,row.chapterId,['FSM2-078','FSM2-079'].includes(row.chapterId)?2:3,assert);}else{assert(image.width*22/380>=13,'secondary label size '+image.width);assert(image.width*24/380>=14,'core label size '+image.width);}
    await figure.screenshot({path:`${dir}/${row.chapterId}-figure-${width}.png`});
    const button=figure.locator('.fire-bulk-zoom');await button.evaluate(e=>e.scrollIntoView({block:'center'}));
    const before=await page.evaluate(()=>({y:scrollY,style:document.body.getAttribute('style')||''}));await button.click();
@@ -44,7 +47,12 @@ fs.mkdirSync(dir,{recursive:true});
    await page.keyboard.press('Escape');await page.waitForFunction(b=>!document.getElementById('fire-bulk-image-dialog').open&&Math.abs(scrollY-b.y)<=1,before);
    assert.equal(await page.evaluate(()=>document.body.getAttribute('style')||''),before.style);assert(await button.evaluate(e=>e===document.activeElement));
    const index=slugs.indexOf(destination.split('/').at(-2));
-   for(const [rel,slug]of [['prev',slugs[index-1]],['next',slugs[index+1]]])assert.equal(await page.locator(`.chapter-mobile-link[rel="${rel}"]`).getAttribute('href'),prefix+slug+'/',row.chapterId+' '+rel);
+   assert(index>=0,destination);
+   for(const [rel,slug]of [['prev',slugs[index-1]],['next',slugs[index+1]]]){
+    const link=page.locator(`.chapter-mobile-link[rel="${rel}"]`);
+    assert.equal(await link.count(),slug?1:0,row.chapterId+' '+rel);
+    if(slug)assert.equal(await link.getAttribute('href'),routeFor(slug),row.chapterId+' '+rel);
+   }
    if(width<1024){
     const menu=page.locator('header details').filter({has:page.locator('summary').filter({hasText:'챕터 목차'})});
     await menu.locator('summary').click();

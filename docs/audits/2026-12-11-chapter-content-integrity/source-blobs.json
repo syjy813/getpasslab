@@ -1,4 +1,5 @@
 {
+  "public/styles/fire-panel-lessons.css": "3f575839fa0f49bdfab89cadbc22ddefbdf646fc",
   "src/content/chapters/chemical/complete-combustion-cst.md": "0db6af37c7587bbd7914d0e32e8a295f72637d13",
   "src/content/chapters/chemical/ideal-gas-law.md": "bc27fcac692d3b248f15dfcf7b2a5203e48670ff",
   "src/content/chapters/chemical/lechatelier-law.md": "f9486dca8e36d47552d308ec35328f8c20ba2f1b",
@@ -17,6 +18,8 @@
   "src/content/chapters/computer-literacy/written/computer-basics/software-types.md": "9c6c8b786d1f2d88a4446fa81909d66653ef9fbb",
   "src/content/chapters/computer-literacy/written/computer-basics/storage-devices.md": "76ebfc705e72c0ec498ac927bc94d10859a225b4",
   "src/content/chapters/computer-literacy/written/computer-basics/system-about-information.md": "853bfa0a0e452c613b457343809e7025813cfce5",
+  "src/content/chapters/computer-literacy/written/computer-basics/wav-midi-audio.md": "234acc3394f1f497610710a16cb6a9fe2bac7dda",
+  "src/content/chapters/computer-literacy/written/spreadsheets/operator-precedence.md": "d4d84c54eb52ce2800222d735efe61a74df07e65",
   "src/content/chapters/construction/excavation-slope-standard.md": "6e392473a8f1ebae9c555bb488c75f5ec7e5a10f",
   "src/content/chapters/construction/safety-handrail-structure.md": "92f871f9d96673615f16ae0365614828a4e81331",
   "src/content/chapters/construction/walkway-board-standard.md": "cc4802d3d5f248eea13b7fb2cc13a919a1bc94b7",
@@ -44,5 +47,6 @@
   "src/content/chapters/safety-management/group-discussion-methods.md": "397ad88f2a2e4f01afb6b23ce749ebcf55f5d9e4",
   "src/content/chapters/safety-management/heinrich-domino-theory.md": "9c779415ba92f4bdf0f44d59402f9d02443b54b9",
   "src/content/chapters/safety-management/safety-education-stages.md": "4c0aebbaaa619359891afef52d01b07cf679be97",
-  "src/content/chapters/safety-management/zero-accident-movement.md": "e1189a74bd69ae5497ad7bbabd31095a2af6dbe2"
+  "src/content/chapters/safety-management/zero-accident-movement.md": "e1189a74bd69ae5497ad7bbabd31095a2af6dbe2",
+  "src/layouts/BaseLayout.astro": "7547bcc6c58aedc566ca2d690867321a9d28e220"
 }

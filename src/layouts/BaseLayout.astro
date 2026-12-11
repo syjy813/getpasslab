@@ -1,4 +1,5 @@
 ---
+import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import '../styles/catalog.css';
 import GNB from '../components/GNB.astro';
@@ -116,7 +117,6 @@ const serializeJsonLd = (value: Record<string, unknown>) =>
     {jsonLd.map((data) => (
       <script type="application/ld+json" set:html={serializeJsonLd(data)} />
     ))}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   </head>
   <body class={bodyClass}>
     {!focusMode && <GNB chapterNavigation={chapterNavigation} />}

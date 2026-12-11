@@ -2,7 +2,14 @@
 
 실행 지침은 [AGENTS.md](AGENTS.md). 과거 작업은 Git·PR·[audits](docs/audits/), 이전 인계는 [레거시 문서](docs/archives/AI_HANDOVER.legacy-2026-11-08.md)를 참조한다.
 
-## 현재 상태 — 브랜드 검색 최적화
+## 현재 작업 — 공개 챕터 품질 검증
+
+- 2026-12-12 KST · 브랜치 `fix/chapter-content-integrity-20261211`, [PR #364](https://github.com/syjy813/getpasslab/pull/364) · 기준 main `82a2a8c5`.
+- 공개 136편과 비공개 212편 정책에서 본문 누락 및 오류를 누적 48편 보완. 7차에서 공개 통합 대표 43편을 통합 전 원고와 대조했으며 추가 원고 2편은 컴활. [검토 기록](docs/audits/2026-12-11-chapter-content-integrity.md).
+- 수식, 소방 그림 및 문제풀이 회귀 검사가 현재 공개 여부와 통합 주소를 확인하도록 보완. 최신 검증은 [PR 검사](https://github.com/syjy813/getpasslab/pull/364/checks)와 위 검토 기록 참고. #361·#362의 관련 변경 일부를 포함하므로 별도 병합 시 중복을 확인.
+- PR은 미병합이며 Production 반영은 별도 승인 대상. 연결 기출의 선택지별 전수 검수, Excel 실제 실행 및 법령 최신성 전수 검증은 별도 범위로 남음.
+
+## 최근 완료 — 브랜드 검색 최적화
 
 - **기준 2026-12-04 22:37 KST · `main@71c8c5f3`.** [PR #335](https://github.com/syjy813/getpasslab/pull/335)의 HEAD `75969de7`에서 CI 8개 모두 통과. 당시 최신 main `346434b9`의 조회수 데이터 갱신을 포함한 GitHub 테스트 병합 tree와 squash 병합 tree `aedc40fb4fa168099fe2f90d15be14f93651abcf`가 동일하다. [SEO CI](https://github.com/syjy813/getpasslab/actions/runs/47343050374) 및 [광고 QA](https://github.com/syjy813/getpasslab/actions/runs/47343050426) 통과. [Pages 47344659365](https://github.com/syjy813/getpasslab/actions/runs/47344659365) build/deploy 성공.
 - **Production 검증 완료.** `/`, `/about/`, `/facility-management/`, `/certifications/` 모두 HTTP 200. 홈 title은 `겟패랩(GetPassLab) | 자격증·시설관리 정보 플랫폼`. 홈·소개 description에 세 브랜드 표기, 소개 본문과 공통 푸터에 한글명, WebSite JSON-LD에 `alternateName: ["겟패랩","겟패스랩"]` 반영. 각 canonical·robots·OG·네이버 확인 메타·로고·파비콘 확인. 사이트맵 색인과 하위 XML에 네 URL이 모두 있으며 실제 URL 수는 610개다. robots.txt는 Googlebot·Yeti의 네 URL 수집을 허용한다.

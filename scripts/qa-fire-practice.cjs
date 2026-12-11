@@ -8,6 +8,9 @@ const output = process.env.QA_OUTPUT_DIR || 'qa-results/fire-practice';
 fs.mkdirSync(output, { recursive: true });
 const report = { startedAt: new Date().toISOString(), cases: [], errors: [], limitations: ['Synthetic fixture content is not a textbook review', 'Chromium emulation; physical Safari/iOS/Android not tested'] };
 const route = '/fire-safety-manager-level2/practice/';
+const { currentPublishedChapters }=require('./current-published-chapter-qa.cjs');
+const { checkHeld }=require('./current-chapter-holds.cjs');
+const { openChapter }=require('./current-chapter-consolidations.cjs');
 const payloadPattern = /(<script[^>]*data-fire-payload[^>]*>)[\s\S]*?(<\/script>)/;
 (async () => {
   const browser = await chromium.launch({ headless: true, ...(process.env.QA_CHROMIUM_EXECUTABLE ? { executablePath: process.env.QA_CHROMIUM_EXECUTABLE } : {}), args: ['--no-sandbox', '--disable-dev-shm-usage'] });
@@ -23,6 +26,7 @@ const payloadPattern = /(<script[^>]*data-fire-payload[^>]*>)[\s\S]*?(<\/script>
     const combinedPracticeEntries = new Map([
       ['FSM2-010', 'FSM2-009'],
       ['FSM2-027', 'FSM2-030'],
+      ['FSM2-039', 'FSM2-037'],
       ['FSM2-043', 'FSM2-044'],
       ['FSM2-071', 'FSM2-030'],
     ]);
@@ -36,15 +40,25 @@ const payloadPattern = /(<script[^>]*data-fire-payload[^>]*>)[\s\S]*?(<\/script>
       await page.waitForFunction(() => document.querySelector('[data-start]')?.disabled === false);
       assert.match(await page.locator('[data-description]').textContent(), new RegExp(`· ${expectedCount}문제`));
     }
+    const lessons=currentPublishedChapters().filter(row=>row.certification==='fire-safety-manager-level2' && row.fields.chapter_id);
+    assert(lessons.length>0,'public practice lesson inventory');
+    for(const lesson of lessons){
+      assert.equal(practiceEntries.get(lesson.fields.chapter_id)?.href,lesson.route);
+    }
+    const lessonRoutes=new Set(lessons.map(lesson=>lesson.route));
+    const subjects=new Set(lessons.map(lesson=>lesson.route.slice(0,lesson.route.lastIndexOf('/',lesson.route.length-2)+1)));
+    for(const chapter of payload.chapters){
+      assert(lessonRoutes.has(chapter.href)||subjects.has(chapter.href),chapter.id+' uses a public lesson or its subject');
+    }
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      const chapters = width === 390 || width === 1440 ? payload.chapters : [payload.chapters[0]];
-      for (const chapter of chapters) {
-        await page.goto(base + chapter.href);
+      const chapters = width === 320 ? lessons.slice(0,1) : lessons;
+      for (const lesson of chapters) {
+        await page.goto(base + lesson.route);
         assert.equal(await page.locator('[data-fire-practice-entry]').count(), 1);
         const links = page.locator('[data-fire-practice-entry] a');
         assert.equal(await links.count(), 2);
-        const practiceId = combinedPracticeEntries.get(chapter.id) ?? chapter.id;
+        const practiceId = lesson.fields.chapter_id;
         assert.equal(await links.nth(0).getAttribute('href'), route + '?chapter=' + practiceId);
         assert.equal(await links.nth(1).getAttribute('href'), route);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
@@ -366,8 +380,12 @@ const payloadPattern = /(<script[^>]*data-fire-payload[^>]*>)[\s\S]*?(<\/script>
       report.cases.push({ width, chapterBatchSubmission: 'PASS', popupAndFallback: 'PASS', filtersAndRetry: 'PASS', answerPersistence: 'PASS', mock50: 'PASS', score70: 'PASS', restart: 'PASS', deadline: 'PASS', htmlInjection: 'PASS' });
     }
     await page.unroute('**/fire-safety-manager-level2/practice/**');
-    for (const path of ['/industrial-safety/written/construction/hanging-scaffold-wire-rope/', '/energy-management/written/thermal-equipment/draft-flue-gas/', '/computer-literacy/written/spreadsheets/goal-seek/']) {
-      await page.goto(base + path);
+    for (const path of ['/industrial-safety/written/construction/hanging-scaffold-wire-rope/', '/computer-literacy/written/spreadsheets/goal-seek/']) {
+      await checkHeld(page,base,path);
+      report.cases.push({ path, held: true });
+    }
+    for (const path of ['/industrial-safety/written/safety-management/safety-education-hours/', '/energy-management/written/thermal-equipment/draft-flue-gas/', '/computer-literacy/written/spreadsheets/operator-precedence/']) {
+      await openChapter(page,base,path);
       assert.equal(await page.locator('[data-fire-practice-entry]').count(), 0);
       await page.locator('[data-open]').first().click();
       await page.locator('dialog[open]').waitFor();

@@ -1,6 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const { retired, checkRedirect }=require('./current-chapter-consolidations.cjs');
+const { held, checkHeld }=require('./current-chapter-holds.cjs');
 const audit='docs/audits/2026-10-28-fire-original-plan',ledger=JSON.parse(fs.readFileSync(audit+'/completion-ledger.json'));
 const briefs=JSON.parse(fs.readFileSync(audit+'/figure-briefs.json')).figures;
 const output=process.env.QA_OUTPUT_DIR||'qa-results/fire-original-plan';fs.mkdirSync(output,{recursive:true});
@@ -19,6 +20,7 @@ const report={result:'RUNNING',cases:[],svg:[],errors:[],limitations:['Chromium 
    const page=await browser.newPage({viewport:{width,height:900},ignoreHTTPSErrors:!!proxy});page.on('pageerror',e=>report.errors.push(String(e)));
    await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
    for(const r of specs){
+    if(held(r.route)){await checkHeld(page,base,r.route);report.cases.push({number:r.number,id:r.id,width,route:r.route,zoomCount:0,held:true});continue;}
     if(retired(r.route)){
      await checkRedirect(page,base,r.route);
      for(const figure of r.figures) assert(await page.locator(`article img[src="${figure.src}"]`).count(),r.id+' merged diagram');
@@ -30,7 +32,8 @@ const report={result:'RUNNING',cases:[],svg:[],errors:[],limitations:['Chromium 
     for(let i=0;i<r.figures.length;i++){
      const fig=figs.nth(i),img=fig.locator('img').first();await img.evaluate(e=>e.decode());assert.equal(await img.getAttribute('src'),r.figures[i].src);assert.equal(await img.evaluate(e=>e.naturalWidth),r.figures[i].width);assert(await img.getAttribute('alt'));
      if(r.work==='new'||r.work==='revise'){
-      const sizes=await fig.evaluate(e=>({title:getComputedStyle(e.querySelector('strong')).fontSize,notes:e.querySelectorAll('.fire-panel-note').length}));assert.deepEqual(sizes,{title:width<768?'16px':'17px',notes:0},r.id+' typography');
+      const sizes=await fig.evaluate(e=>({title:getComputedStyle(e.querySelector('strong')).fontSize,notes:e.querySelectorAll('.fire-panel-note').length}));const isDiagramSprite=r.id==='FSM2-037' && /\/sprinkler-(?:standby|action)-v1\.png$/.test(r.figures[i].src);
+      assert.deepEqual(sizes,{title:isDiagramSprite?(width<768?'15px':'16px'):(width<768?'16px':'17px'),notes:0},r.id+' typography '+r.figures[i].src);
       if(briefs.some(b=>'/images/fire-safety-manager-level2/'+b.asset===r.figures[i].src))assert(await img.evaluate(e=>e.getBoundingClientRect().width)*21/380>=14,r.id+' actual label size');
      }
      const button=fig.locator('button');await button.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));const before=await page.evaluate(()=>({y:scrollY,style:document.body.getAttribute('style')||''}));await button.click();
@@ -38,7 +41,8 @@ const report={result:'RUNNING',cases:[],svg:[],errors:[],limitations:['Chromium 
      await page.keyboard.press('Escape');await page.waitForFunction(y=>!document.querySelector('dialog[open]')&&Math.abs(scrollY-y)<=1,before.y);assert.equal(await page.evaluate(()=>document.body.getAttribute('style')||''),before.style);assert(await button.evaluate(e=>document.activeElement===e));zoomCount++;
      if(width===390&&(r.work==='new'||r.work==='revise')){await fig.scrollIntoViewIfNeeded();await fig.screenshot({path:output+'/'+r.id+'-figure-'+i+'-390.png'});}
     }
-    const ordered=chapters.filter(c=>c.subject===r.subject && c.status==='완료').sort((a,b)=>a.order-b.order),index=ordered.findIndex(c=>c.id===r.id),prefix='/fire-safety-manager-level2/written/'+(r.subject===1?'fire-safety-theory':'fire-safety-practice')+'/';
+    const prefix='/fire-safety-manager-level2/written/'+(r.subject===1?'fire-safety-theory':'fire-safety-practice')+'/';
+    const ordered=chapters.filter(c=>c.subject===r.subject && c.status==='완료' && !held(prefix+c.slug+'/')).sort((a,b)=>a.order-b.order),index=ordered.findIndex(c=>c.id===r.id);
     for(const [rel,c]of [['prev',ordered[index-1]],['next',ordered[index+1]]]){const a=page.locator('.chapter-mobile-link[rel="'+rel+'"]');assert.equal(await a.count(),c?1:0);if(c)assert.equal(await a.getAttribute('href'),prefix+c.slug+'/');}
     const practice=page.locator('[data-fire-practice-entry] a').first();assert((await practice.getAttribute('href')).includes('chapter='+r.poolId),r.id+' original question pool');
     if(r.work==='new'){assert((await practice.textContent()).includes('연결 챕터 문제 풀기'));if(width===390){const pop=page.waitForEvent('popup');await practice.click();const p=await pop;await p.waitForLoadState('domcontentloaded');await p.waitForFunction(()=>document.querySelector('[data-start]')?.disabled===false);await p.locator('[data-start]').click();assert(await p.locator('[data-session]').isVisible());await p.close();}}
