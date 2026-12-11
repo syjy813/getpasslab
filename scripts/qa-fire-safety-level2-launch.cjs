@@ -28,13 +28,13 @@ fs.mkdirSync(dir, {recursive:true});
       await page.waitForURL(base+prefix+'fire-safety-theory/');
       await page.locator(`a.card[href="${lesson}"]`).click();
       await page.waitForURL(base+lesson);
-      await page.waitForFunction(() => [...document.querySelectorAll('article figure .sprinkler-crop img')].every(i=>i.complete && i.naturalWidth===1254));
+      await page.waitForFunction(() => [...document.querySelectorAll('article .learning-visuals figure .sprinkler-crop img')].every(i=>i.complete && i.naturalWidth===1254));
       assert.equal(await page.locator('h1').count(),1);
-      assert.equal(await page.locator('article figure .sprinkler-crop').count(),4);
+      assert.equal(await page.locator('article .learning-visuals figure .sprinkler-crop').count(),4);
       assert.equal(await page.locator('[data-open],[data-practice-open]').count(),0);
       assert(!/복원문제 참고|연결 자료에서 확인한 판단|검수 기록|편집 메모|기출 출제 이력/.test(await page.locator('article').innerText()));
       assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
-      const dims = await page.locator('article figure .sprinkler-crop').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().width));
+      const dims = await page.locator('article .learning-visuals figure .sprinkler-crop').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().width));
       assert(dims.every(n=>n>=width-52 || n>=350));
       await page.screenshot({path:dir+`/lesson-${width}.png`,fullPage:true});
       for (let i=0;i<4;i++) {
