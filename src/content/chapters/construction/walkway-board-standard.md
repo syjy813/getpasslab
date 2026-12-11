@@ -103,4 +103,6 @@ related: ["safety-handrail-structure", "steel-pipe-scaffold"]
 
 ## 근거와 기준
 
+- <a href="https://www.law.go.kr/행정규칙/가설공사표준안전작업지침">가설공사 표준안전 작업지침 제15조</a> (통로발판)
+
 - <a href="https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&amp;joBrNo=00&amp;joNo=0024&amp;lsiSeq=273603&amp;urlMode=lsScJoRltInfoR">산업안전보건기준에 관한 규칙 제24조</a>

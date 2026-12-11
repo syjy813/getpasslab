@@ -23,11 +23,13 @@ status: "완료"
 
 ### 등급별 판정 기준
 
-<p>용도 → 층수·높이·연면적 → 설치해야 하는 소방시설 순서로 확인<br>여러 등급 조건에 해당하면 <strong>가장 높은 등급</strong> 적용</p>
+<p>용도, 층수·높이·연면적, 법정 설치 대상 소방시설과 가스 조건을 확인함<br>여러 등급 조건에 해당하면 <strong>가장 높은 등급</strong> 적용</p>
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th scope="col">등급</th><th scope="col">주요 판정 기준(하나 이상 해당)</th></tr><tr><th scope="row">특급</th><td><ul><li>아파트 지상 50층 이상 또는 높이 200m 이상</li><li>아파트 외 30층 이상(지하층 포함) 또는 높이 120m 이상</li><li>아파트 외 연면적 10만㎡ 이상</li></ul></td></tr><tr><th scope="row">1급</th><td><p>특급 제외</p><ul><li>아파트 지상 30층 이상 또는 높이 120m 이상</li><li>연면적 1만5천㎡ 이상(아파트·연립주택 제외)</li><li>지상 11층 이상(아파트 제외)</li><li>가연성 가스 1천t 이상 저장·취급</li></ul></td></tr><tr><th scope="row">2급</th><td><p>특급·1급 제외</p><ul><li>옥내소화전 또는 스프링클러 설치 대상</li><li>물분무등소화설비 설치 대상(호스릴 방식만 설치할 수 있는 경우 제외)</li><li>도시가스사업 허가 대상 가스 제조설비</li><li>가연성 가스 100t 이상 1천t 미만 저장·취급</li><li>지하구, 국보·보물로 지정된 목조건축물 등</li></ul></td></tr><tr><th scope="row">3급</th><td><p>특급·1급·2급 제외</p><ul><li>간이스프링클러 설치 대상(주택전용 제외)</li><li>자동화재탐지설비 설치 대상</li></ul></td></tr></tbody></table></div>
 
 <p>※ 동·식물원, 불연성 물품만 저장·취급하는 창고, 위험물 제조소등, 지하구는 특급·1급 대상에서 제외</p>
+
+<p>일반 스프링클러 설치 대상과 간이스프링클러 설치 대상의 등급을 구분함. 다른 상위 등급 조건이 없을 때 주택전용이 아닌 간이스프링클러를 설치해야 하는 대상물은 3급임</p>
 
 ## 관리자 자격과 선임 가능 범위
 
@@ -98,6 +100,9 @@ status: "완료"
 <p>건물의 층수와 면적은 대상물 등급을 정하는 자료임. 특정 사람의 자격증과 경력을 판단할 때는 그 등급의 선임 요건을 대조함. 다음으로 보조자가 필요한 경우인지 확인하고, 선임일 이후 무엇을 신고하거나 게시해야 하는지 별도로 읽음. 등급 기준에 쓰던 면적을 신고 기한을 구하는 데 사용하지 않음.</p>
 
 ## 근거와 기준
+
+- <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1574/4-2-1-7/parsed/content.view.html?v=20261208">법제처의 소방안전관리대상물 등급 안내</a> (화재예방법 시행령 별표 4 대조)
+- <a href="https://www.law.go.kr/flDownload.do?flSeq=168866037">화재예방법 시행령 별표 5</a> (소방안전관리보조자, 2026년 9월 8일 개정)
 
 - <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1032138549">화재예방법 제24조</a>
 - <a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287389&amp;efYd=20260701&amp;efYn=Y&amp;nwJoYnInfo=Y&amp;chrClsCd=010202&amp;ancYnChk=0">화재예방법 시행령</a> (대상물 등급, 관리자 자격, 보조자 선임)

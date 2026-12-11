@@ -65,7 +65,7 @@ status: "완료"
 
 <p>소방안전관리 업무수행 기록은 법정 서식으로 <strong>월 1회 이상 작성·관리</strong>, 작성일부터 <strong>2년간 보관</strong></p>
 
-<p>시설 상태만 체크하는 점검표와 달리 소방안전관리 업무 수행·불량 조치 및 관계인 통보 등을 기록</p>
+<p>업무 중 보수나 정비가 필요한 사항을 발견하면 관계인에게 지체 없이 알리고 같은 서식에 기록함</p>
 
 ### 기록의 연결
 
@@ -90,5 +90,6 @@ status: "완료"
 ## 근거와 기준
 
 - <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032138435">화재예방법 제24조</a> (제5항 업무 범위)
-- <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=287849">화재예방법 시행규칙</a> 제10조 (업무수행 기록·유지)
-- <a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287389&amp;efYd=20260701&amp;efYn=Y&amp;nwJoYnInfo=Y&amp;chrClsCd=010202&amp;ancYnChk=0">화재예방법 시행령</a> (업무대행 대상 및 업무 · 기존 원고 2026-10-14 확인본)
+- <a href="https://www.law.go.kr/법령/화재의예방및안전관리에관한법률/제27조">화재예방법 제27조</a> (관계인의 의무 및 시정 요구)
+- <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1017658005">화재예방법 시행령 제28조</a> (업무대행 대상 및 범위)
+- <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=177887">화재예방법 시행규칙 제10조</a> (업무수행 기록, 즉시 통보 및 보관)
