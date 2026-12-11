@@ -52,7 +52,9 @@ related: ["walkway-board-standard", "steel-pipe-scaffold"]
 
 ### 최소 여유높이 계산
 
-<p>기출에서 로프 길이 <code>L</code>, 신율 <code>e</code>, 근로자 신장 <code>h</code>가 주어지면 다음 형태로 바닥 충돌을 피할 최소 높이를 계산함</p>
+<p>수록 기출의 단순화된 조건에서는 로프 길이 <code>L</code>, 소수로 환산한 신율 <code>e</code>, 근로자 신장 <code>h</code>를 다음 식에 대입함</p>
+
+$$H>L(1+e)+\frac{h}{2}$$
 
 <p>로프 2m, 신율 30%, 신장 1.8m이면 <code>2×1.3+0.9=3.5m</code>이므로 <strong>H &gt; 3.5m</strong>임</p>
 
@@ -68,7 +70,7 @@ related: ["walkway-board-standard", "steel-pipe-scaffold"]
 
 <p>비계 높이 2m 이상 작업장소의 작업발판 기준 (달비계·달대비계·말비계 제외)</p>
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>항목</th><th>기준</th></tr></thead><tbody><tr><td>발판 재료 간 틈</td><td>3cm 이하</td></tr><tr><td>재료 고정</td><td>뒤집히거나 떨어지지 않도록 2개 이상의 지지물에 연결 및 고정</td></tr><tr><td>추락 위험 장소</td><td>안전난간 설치</td></tr><tr><td>발판 재료</td><td>작업 시 하중을 견딜 수 있도록 견고한 것</td></tr><tr><td>위치 변경</td><td>발판을 옮길 때 위험 방지 조치</td></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>항목</th><th>기준</th></tr></thead><tbody><tr><td>발판 폭</td><td>40cm 이상(법정 예외 별도)</td></tr><tr><td>발판 재료 간 틈</td><td>3cm 이하</td></tr><tr><td>재료 고정</td><td>뒤집히거나 떨어지지 않도록 2개 이상의 지지물에 연결 및 고정</td></tr><tr><td>추락 위험 장소</td><td>안전난간 설치</td></tr><tr><td>발판 재료</td><td>작업 시 하중을 견딜 수 있도록 견고한 것</td></tr><tr><td>위치 변경</td><td>발판을 옮길 때 위험 방지 조치</td></tr></tbody></table></div>
 
 <p>추락 방지 조치의 우선순위 — 작업발판 설치가 곤란한 경우</p>
 
@@ -118,9 +120,7 @@ related: ["walkway-board-standard", "steel-pipe-scaffold"]
 
 <p>수록 기출에서 <code>방망의 신축성</code>은 표시사항이 아닌 선택지로 제시됐음</p>
 
-<p>안전난간의 상부·중간난간대 구성은 안전난간 전용 챕터와 분리함</p>
-
-<ul><li><code>5cm = 110</code>, <code>10cm = 200</code>만 외우면 신품과 폐기 판단값을 바꾸어 놓은 선택지에 취약함</li><li>매듭방망과 매듭 없는 방망의 값을 섞지 않음</li><li>추락방호망은 난간을 설치할 수 있는데도 모든 방호조치를 대체하는 만능 설비가 아님</li><li>안전대, 안전난간, 작업발판의 상세 기준은 별도 챕터에서 확인하고, 여기의 수치는 수록 기출 조건으로만 해석함</li></ul>
+<ul><li><code>5cm = 110</code>, <code>10cm = 200</code>만 외우면 신품과 폐기 판단값을 바꾸어 놓은 선택지에 취약함</li><li>매듭방망과 매듭 없는 방망의 값을 섞지 않음</li><li>추락방호망은 난간을 설치할 수 있는데도 모든 방호조치를 대체하는 만능 설비가 아님</li><li>위 방망사의 인장강도 수치는 수록 기출 조건으로만 해석함</li></ul>
 
 ## 학습용 적용 사례
 

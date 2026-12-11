@@ -137,6 +137,7 @@ const learningReleaseBlobs = {
   "src/config/publicFeatures.ts": "48ff652f24263a36d9aa8b82ec5deda01801f500",
   ...JSON.parse(fs.readFileSync('docs/audits/2026-12-11-chapter-consolidations/source-blobs.json', 'utf8')),
   ...JSON.parse(fs.readFileSync('docs/audits/2026-12-11-chapter-expansion/source-blobs.json', 'utf8')),
+  ...JSON.parse(fs.readFileSync('docs/audits/2026-12-11-chapter-content-integrity/source-blobs.json', 'utf8')),
   ...(fs.existsSync(holdFile) ? {
     'src/content.config.ts':'020740341c58b28b7b9639a1b39d4de850a2a094',
     'src/pages/[cert]/[exam]/[subject]/[slug].astro':'a7a668f2197a35f819aaf4b380693c77da9b2adf',
