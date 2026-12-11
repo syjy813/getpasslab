@@ -59,3 +59,5 @@
 - 이전 head 40bbb86에서 SEO, pending release, GA4, 산업 분할 2종, FTA, 소방 persona 등 7개 workflow 성공 확인. 소방 persona: 공개 26건, hold 404 30건, 원문 문제 표시 334건 성공. 자격증 탐색 자체 124건 성공 후 qa-content-column에서 404 실패, 산업 source repair 첫 검사 이후 qa-industrial-20190804-review에서 404 실패. 나머지 3개 workflow는 확인 시 진행 중.
 - 확인된 후속 404와 같은 유형의 고정 표본 보완: 본문 배경/읽기/문제 버튼의 컴활 표본은 공개 CPU 챕터로 대체하되 기존 분류 챕터의 404 확인. 읽기 표본은 실제 ALU/CU/레지스터 표 및 2개 목록 내용 대조. 에너지 이미지 뷰어는 통합 주소를 따라감. 수신기 비공개 도통시험 페이지 404 확인 후 공개 수신기 챕터의 실제 이미지·관련 설명 검증. 산업안전 원문 및 연결검사에서 held는 404로 검사하며 공개 원고의 기존 체크 유지. 단독 비공개 5개 건설 챕터는 404와 과목 목록 미노출을 검증, 불변 과거 원고·문항 검사는 기존 archived history 유지. 현재 원고 46편 및 공개 범위 변경 없음.
 - CI 재실행과 다음 단계 결과 확인 필요. instant practice pilot의 기존 고정 표본은 추가 검토 대상. Production 미반영.
+
+- 추가 확인: 이전 head의 Facility publication 양 모드에서 각각 195개 페이지/뷰포트 및 32개 draft 사례가 통과한 후 qa-facility-reading.cjs의 비공개 컴활 분류 표본에서 404 실패. 해당 표본을 승인된 hold 404 확인 및 현재 공개 CPU 원고의 읽기 레이아웃 비교로 변경. 컴활 browser도 이전 head에서 성공 확인(총 8 성공, 3 실패, 1 진행 중 시점). 새 head의 전체 CI 미완료.
