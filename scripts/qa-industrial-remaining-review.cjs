@@ -9,6 +9,8 @@ const sourceReview = JSON.parse(fs.readFileSync('docs/audits/2026-10-06-industri
 const batchReview = JSON.parse(fs.readFileSync('docs/audits/2026-10-05-industrial-remaining-splits/review.json'));
 review.chapters = review.chapters.map(row => sourceReview.chapters.find(later => later.path === row.path) ?? batchReview.chapters.find(later => later.path === row.path) ?? ftaReview.chapters.find(later => later.path === row.path) ?? row);
 review.chapters = require('./current-20190804-review.cjs').chapters(review.chapters);
+const { openChapter } = require('./current-chapter-consolidations.cjs');
+const { expectedQuestionIds } = require('./current-published-chapter-qa.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const out = path.resolve('qa-results/industrial-remaining-review');
 fs.mkdirSync(out, { recursive: true });
@@ -40,7 +42,8 @@ let browser;
     for (const row of review.chapters) {
       current = `${width}/${row.slug}`;
       try {
-      await page.goto(base + new URL(row.url).pathname, { waitUntil: 'networkidle' });
+      const route = new URL(row.url).pathname;
+      const destination = await openChapter(page, base, route);
       await page.evaluate(() => document.fonts.ready);
       const layout = await page.evaluate(() => {
         const article = document.querySelector('article');
@@ -69,11 +72,11 @@ let browser;
         assert.equal(colors.background, 'rgb(242, 244, 246)', `${current}: formula color scope`);
         assert.equal(colors.border, 'rgb(229, 232, 235)'); assert.equal(colors.color, 'rgb(51, 61, 75)');
       }
-      assert(layout.h2Colors.every(({id,color}) => color === (['핵심-개념','절차-및-판별-기준'].includes(id) ? 'rgba(0, 0, 0, 0)' : 'rgb(239, 246, 255)')), `${current}: heading color changed`);
+      assert(layout.h2Colors.every(({id,color}) => color === 'rgb(239, 246, 255)'), `${current}: heading color changed`);
       assert.equal(layout.rawLatex.length, 0, `${current}: unrendered math command ${JSON.stringify(layout.rawLatex)}`);
       assert.equal(await page.locator('h1').count(), 1);
-      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), row.url);
-      assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), row.questions);
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://getpasslab.co.kr'+destination);
+      assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), expectedQuestionIds(route));
       if (sample) await page.screenshot({ path: path.join(out, `${width}-concentration-bold-preview.png`), fullPage: false });
       if (captures.has(row.slug)) await page.screenshot({ path: path.join(out, `${width}-${row.slug}.png`), fullPage: true });
       viewport.pages.push({ slug: row.slug, layout, passed: true }); save();

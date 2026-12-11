@@ -8,9 +8,14 @@ const allPages=fs.readdirSync('dist',{recursive:true})
   .map(file=>'dist/'+file)
   .filter(file=>/<body\b[^>]*class=["'][^"']*\bchapter-page\b/i.test(fs.readFileSync(file,'utf8')))
   .sort().map(file=>({file,route:file.slice(4,-10),cert:file.split('/')[1]}));
-assert(allPages.length>=521,'current full chapter inventory');
+const { currentPublishedChapters } = require('./current-published-chapter-qa.cjs');
+const expectedRoutes = currentPublishedChapters().map(row=>row.route).sort();
+assert(expectedRoutes.length>0,'published source inventory is nonempty');
+assert.deepEqual(allPages.map(row=>row.route).sort(),expectedRoutes,'built inventory matches every completed source');
 const sampleSlugs=['accident-cause-classification','boiler-safety-devices','goal-seek','management-target-grades','boiler-work-safety','concentration-conversion','industrial-accident-insurance','fire-emergency-plan-contents','character-codes','fuel-properties','compatibility','ecrs'];
-const pages=process.env.QA_CHAPTER_SAMPLE==='1'?allPages.filter(row=>sampleSlugs.some(slug=>row.route.endsWith('/'+slug+'/'))):allPages;
+const { redirects }=require('./current-chapter-consolidations.cjs');
+const sampleTargets=new Set(Object.entries(redirects).filter(([source])=>sampleSlugs.includes(source.split('/').at(-1))).map(([,target])=>target));
+const pages=process.env.QA_CHAPTER_SAMPLE==='1'?allPages.filter(row=>sampleTargets.has(row.route)||sampleSlugs.some(slug=>row.route.endsWith('/'+slug+'/'))):allPages;
 if(process.env.QA_CHAPTER_SAMPLE==='1')assert(pages.length>=8,'representative chapters across subjects available');
 const base=(process.env.QA_BASE_URL||'http://127.0.0.1:4321').replace(/\/$/,'');
 const out=process.env.QA_OUTPUT_DIR||'qa-results/all-chapter-hierarchy';
