@@ -19,7 +19,7 @@ examComment: 지반 종류와 굴착면 높이에 따라 기울기 기준을 연
 
 <p>굴착면 기울기 기준표는 「산업안전보건기준에 관한 규칙」 별표 11의 현행 토질별 기준을 정리한 것임</p>
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>지반의 종류</th><th>기울기 (수직 : 수평)</th></tr><tr><td>연암 및 풍화암</td><td>1 : 1.0</td></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>지반의 종류</th><th>기울기 (수직 : 수평)</th></tr><tr><td>모래</td><td>1 : 1.8</td></tr><tr><td>연암 및 풍화암</td><td>1 : 1.0</td></tr><tr><td>경암</td><td>1 : 0.5</td></tr><tr><td>그 밖의 흙</td><td>1 : 1.2</td></tr></tbody></table></div>
 
 <p>수평 거리 계산 — 굴착 깊이 h, 기울기 1:n일 때 수평 길이 = h × n</p>
 
@@ -43,7 +43,7 @@ examComment: 지반 종류와 굴착면 높이에 따라 기울기 기준을 연
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>표기</th><th>의미</th><th>주의점</th></tr></thead><tbody><tr><td>1 : n</td><td>수직 1에 대한 수평 n</td><td>n이 클수록 완만</td></tr><tr><td>연암·풍화암</td><td>한 분류로 통합</td><td>1:1.0 — 구규정 풍화암 1:0.8과 다름</td></tr><tr><td>그 밖의 흙</td><td>모래·암 외 전부</td><td>1:1.2</td></tr></tbody></table></div>
 
-<p>⚠️ <strong>함정 주의</strong>: 기울기 표기는 수직:수평 — 숫자가 클수록 완만(안전)<br>가장 단단한 경암이 1:0.5(가장 급함), 가장 무른 모래가 1:1.8(가장 완만)<br>2023.11.14 개정 전 구규정(보통흙 습지 1:1<del>1:1.5, 건지 1:0.5</del>1:1, 풍화암 1:0.8 등) 문제가 기출에 섞여 있으므로 문제의 적용 시점 단서를 확인</p>
+<p>⚠️ <strong>함정 주의</strong>: 기울기 표기는 수직:수평 — 숫자가 클수록 완만(안전)<br>가장 단단한 경암이 1:0.5(가장 급함), 가장 무른 모래가 1:1.8(가장 완만)<br>2023.11.14 개정 전 구규정(보통흙 습지 1:1 ~ 1:1.5, 건지 1:0.5 ~ 1:1, 풍화암 1:0.8 등) 문제가 기출에 섞여 있으므로 문제의 적용 시점 단서를 확인</p>
 
 ## 사면을 안정시키는 공법
 

@@ -46,7 +46,13 @@ examComment: 단독 출제보다 Jones식·최소산소농도(MOC) 계산의 1�
 
 <p>프로판 <code>C₃H₈</code>의 산소양론계수는 다음과 같음</p>
 
-<p>2020년 8월 시험 96번처럼 Jones식을 적용하면</p>
+$$n_{O_2}=3+\frac84=5$$
+
+$$C_{st}=\frac{100}{1+4.773\times5}\approx4.02\ \mathrm{vol\%}$$
+
+<p>2020년 8월 시험 96번처럼 Jones식을 적용하면 다음과 같음</p>
+
+$$LFL=0.55\times4.02\approx2.21\ \mathrm{vol\%}$$
 
 <p>2018년 3월 시험 94번에서 LFL을 2.2 vol%로 줄 때는 <code>MOC = 2.2 × 5 = 11.0 vol%</code>로 이어짐</p>
 
@@ -54,7 +60,11 @@ examComment: 단독 출제보다 Jones식·최소산소농도(MOC) 계산의 1�
 
 <p>에틸알코올 <code>C₂H₆O</code>는 연료 분자 안에 산소 원자 1개가 있으므로 <code>-l/2</code> 항을 적용함</p>
 
-<p>완전연소 반응식은 다음처럼 균형을 이룸</p>
+<p>산소양론계수와 완전연소 반응식은 다음과 같음</p>
+
+$$n_{O_2}=2+\frac64-\frac12=3$$
+
+$$C_2H_6O+3O_2\rightarrow2CO_2+3H_2O$$
 
 <p>따라서 2022년 3월 시험 91번의 생성물 몰수는 <code>CO₂ 2몰</code>, <code>H₂O 3몰</code>임</p>
 
@@ -72,7 +82,7 @@ examComment: 단독 출제보다 Jones식·최소산소농도(MOC) 계산의 1�
 
 <div class="industrial-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>주요 키워드</th><th>정답으로 연결</th></tr></thead><tbody><tr><td>에탄올 <code>C₂H₆O</code>의 산소계수</td><td><strong><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><msub><mi>O</mi><mn>2</mn></msub></msub><mo>=</mo><mn>2</mn><mo>+</mo><mfrac><mn>6</mn><mn>4</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n_{O_2}=2+\frac{6}{4}-\frac{1}{2}=3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6807em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0278em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></strong></td></tr><tr><td>메탄의 화학양론조성</td><td>약 <strong>9.5vol%</strong></td></tr><tr><td>최소산소농도</td><td><strong><code>MOC = LFL × nO₂</code></strong><br>프로판 약 11vol%</td></tr><tr><td>에탄올 1몰 완전연소</td><td><ul><li><strong>CO₂ 2몰</strong></li><li><strong>H₂O 3몰</strong> 생성</li></ul></td></tr><tr><td>부탄·에틸렌 Jones식</td><td><ul><li>LFL 약 <strong>1.7vol%</strong></li><li><strong>3.6vol%</strong></li></ul></td></tr><tr><td>부탄 최소산소농도</td><td>약 <strong>10.4vol%</strong></td></tr></tbody></table></div>
 
-<p>⚠️ <strong>함정 주의</strong>: 4.773은 공기 중 O₂ 1mol당 공기 mol수(1/0.21)에서 나온 근삿값임<br>문제에 따라 4.76 또는 79/21처럼 표기될 수 있으므로 제시된 상수를 우선 사용함<br>산소가 포함된 연료는 <code>−l/2</code> 항을 빠뜨리지 않고, Cst를 구한 뒤 Jones식의 0.55를 한 번만 곱함</p>
+<p>⚠️ <strong>함정 주의</strong>: 4.773은 공기 중 O₂ 1mol당 공기 mol수(1/0.21)에서 나온 근삿값임<br>문제에 따라 4.76 또는 100/21처럼 표기될 수 있으므로 제시된 상수를 우선 사용함<br>산소가 포함된 연료는 <code>−l/2</code> 항을 빠뜨리지 않고, Cst를 구한 뒤 Jones식의 0.55를 한 번만 곱함</p>
 
 
 ## Jones 식으로 보는 추정
