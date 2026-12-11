@@ -48,3 +48,8 @@
 - 법령 대조: https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0023&lsiSeq=273603&urlMode=lsScJoRltInfoR ; https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0024&lsiSeq=273603&urlMode=lsScJoRltInfoR ; https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029039711 (제23·24·26조). T등급은 통합 전 원고의 표를 복원함.
 - 신규 7편 frontmatter 및 img src 동일 확인. 기존 39편 blob 불변 확인. 공개 범위, URL, 기출 ID 및 이미지 자산 변경 없음.
 - 이전 head 30b4d1e692c111fbdd55168e8a8d4407707f4d51: CI 12종 중 5 성공, 7 실패. 실패 최초 지점은 모두 HTTP 404 vs 기존 기대 200 (fire persona 150121576585, industrial splits 150121576859, remaining splits 150121576472, discovery 150121576940, question repair 150121576671, facility private/public 150121577417/150121577826, fire launch 150121577014). 일부 로그의 경로는 생략되어 있어 전체 실패 원인을 비공개 정책으로 확정하지 않음. 후속 브라우저 검사가 중단된 상태이므로 회귀 정상으로 판정하지 않음. 새 head CI 별도 확인 및 QA 보완 필요. Production 미반영.
+
+## 회귀 QA 1차 보완
+
+- 기존 46편 원고 변경 없음. 212개 승인 hold manifest를 정본으로 사용하여 기존 테스트가 비공개 URL에 대해 404를 명시적으로 검증하도록 수정. 현재 공개된 원고의 기존 HTML 해시, UI, 기출 팝업 및 링크 검사를 유지. 일부 held 관련 링크가 없어야 하는 조건 추가. 일반 UI 표본은 동일 자격/과목의 공개 원고로 대체하고 기존 held 표본은 404 별도 확인. 통합 URL은 실제 대표 URL로 이동하도록 수정. Fire persona의 56건은 공개/비공개 사례를 분리 보고, 334건의 원문 검증 유지.
+- 변경 파일은 테스트 8개 및 이 기록만. 후속 스크립트의 실패 가능성이 있으며 새 CI 결과 전까지 PASS로 간주하지 않음. 기존 46편 blob 및 서비스 소스는 변경하지 않음. Production 미반영.

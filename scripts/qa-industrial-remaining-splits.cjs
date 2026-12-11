@@ -9,6 +9,7 @@ const canonical = new Map(JSON.parse(fs.readFileSync('src/data/questions/industr
 const assetIds = new Set(JSON.parse(fs.readFileSync('src/data/question-assets/industrial-safety.json')).map(q => q.id));
 review.chapters = require('./current-20190804-review.cjs').chapters(review.chapters);
 const { retired, currentQuestions, checkRedirect } = require('./current-chapter-consolidations.cjs');
+const { held, checkHeld, checkHeldHttp } = require('./current-chapter-holds.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const out = path.resolve('qa-results/industrial-remaining-splits'); fs.mkdirSync(out, { recursive: true });
 const result = { base, startedAt: new Date().toISOString(), device: 'Chromium viewport emulation', exactHtmlMatches: 0, viewports: [], errors: [] };
@@ -17,7 +18,9 @@ const hash = b => createHash('sha256').update(b).digest('hex');
 let browser;
 (async () => {
   for (const row of review.chapters) {
-    const route = new URL(row.url).pathname, response = await fetch(base + route);
+    const route = new URL(row.url).pathname;
+    if(held(route)){await checkHeldHttp(base,route);continue;}
+    const response = await fetch(base + route);
     assert.equal(response.status, 200); assert.equal(hash(Buffer.from(await response.arrayBuffer())), hash(fs.readFileSync(`dist${route}index.html`)));
     result.exactHtmlMatches++;
   }
@@ -33,6 +36,7 @@ let browser;
     for (const row of review.chapters) {
       current = `${width}/${row.slug}`;
       const route = new URL(row.url).pathname;
+      if(held(route)){await checkHeld(page,base,route);viewport.navigation.push({source:row.slug,held404:true});continue;}
       if (retired(route)) {
         await checkRedirect(page, base, route);
         viewport.navigation.push({ source: row.slug, redirected: true });
@@ -71,9 +75,16 @@ let browser;
     for (const family of review.families) {
       const parent = review.chapters.find(row => row.slug === family.parent);
       if (retired(new URL(parent.url).pathname)) continue;
+      if(held(new URL(parent.url).pathname)){await checkHeld(page,base,new URL(parent.url).pathname);continue;}
       for (const slug of family.children) {
         const child = review.chapters.find(row => row.slug === slug);
         if (retired(new URL(child.url).pathname)) continue;
+        if(held(new URL(child.url).pathname)){
+          await checkHeld(page,base,new URL(child.url).pathname);
+          await page.goto(base+new URL(parent.url).pathname,{waitUntil:'domcontentloaded'});
+          assert.equal(await page.locator(`.related-list a[href="${new URL(child.url).pathname}"]`).count(),0);
+          viewport.navigation.push({parent:parent.slug,child:child.slug,held404:true});continue;
+        }
         await page.goto(base + new URL(parent.url).pathname, {waitUntil:'domcontentloaded', timeout:60000});
         await page.locator(`.related-list a[href="${new URL(child.url).pathname}"]`).click(); assert.equal(new URL(page.url()).pathname, new URL(child.url).pathname);
         await page.locator(`.related-list a[href="${new URL(parent.url).pathname}"]`).click(); assert.equal(new URL(page.url()).pathname, new URL(parent.url).pathname);

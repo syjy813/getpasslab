@@ -9,6 +9,7 @@ const review = JSON.parse(fs.readFileSync('docs/audits/2026-10-06-industrial-que
 review.questionPayload = require('./current-20190804-review.cjs').questionPayload;
 const questions = new Map(JSON.parse(fs.readFileSync('src/data/questions/industrial-safety.json')).map(q => [q.id, q]));
 review.chapters = require('./current-20190804-review.cjs').chapters(review.chapters);
+const { held, checkHeld, checkHeldHttp } = require('./current-chapter-holds.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const out = path.resolve('qa-results/industrial-question-source-repair');
 fs.mkdirSync(out, { recursive: true });
@@ -18,7 +19,9 @@ const save = () => fs.writeFileSync(path.join(out, 'results.json'), JSON.stringi
 let browser;
 (async () => {
   for (const row of review.chapters) {
-    const route = new URL(row.url).pathname, response = await fetch(base + route);
+    const route = new URL(row.url).pathname;
+    if(held(route)){await checkHeldHttp(base,route);continue;}
+    const response = await fetch(base + route);
     assert.equal(response.status, 200);
     assert.equal(hash(Buffer.from(await response.arrayBuffer())), hash(fs.readFileSync('dist' + route + 'index.html')));
   }
@@ -36,6 +39,7 @@ let browser;
     const viewport = { width, pages: [] }; result.viewports.push(viewport);
     for (const row of review.chapters) {
       const original = new URL(row.url).pathname;
+      if(held(original)){await checkHeld(page,base,original);viewport.pages.push({slug:row.slug,held404:true});continue;}
       const destination = await openChapter(page, base, original);
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.locator('h1').count(), 1);

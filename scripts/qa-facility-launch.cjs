@@ -2,6 +2,7 @@ const { openFacilityToc } = require('./facility-toc-qa.cjs');
 const {chromium} = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { held, checkHeld } = require('./current-chapter-holds.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const preview = process.env.QA_FACILITY_PREVIEW === '1';
 const mode = preview ? 'private-preview' : 'publication';
@@ -29,7 +30,7 @@ const bodyThumbnailRemovals = require('../docs/audits/2026-11-24-facility-body-t
 const imageCounts = {'what-is-facility-management':4, 'first-job':4, 'employment-types':5, 'shifts-and-pay':5, 'public-sector-comparison':5, 'electric-unlimited':1, 'electric-license-appointment-comparison':1};
 for(const [file,row] of Object.entries(bulkImages.source)) {const slug=file.split('/').at(-1).replace('.md','');if(slug in imageCounts)imageCounts[slug]=row.images;}
 const articleCategory = id => id === 'public-sector-comparison' ? 'jobs' : id === 'electric-unlimited' ? 'intro' : id === 'electric-license-appointment-comparison' ? 'qualifications' : 'career';
-const pages = ['/facility-management/', ...['intro','career','stories','jobs','practice','qualifications'].map(x=>`/facility-management/${x}/`), ...Object.keys(imageCounts).map(x=>`/facility-management/${articleCategory(x)}/${x}/`), '/certifications/', '/computer-literacy/written/computer-basics/computer-classification/', '/energy-management/', '/energy-management/written/', '/computer-literacy/written/computer-basics/', '/about/'];
+const pages = ['/facility-management/', ...['intro','career','stories','jobs','practice','qualifications'].map(x=>`/facility-management/${x}/`), ...Object.keys(imageCounts).map(x=>`/facility-management/${articleCategory(x)}/${x}/`), '/certifications/', '/computer-literacy/written/computer-basics/ipv4-ipv6-addresses/', '/energy-management/', '/energy-management/written/', '/computer-literacy/written/computer-basics/', '/about/'];
 (async () => {
   const { careerThumbnailRows, communityReleaseArticles } = await import('./read-facility-career-thumbnails.mjs');
   const entryRows = careerThumbnailRows.filter(row => row.category);
@@ -48,6 +49,8 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
       await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
       const page = await context.newPage();
       let facilityHomeGeometry = null;
+      const formerSample='/computer-literacy/written/computer-basics/computer-classification/';
+      if(held(formerSample)) await checkHeld(page,base,formerSample);
       for (const path of new Set([...pages, ...entryRows.map(row => row.route)])) {
         const response = await page.goto(base+path);
         assert.equal(response.status(),200,path);
@@ -406,7 +409,7 @@ const pages = ['/facility-management/', ...['intro','career','stories','jobs','p
           assert(Math.abs(layout.menu.midY - layout.switcher.midY) <= 6, width+' '+path+': menu aligned with switch');
         }
         if (['facility-management','career','first-job'].includes(slug)) await page.screenshot({path:`${output}/${slug}-${width}.png`,fullPage:true});
-        if (path.includes('/computer-classification/')) {
+        if (path.includes('/ipv4-ipv6-addresses/')) {
           const selector = page.locator('summary[aria-label="자격증 선택"]');
           assert.equal(await selector.isVisible(), width >= 768, 'chapter certification menu visibility');
           const chapterMenu = page.locator('summary[aria-label="챕터 목차"]');

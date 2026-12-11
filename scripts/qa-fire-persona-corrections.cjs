@@ -3,6 +3,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const { retired, checkRedirect }=require('./current-chapter-consolidations.cjs');
+const { held, checkHeld } = require('./current-chapter-holds.cjs');
 const audit='docs/audits/2026-10-20-fire-persona-corrections';
 const changes=JSON.parse(fs.readFileSync(audit+'/question-corrections.json','utf8'));
 const output=process.env.QA_OUTPUT_DIR||'qa-results/fire-persona-corrections';
@@ -19,6 +20,7 @@ fs.mkdirSync(output,{recursive:true});
         const slug=md.match(/^slug: "([^"]+)"/m)[1];
         const route='/fire-safety-manager-level2/written/'+path.basename(path.dirname(row.path))+'/'+slug+'/';
         const base=process.env.QA_BASE_URL||'http://127.0.0.1:4321';
+        if(held(route)){ await checkHeld(page,base,route); result.pages.push({chapterId:row.chapterId,width,route,held404:true}); continue; }
         if(retired(route)) await checkRedirect(page,base,route);
         else assert.equal((await page.goto(base+route,{waitUntil:'networkidle'})).status(),200,route);
         // FSM2-048's former standalone wiring section is now integrated with
@@ -74,5 +76,5 @@ fs.mkdirSync(output,{recursive:true});
     fs.writeFileSync(path.join(output,'results.json'),JSON.stringify(result,null,2)+'\n');
     await browser.close();
   }
-  console.log('[Fire persona browser] 56 chapter pages and 334 actual reviewed question displays at 390/1440px PASS');
+  console.log('[Fire persona browser] '+result.pages.filter(p=>!p.held404).length+' published chapter cases, '+result.pages.filter(p=>p.held404).length+' held 404 cases, and 334 actual reviewed question displays at 390/1440px PASS');
 })().catch(error=>{console.error(error);process.exitCode=1;});
