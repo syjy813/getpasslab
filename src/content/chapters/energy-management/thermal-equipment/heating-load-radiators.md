@@ -56,6 +56,12 @@ status: 완료
 
 `단위면적 방열량 = 방열계수 × [(입구온도 + 출구온도) ÷ 2 − 실내온도]`
 
+2010년 3월 37번처럼 기준 온도차가 주어진 문제에서는 해당 온도차에 대한 표준방열량을 이용해 비례 계산함 · 기준 온도차 62℃에서 450kcal/(m²·h), 입구 92℃, 출구 70℃, 실내 18℃이면 평균온수온도는 81℃이고 실제 온도차는 63℃임
+
+`450 × 63 ÷ 62 ≈ 457 kcal/(m²·h)`
+
+이는 수록 기출에서 사용하는 선형 비례 계산이며 실제 방열기 성능의 모든 조건에 그대로 적용하는 식은 아님
+
 <div class="learning-visuals learning-visuals--single learning-visuals--heating-load">
   <figure>
     <figcaption><strong>평균온수온도와 실내온도차</strong><span>2011년 2월 43번: 85℃·65℃·18℃에 주어진 방열계수 7.4 적용</span></figcaption>

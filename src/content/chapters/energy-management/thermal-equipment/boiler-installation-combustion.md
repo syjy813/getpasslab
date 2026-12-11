@@ -69,7 +69,23 @@ status: 완료
 
 <p>고위발열량은 연소 생성 수증기가 응축할 때 회수되는 잠열까지 포함함<br>저위발열량은 그 잠열을 제외함</p>
 
-<p>액체연료의 저위발열량 계산에서는 연료 속 수소가 만든 수분과 원래 포함된 수분을 구분함<br>문제마다 수분 처리와 기준 상수가 다를 수 있으므로 제시식을 우선 사용함</p>
+<p>연료 속 수소가 연소해 생성되는 물과 원래 포함된 수분의 잠열을 고위발열량에서 빼면 저위발열량을 구할 수 있음. 수소 1kg이 완전연소하면 물 9kg이 생성됨</p>
+
+수록 기출에서 물의 잠열 환산값을 600kcal/kg으로 적용하는 경우
+
+$$H_l=H_h-600(9h+w)$$
+
+- $H_h$: 고위발열량(kcal/kg)
+- $H_l$: 저위발열량(kcal/kg)
+- $h$, $w$: 연료 1kg에 포함된 수소·수분의 질량(kg). 13%는 0.13으로 환산
+
+2010년 3월 10번은 고위발열량 9,700kcal/kg, 수소 13%, 수분 0.5%의 중유를 제시함
+
+$$9700-600(9\times0.13+0.005)=8995\ \mathrm{kcal/kg}$$
+
+2011년 2월 15번처럼 연료 전체의 열량을 묻는 경우에는 1kg당 발열량을 먼저 구한 뒤 연료량을 곱함. 고위발열량 9,800kcal/kg, 수소 15%, 수분 1%, 연료 3kg이면 저위발열량은 8,984kcal/kg, 총열량은 26,952kcal임
+
+문제에서 별도의 환산 상수를 제시하면 해당 값을 사용함
 
 ### 액체연료의 온도 특성
 
@@ -79,7 +95,7 @@ status: 완료
 
 ### 우선 암기
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>문제에서 보이는 표현</th><th>정답으로 연결</th></tr><tr><td>공업분석</td><td><strong>수분·휘발분·회분·고정탄소</strong></td></tr><tr><td>원소분석</td><td><strong>탄소·수소·산소·질소·황</strong></td></tr><tr><td>고위발열량</td><td>수증기 <strong>응축잠열 포함</strong></td></tr><tr><td>저위발열량</td><td>수증기 <strong>응축잠열 제외</strong></td></tr><tr><td>인화점</td><td><strong>외부 점화원으로 순간 점화</strong> 가능한 최저 액체온도</td></tr><tr><td>유동점</td><td>규정 조건에서 액체가 <strong>유동 가능한 최저 온도 영역</strong></td></tr><tr><td>수분·회분 증가</td><td><strong>유효발열량 저하 또는 연소·회분 처리 부담 증가</strong></td></tr><tr><td>LNG 주성분</td><td><strong>메탄(CH₄)</strong></td></tr><tr><td>고체연료 일반 주성분</td><td><strong>탄소</strong></td></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>문제에서 보이는 표현</th><th>정답으로 연결</th></tr><tr><td>공업분석</td><td><strong>수분·휘발분·회분·고정탄소</strong></td></tr><tr><td>원소분석</td><td><strong>탄소·수소·산소·질소·황</strong></td></tr><tr><td>고위발열량</td><td>수증기 <strong>응축잠열 포함</strong></td></tr><tr><td>저위발열량</td><td>수증기 <strong>응축잠열 제외</strong></td></tr><tr><td>인화점</td><td><strong>외부 점화원으로 순간 점화</strong> 가능한 최저 액체온도</td></tr><tr><td>착화점</td><td><strong>외부 점화원 없이</strong> 연소를 시작하는 최저 온도</td></tr><tr><td>유동점</td><td>규정 조건에서 액체가 <strong>유동 가능한 최저 온도 영역</strong></td></tr><tr><td>수분·회분 증가</td><td><strong>유효발열량 저하 또는 연소·회분 처리 부담 증가</strong></td></tr><tr><td>LNG 주성분</td><td><strong>메탄(CH₄)</strong></td></tr><tr><td>고체연료 일반 주성분</td><td><strong>탄소</strong></td></tr></tbody></table></div>
 
 ### 추가 확인
 
