@@ -48,5 +48,6 @@
   "src/content/chapters/safety-management/heinrich-domino-theory.md": "9c779415ba92f4bdf0f44d59402f9d02443b54b9",
   "src/content/chapters/safety-management/safety-education-stages.md": "4c0aebbaaa619359891afef52d01b07cf679be97",
   "src/content/chapters/safety-management/zero-accident-movement.md": "e1189a74bd69ae5497ad7bbabd31095a2af6dbe2",
-  "src/layouts/BaseLayout.astro": "7547bcc6c58aedc566ca2d690867321a9d28e220"
+  "src/layouts/BaseLayout.astro": "9762b74542799a1d9320181d45e2ac465f69f459",
+  "src/layouts/ChapterLayout.astro": "33f85d5c37a1305392e13899d06652767a3e49a0"
 }
