@@ -63,8 +63,11 @@ Windows Hello 얼굴 로그인을 사용하는 경우에는 앱의 카메라 접
 4. 브라우저라면 웹사이트 권한까지 확인
 5. Windows Hello 같은 예외 여부 확인
 
-## 학습 예시
+## 같은 사이트에서 브라우저를 바꿨을 때
 
-Windows에서 브라우저의 카메라 접근을 허용했는데 화상회의 사이트가 카메라를 쓰지 못한다면 **해당 웹사이트의 카메라 권한도 확인**
+Windows 11에서 카메라 장치 접근과 데스크톱 앱 접근이 켜진 상태임. 같은 사이트가 원래 쓰던 브라우저에서는 작동하지만 새 브라우저에서는 해당 사이트의 카메라 권한이 차단으로 표시됨. 이 경우 새 브라우저에 저장된 사이트 권한을 확인함. 같은 PC와 사이트를 쓰더라도 두 브라우저의 권한은 따로 설정됨
 
-실제 기출이 아닌 권한 점검 예시
+## 공식 도움말
+
+- [Windows 카메라 앱 권한](https://support.microsoft.com/en-us/windows/privacy/manage-app-permissions-for-a-camera-in-windows)
+- [Windows 마이크 앱 권한](https://support.microsoft.com/en-us/windows/privacy/turn-on-app-permissions-for-your-microphone-in-windows)

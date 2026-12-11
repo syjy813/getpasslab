@@ -46,4 +46,10 @@ status: "완료"
 
 출동 **방해**의 형사처벌과 출동에 **지장을 준 경우**의 과태료를 구별
 
+## 선임 자체와 신고·게시 의무 구별
+
+같은 대상물에서 소방안전관리자를 정해 두지 않은 경우와, 관리자는 선임했으나 기간 안에 신고하지 않은 경우를 비교함. 첫 번째는 선임 의무 위반이고 두 번째는 선임 후 신고 의무 위반임. 보기에서 두 문장에 모두 「소방안전관리자」가 들어가도 행위의 차이를 먼저 잡아야 함
+
+세 번째로 관리자는 신고했으나 관리 현황표를 게시하지 않았다는 조건이 붙으면 다시 게시 의무로 봄. 선임·신고·게시 중 어느 행위를 하지 않았는지를 고정한 뒤 위 표에서 벌금 또는 과태료인지 확인함. 숫자만 먼저 대조하면 비슷한 상한이 붙은 서로 다른 행위를 혼동하기 쉬움
+
 <p class="fire-source-note">적용 기준 · <a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283705&amp;efYd=20260227&amp;efYn=Y&amp;nwJoYnInfo=Y&amp;chrClsCd=010202&amp;ancYnChk=0" target="_blank" rel="noopener">화재예방법</a> · <a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=236977&amp;efYd=20241201&amp;efYn=Y&amp;nwJoYnInfo=Y&amp;chrClsCd=010202&amp;ancYnChk=0" target="_blank" rel="noopener">소방시설법</a> · <a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286459&amp;efYd=20260903&amp;efYn=Y&amp;nwJoYnInfo=Y&amp;chrClsCd=010202&amp;ancYnChk=0" target="_blank" rel="noopener">소방기본법</a> · 2026-10-14 확인</p>
