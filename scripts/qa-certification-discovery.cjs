@@ -8,7 +8,7 @@ const samples=[
  ['industrial-safety','mechanical','boiler-safety-devices'],
  ['energy-management','thermal-equipment','draft-flue-gas'],
  ['computer-literacy','computer-basics','computer-classification'],
- ['fire-safety-manager-level2','fire-safety-practice','pump-test-piping-valves'],
+ ['fire-safety-manager-level2','fire-safety-practice','pump-performance-tests'],
 ];
 const certHome='/certifications/';
 const routes=[certHome,...samples.flatMap(([c,s,ch])=>[`/${c}/`,`/${c}/written/`,`/${c}/written/${s}/`,`/${c}/written/${s}/${ch}/`]),'/industrial-safety/written/safety-management/'];

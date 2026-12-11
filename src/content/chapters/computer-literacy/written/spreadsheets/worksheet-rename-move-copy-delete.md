@@ -8,7 +8,7 @@ subject_id: 2
 group: "Excel 기본 작업"
 tags: ["개념"]
 summary: "통합문서와 시트의 생성, 탭 이동·복사·삭제, 여러 시트 선택과 그룹 해제"
-questions: ["20150627_034", "20151017_035", "20180901_032", "20200704_021"]
+questions: ["20150627_034", "20151017_035", "20180901_032", "20200704_021", "20160305_036", "20150627_028"]
 supportingQuestions: []
 related: []
 order: 158
@@ -73,10 +73,6 @@ status: "완료"
 
 예를 들어 ‘2월(복사본)’을 만들어 보고서용 숫자를 바꿀 때 ‘1월’과 ‘2월’이 그룹으로 선택되어 있으면 다른 달의 같은 셀에도 변경이 반영될 수 있음
 작업 결과를 판단할 때는 원본 보존 여부와 현재 선택된 시트 범위를 함께 확인함
-
-## 파일과 시트의 단축키 연습
-
-파일과 시트의 단축키는 [통합문서와 시트 만들기](/computer-literacy/written/spreadsheets/workbook-worksheet-creation/)에서, 연속·비연속 탭 선택은 [여러 시트 선택과 그룹 해제](/computer-literacy/written/spreadsheets/worksheet-selection-groups/)에서 문항을 확인함
 
 ## 근거와 기준
 

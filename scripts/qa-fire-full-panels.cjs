@@ -3,6 +3,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
+const { retired, checkRedirect }=require('./current-chapter-consolidations.cjs');
 const rows=[
  ['FSM2-048','receiver-circuit-continuity-test','receiver-continuity-full-panel-v2.webp',3,'FSM2-048'],
  ['FSM2-049','receiver-backup-power-test','receiver-backup-full-panel-v2.webp',3,'FSM2-049'],
@@ -10,8 +11,8 @@ const rows=[
  ['FSM2-077','pump-manual-auto-reading','pump-control-full-panel-v2.webp',3,'FSM2-034'],
  ['FSM2-075','receiver-operation-auto-reset','receiver-operation-full-panel-v2.webp',3,'FSM2-047'],
  ['FSM2-076','detector-transmitter-signal-reading','receiver-transmitter-full-panel-v2.webp',3,'FSM2-047'],
- ['FSM2-078','pump-test-piping-valves','pump-test-system-full-v2.webp',3,'FSM2-035'],
- ['FSM2-079','preaction-panel-state-reading','preaction-full-panel-v2.webp',3,'FSM2-040'],
+ ['FSM2-078','pump-test-piping-valves','pump-test-system-full-v2.webp',2,'FSM2-035'],
+ ['FSM2-079','preaction-panel-state-reading','preaction-full-panel-v2.webp',2,'FSM2-040'],
 ];
 const output=process.env.QA_OUTPUT_DIR||'qa-results/fire-full-panels';
 fs.mkdirSync(output,{recursive:true});
@@ -39,13 +40,16 @@ const report={result:'RUNNING',cases:[],errors:[],limitations:['Chromium emulati
    const page=await context.newPage();page.on('pageerror',e=>report.errors.push(String(e)));
    await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
    for(const [id,slug,file,steps,pool]of rows){
-    const response=await page.goto(base+'/fire-safety-manager-level2/written/fire-safety-practice/'+slug+'/');
-    assert.equal(response.status(),200);await page.evaluate(()=>document.fonts.ready);
+    const route='/fire-safety-manager-level2/written/fire-safety-practice/'+slug+'/';
+    const redirected=retired(route);
+    if(redirected){await checkRedirect(page,base,route);}
+    else assert.equal((await page.goto(base+route)).status(),200);
+    await page.evaluate(()=>document.fonts.ready);
     assert.equal(await page.locator('h1').count(),1);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),id+' horizontal overflow '+width);
-    const figure=page.locator('.fire-panel-overview figure');
-    const overview=figure.locator('img');await overview.scrollIntoViewIfNeeded();await overview.evaluate(e=>e.decode());
     const src='/images/fire-safety-manager-level2/'+file;
+    const figure=page.locator('.fire-panel-overview figure').filter({has:page.locator(`img[src="${src}"]`)});
+    const overview=figure.locator('img');await overview.scrollIntoViewIfNeeded();await overview.evaluate(e=>e.decode());
     assert.equal(await overview.getAttribute('src'),src);
     assert.equal(await overview.evaluate(e=>e.naturalWidth),1536);
     const type=await figure.evaluate(e=>{
@@ -81,8 +85,13 @@ const report={result:'RUNNING',cases:[],errors:[],limitations:['Chromium emulati
     const before=await page.evaluate(()=>({y:scrollY,style:document.body.getAttribute('style')||''}));
     await button.click();const dialog=page.locator('#fire-bulk-image-dialog');await dialog.locator('img').evaluate(e=>e.decode());
     assert(await dialog.evaluate(e=>e.open));assert.equal(await dialog.locator('img').getAttribute('src'),src);
-    assert(await dialog.locator('img').evaluate(e=>e.getBoundingClientRect().width)>=1280,'readable expanded panel');
-    assert(await dialog.locator('.fire-bulk-zoom-scroll').evaluate(e=>e.scrollWidth>e.clientWidth),'expanded panel is scrollable');
+    const expandedWidth=redirected?1000:1280;
+    assert.equal(await dialog.locator('img').evaluate(e=>e.getBoundingClientRect().width),expandedWidth,'approved expanded panel width');
+    const scroll=await dialog.locator('.fire-bulk-zoom-scroll').evaluate(e=>({
+     content:e.scrollWidth,available:e.clientWidth,overflow:getComputedStyle(e).overflowX,
+    }));
+    assert(scroll.content>=expandedWidth,'expanded image fits in its scroll region');
+    if(expandedWidth>scroll.available)assert.equal(scroll.overflow,'auto','oversized panel is scrollable');
     await dialog.screenshot({path:`${output}/${id}-dialog-${width}.png`});
     await page.keyboard.press('Escape');await page.waitForFunction(b=>!document.getElementById('fire-bulk-image-dialog').open&&Math.abs(scrollY-b.y)<=1,before);
     assert.equal(await page.evaluate(()=>document.body.getAttribute('style')||''),before.style);

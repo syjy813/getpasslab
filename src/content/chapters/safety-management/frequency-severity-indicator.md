@@ -8,7 +8,7 @@ summary: 도수율과 강도율의 기하평균
 questions: [20210307_020]
 order: 6
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

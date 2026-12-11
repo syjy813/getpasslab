@@ -8,7 +8,7 @@ summary: "설비: 입공건조 / 운전: 원중공수저공"
 questions: [20210307_026, 20180304_023]
 order: 3
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

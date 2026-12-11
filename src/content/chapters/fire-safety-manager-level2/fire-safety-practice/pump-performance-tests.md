@@ -9,7 +9,7 @@ group: "소방시설 점검"
 tags: ["계산"]
 summary: "성능시험의 밸브 상태, 체절·정격·최대유량에서의 압력 판정과 복구 상태"
 questions: []
-related: ["pump-test-piping-valves", "pump-manual-auto-reading"]
+related: ["pump-manual-auto-reading", "pump-control-panels-states"]
 order: 51
 priority: "출시 필수"
 status: "완료"
@@ -90,10 +90,6 @@ status: "완료"
 체절의 유량 0은 펌프가 운전 중인 시험점임
 운전 불능 상태라면 동력제어반 전원, 운전 선택 위치, 실제 기동회로를 확인하고 체절시험 합격으로 판정하지 않음
 실제 시험이나 복구에서 그림의 밸브 번호를 다른 설비에 그대로 적용할 수 없으므로 문제의 계통도, 제조사 절차와 설비별 제어 조건을 따름
-
-## 성능시험 배관 판독 연습
-
-설비측 밸브와 시험배관 밸브의 상태를 구분하는 문제는 [성능시험 배관과 밸브 개폐 판독](/fire-safety-manager-level2/written/fire-safety-practice/pump-test-piping-valves/)에서 확인함
 
 ## 근거와 기준
 

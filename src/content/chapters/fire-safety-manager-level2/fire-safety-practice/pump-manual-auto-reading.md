@@ -10,7 +10,7 @@ tags: ["절차"]
 summary: "전체 제어반의 ① 연동, ② 주펌프 수동·정지, ③ 충압펌프 자동·정지를 읽고 자동기동 가능 상태를 구분함"
 questions: []
 practiceChapter: "pump-control-panels-states"
-related: ["pump-control-panels-states", "pump-test-piping-valves", "fire-pumps-piping-components"]
+related: ["pump-control-panels-states", "pump-performance-tests", "fire-pumps-piping-components"]
 order: 50.1
 priority: "1차"
 status: "완료"

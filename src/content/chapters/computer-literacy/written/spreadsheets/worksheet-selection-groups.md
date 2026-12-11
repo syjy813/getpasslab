@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20150627_034", "note": "시트의 전체 선택·�
 related: []
 order: 157
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 여러 시트 선택은 **연속이면 Shift, 떨어져 있으면 Ctrl**, 여러 시트를 선택하면 그룹 상태가 되어 제목 표시줄에 `[그룹]`이 표시될 수 있음

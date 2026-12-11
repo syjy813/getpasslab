@@ -8,7 +8,7 @@ summary: 100만 근로시간당 발생한 재해 건수
 questions: [20190804_006]
 order: 1
 priority: 1차
-status: 완료
+status: "통합"
 ---
 ## 핵심 개념
 

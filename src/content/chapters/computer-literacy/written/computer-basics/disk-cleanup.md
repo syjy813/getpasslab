@@ -13,7 +13,7 @@ supportingQuestions: [{"id": "20180901_004", "note": "휴지통 비우기는 RAM
 related: []
 order: 65
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 ## 기출의 대표 정리 대상

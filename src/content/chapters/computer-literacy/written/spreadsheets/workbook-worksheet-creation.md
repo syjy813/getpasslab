@@ -13,7 +13,7 @@ supportingQuestions: []
 related: []
 order: 156
 priority: "1차"
-status: "완료"
+status: "통합"
 ---
 
 Excel에서 **통합문서와 워크시트는 다른 대상**이므로 새 파일을 만드는 단축키와 현재 파일에 새 시트를 추가하는 단축키를 구별함
