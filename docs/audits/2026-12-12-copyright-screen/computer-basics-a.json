@@ -1,0 +1,155 @@
+{
+  "base": "58a25278",
+  "method": "Source status, image/link references, explicit provenance keywords; not external similarity or rendered-page verification.",
+  "rows": [
+    {
+      "slug": "ai-machine-learning-deep-learning",
+      "status": "완료",
+      "blob": "04fe4729f6b8b4079c4df6fdb8467eb7f19d3ffd",
+      "images": [],
+      "flags": [
+        "<ol><li>핵심 수치·날짜·인용의 원자료 확인</li><li>질문의 조건과 단위 재확인</li><li>최신 정보가 필요한 내용은 최신 공식 자료 확인</li><li>중요한 의사결정은 해당 분야 전문가의 검토 추가</li></ol>",
+        "<ul><li>자연스러운 문장 = 검증 완료 아님</li><li>출처 링크 존재 = 그 출처가 실제 주장을 뒷받침한다는 뜻은 아님</li><li>AI 결과 = 최종 책임을 AI에 넘길 수 있다는 뜻이 아님</li></ul>"
+      ]
+    },
+    {
+      "slug": "bluetooth-pairing",
+      "status": "완료",
+      "blob": "40d7a2d9613b92443c1f3e785facccf8d7dc8919",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "boot-failure-causes",
+      "status": "완료",
+      "blob": "331f111bd8e32d03f6d2953e105916c139930524",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "camera-microphone-permissions",
+      "status": "완료",
+      "blob": "c1a8fa94f18657696f61b3fe5996fc7b93513375",
+      "images": [],
+      "flags": [
+        "- [Windows 카메라 앱 권한](https://support.microsoft.com/en-us/windows/privacy/manage-app-permissions-for-a-camera-in-windows)",
+        "- [Windows 마이크 앱 권한](https://support.microsoft.com/en-us/windows/privacy/turn-on-app-permissions-for-your-microphone-in-windows)"
+      ]
+    },
+    {
+      "slug": "cpu-operations-control",
+      "status": "완료",
+      "blob": "5435645ffa6d93981a77b566f58812495107632f",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "display-settings",
+      "status": "완료",
+      "blob": "a209b8bcc644af2f43e8b4f45c32a2e1ab021fe0",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "domain-name-hierarchy",
+      "status": "완료",
+      "blob": "9b5ff0861d47e09a291975bd225f17ecbced4d3e",
+      "images": [],
+      "flags": [
+        "<p>과거 교재식 표현으로 왼쪽에서 오른쪽을 읽으면 <strong>호스트 → 기관 이름 → 기관 종류 → 국가</strong> 방향이 됨</p>",
+        "<p><code>https://example.com:443/docs/page.html</code></p>",
+        "<p>예시 주소 https://example.org/study에서 https는 스킴, example.org는 호스트에 해당하고 /study는 경로임. DNS는 경로에 적힌 문서를 가져오는 기능보다 이름을 어떻게 해석하는지에 관한 단서임. 웹 전송 규약을 고르는 문제라면 도메인을 분류하거나 호스트를 조회하는 단계와 따로 판단함.</p>"
+      ]
+    },
+    {
+      "slug": "drive-optimization",
+      "status": "완료",
+      "blob": "2b6149f7f9d1e8ff8ad1bbd0d76ad3bf27db6df4",
+      "images": [],
+      "flags": [
+        "동기화된 클라우드 파일을 온라인 전용으로 바꾸면 기기에 저장된 사본의 공간을 비울 수 있고 계정에 있는 클라우드 원본은 남음",
+        "파일을 휴지통에서 영구 삭제하는 선택지와 온라인 전용으로 전환하는 선택지는 보존되는 원본이 서로 다름",
+        "- [Microsoft Storage Sense](https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense)",
+        "- [Microsoft Learn chkdsk](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk)",
+        "- [Microsoft Windows 드라이브 최적화](https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/defragment-optimize-your-data-drives-in-windows)"
+      ]
+    },
+    {
+      "slug": "file-explorer-hierarchy",
+      "status": "완료",
+      "blob": "a84d2a2eb335cfd37a022e5a6927ac5e7e037e0f",
+      "images": [],
+      "flags": [
+        "## 라이브러리와 원본 경로",
+        "<p>두 과목의 문서가 서로 다른 폴더에 있을 때 한 과목 폴더의 위치를 확인하려면 상위 폴더와 경로를 따라감. 파일 이름 일부만 알고 있다면 그 이름과 검색 위치를 입력함. 두 폴더에 있는 문서를 한 화면에서 계속 보려면 라이브러리에 두 위치를 추가할 수 있음. 라이브러리를 열었을 때 문서가 한 목록에 보이더라도 두 원본의 실제 폴더가 하나로 합쳐졌는지는 경로를 다시 확인함</p>"
+      ]
+    },
+    {
+      "slug": "file-folder-properties",
+      "status": "완료",
+      "blob": "e517456ef476e49af6296f3de69bc74c095a96e3",
+      "images": [],
+      "flags": [
+        "<p>파일이 표시되는 방법과 파일 자체의 이름·형식·원본 상태를 분리해 판단함.</p>",
+        "### 하나의 원본에 여러 바로 가기 가능",
+        "<p>하나의 원본 파일에 대해 바로 가기는 여러 위치에 여러 개 만들 수 있음</p>",
+        "<p>따라서 <code>하나의 원본 파일에는 바로 가기 하나만 만들 수 있다</code>는 설명은 틀림</p>",
+        "### 바로 가기를 실행하면 원본 실행",
+        "<p>바로 가기는 원본 경로를 기억하고 있으므로 정상적인 연결 상태라면 바로 가기를 실행할 때 연결된 원본을 열거나 실행함</p>",
+        "### 바로 가기 삭제와 원본 삭제는 다름",
+        "<p>바로 가기 아이콘을 삭제해도 <strong>원본 파일·프로그램 자체가 삭제되는 것은 아님</strong></p>",
+        "<p>반대로 원본 파일을 삭제하면 바로 가기가 남아 있어도 정상적으로 원본을 실행할 수 없음</p>",
+        "<ul><li><strong>바로 가기 삭제:</strong> 원본은 남음</li><li><strong>원본 삭제:</strong> 바로 가기가 남아도 원본을 실행할 수 없음</li></ul>",
+        "<p>확장자가 숨겨진 파일에서 표시 옵션을 바꾸면 보이는 이름은 달라질 수 있지만 저장 형식은 그대로임. 같은 파일을 다른 프로그램에서 열고 싶다면 기본 앱이나 연결 설정을 살펴봄. 원본이 있는 폴더로 들어가기 위한 바로 가기를 삭제하는 조작과 원본 파일을 직접 삭제하는 조작도 구분함.</p>"
+      ]
+    },
+    {
+      "slug": "ipv4-ipv6-addresses",
+      "status": "완료",
+      "blob": "7b14cacf3db2b4daa19a1f59f1e8a3e680680e2e",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "malware-prevention",
+      "status": "완료",
+      "blob": "db3d2eb4ca57fc717c2189275293f4e0e19ac324",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "multimedia-integration",
+      "status": "완료",
+      "blob": "35914940fb79520295367b47d1913b886a686554",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "network-device-roles",
+      "status": "완료",
+      "blob": "736a3b051d9bdf34ad47b4d8c612511794da31bb",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "network-scope-types",
+      "status": "완료",
+      "blob": "398230be0985a76879d85298ee6ab9c921fc29b0",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "pc-maintenance-backup",
+      "status": "완료",
+      "blob": "654cad8216f1bc88d6922dbd116fcecd0521d10a",
+      "images": [],
+      "flags": [
+        "<p>PC 예방 관리는 <strong>안정적인 설치 환경·전원을 끈 상태의 하드웨어 작업·청소·정기 백업</strong>이 기본이며, 백업은 원본과 같은 장애에 함께 사라질 위치에 두지 않는 것이 핵심임</p>",
+        "### 백업은 원본과 분리",
+        "<p>자주 사용하는 저장장치에 원본과 백업 사본을 함께 두면 다음 상황에서 둘 다 피해를 입을 수 있음</p>",
+        "<p>따라서 <strong>백업은 원본과 독립된 위치</strong>에 두는 원칙이 중요함</p>",
+        "<p>드라이버 설치 후 시작 문제가 생겼다면 어떤 변경을 되돌릴지 확인함. 실수로 삭제한 개인 사진을 찾는 상황은 파일 사본이 남아 있는지를 먼저 보는 문제임. 같은 장애 사례라도 복원 시점과 백업 위치를 구분하며, 원본과 같은 장애의 영향을 받을 장소에 사본을 둘 때의 한계도 따로 판단함.</p>"
+      ]
+    }
+  ]
+}
