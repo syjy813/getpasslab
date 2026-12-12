@@ -12,7 +12,7 @@ for(const width of [320,390,768,1440]){
  assert.equal(await page.locator('.facility-body img').count(),0,'body cover removed');
  const state=await page.evaluate(()=>{return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,summary:document.querySelectorAll('.facility-summary li').length,sources:document.querySelectorAll('.facility-sources').length,tableWidths:[...document.querySelectorAll('.facility-body table')].map(t=>t.getBoundingClientRect().width),related:[...document.querySelectorAll('.facility-section .facility-card')].map(a=>a.getAttribute('href'))};});
  assert.equal(state.h1,1);assert.equal(state.summary,3);assert.equal(state.sources,0);assert(state.scrollWidth<=width+1,'no page overflow');
- assert.equal(await page.locator('.facility-body a[href^="https://cafe.naver.com/"]').count(),2);
+ assert.equal(await page.locator('.facility-body a[href^="https://cafe.naver.com/"]').count(),0,'personal anecdote links removed by copyright review');
  await page.screenshot({path:`${out}/article-${width}.png`,fullPage:true});
  const toc = await openFacilityToc(page);
  const target = await toc.locator('a').first().getAttribute('href');
