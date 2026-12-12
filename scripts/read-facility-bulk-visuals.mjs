@@ -1,4 +1,4 @@
-import { beforeBodyThumbnailRemoval } from './read-facility-body-thumbnails.mjs';
+import { beforeBodyThumbnailEditorialEdits, beforeBodyThumbnailRemoval } from './read-facility-body-thumbnails.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -53,7 +53,7 @@ const withoutImages=s=>s.replace(/<figure><img[^>]*><\/figure>|!\[[^\]]*\]\([^)]
 export function assertBulkVisuals(){
  for(const [file,row] of Object.entries(bulkVisuals.source)){
   const current=fs.readFileSync(file),before=beforeBulkVisuals(file,current);
-  assert.equal(withoutImages(removeApprovedEditorialCorrections(file,current).toString()),withoutImages(before.toString()),file+': exact original prose/frontmatter/links except approved editorial correction');
+  assert.equal(withoutImages(removeApprovedEditorialCorrections(file,beforeBodyThumbnailEditorialEdits(file,current)).toString()),withoutImages(before.toString()),file+': exact original prose/frontmatter/links except approved editorial correction');
  }
  for(const [file,hash] of Object.entries(bulkVisuals.dependencies))assert.equal(sha(fs.readFileSync(file)),hash,file+': reviewed renderer dependency');
  const paths=new Set();for(const row of bulkVisuals.images){

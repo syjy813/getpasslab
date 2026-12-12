@@ -122,8 +122,6 @@ const learningReleaseBlobs = {
   "src/content/chapters/energy-management/thermal-equipment/boiler-water-treatment.md": "edfb912f26e95144bfc65689f394672bd9341842",
   "src/content/chapters/ergonomics/illuminance-luminance-reflectance.md": "10bf101580b558a3476f605d9d7325d480796471",
   "src/content/chapters/safety-management/safety-education-hours.md": "b1ebf2b339f7484391a210842d57c0babb5633ca",
-  "src/layouts/BaseLayout.astro": "5f12a6c2c05d35d263e16ab5c7ff904721cb4ce0",
-  "src/layouts/ChapterLayout.astro": "3dcf7d5d9bef97e961aea49009917a7584c4c970", // 2026-12-09: reading share
   "src/pages/[cert]/[exam]/[subject]/[slug].astro": "4a1ec3a95454d1706d16441911a8d47aa40df77e",
   "src/pages/[cert]/[exam]/[subject]/index.astro": "23284f91dbf86a134932176fae603bc1c64ef01d",
   "src/pages/[cert]/[exam]/index.astro": "f65d7e97fd58d95e4b01d6802c6533e3aa2d76ed",
@@ -137,6 +135,16 @@ const learningReleaseBlobs = {
   "src/config/publicFeatures.ts": "48ff652f24263a36d9aa8b82ec5deda01801f500",
   ...JSON.parse(fs.readFileSync('docs/audits/2026-12-11-chapter-consolidations/source-blobs.json', 'utf8')),
   ...JSON.parse(fs.readFileSync('docs/audits/2026-12-11-chapter-expansion/source-blobs.json', 'utf8')),
+  // 2026-12-12 public chapter corrections and bundled KaTeX styles.
+  "src/content/chapters/construction/excavation-slope-standard.md": "6e392473a8f1ebae9c555bb488c75f5ec7e5a10f",
+  "src/content/chapters/construction/safety-management-cost.md": "f7fc67a4e7457537b682cd18f1a618e63d95e4dd",
+  "src/content/chapters/ergonomics/fta-procedure.md": "9b992dd78b330f9cf762f3755048c3a48999d4db",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/self-inspection-types-schedule.md": "5d74c5f780af73c90b8437b3496eb72cbc75c7ce",
+  "src/content/chapters/safety-management/heinrich-domino-theory.md": "9c779415ba92f4bdf0f44d59402f9d02443b54b9",
+  "src/content/chapters/safety-management/risk-reduction-priority.md": "8c59d516e4c3f44dff4f3777dca6ac8ad3c56218",
+  "src/content/chapters/safety-management/safety-education-hours.md": "c5657ff7278252ff200e14af34a509527aa5206f",
+  "src/layouts/BaseLayout.astro": "9762b74542799a1d9320181d45e2ac465f69f459",
+  "src/layouts/ChapterLayout.astro": "33f85d5c37a1305392e13899d06652767a3e49a0",
   ...(fs.existsSync(holdFile) ? {
     'src/content.config.ts':'020740341c58b28b7b9639a1b39d4de850a2a094',
     'src/pages/[cert]/[exam]/[subject]/[slug].astro':'a7a668f2197a35f819aaf4b380693c77da9b2adf',

@@ -4,7 +4,7 @@ description: 2026년 캠코FMC 하반기 현장직 채용공고를 바탕으로 
 category: jobs
 status: published
 publishedAt: '2026-11-05'
-updatedAt: '2026-11-19'
+updatedAt: '2026-12-12'
 reviewedAt: '2026-11-05'
 featured: false
 summary:
@@ -21,6 +21,9 @@ sources:
 - title: 캠코FMC 2027년 상반기 일반직 및 현장직 채용 공고
   url: https://www.kamcofmc.co.kr/bbs/board.php?bo_table=s4_3&wr_id=252
   note: 2026-11-10 게시 · 2026-11-19 확인; 아래 2026년 8월 사례와 별도 회차
+- title: 캠코FMC 2027년 상반기 현장직 채용(공통) 접수 페이지
+  url: https://recruit.incruit.com/kamcofmc/job/2611060013
+  note: 2026-11-24 18:00 접수 마감 · 2026-12-12 확인
 related:
 - first-job
 - shifts-and-pay
@@ -48,7 +51,7 @@ legalReview: false
 
 *위 금액은 [2026년 8월 5일 ‘하반기 현장직 2차’ 모집공고](https://www.kamcofmc.co.kr/bbs/board.php?bo_table=s4_3&wr_id=248)에 제시된 세전 월 급여 수준으로, 당시 채용 사례다. 이 공고의 접수는 2026년 8월 19일 종료됐다.*
 
-**최신 공고 안내(2026년 11월 19일 확인):** 캠코FMC는 [2027년 상반기 일반직 및 현장직 채용 공고](https://www.kamcofmc.co.kr/bbs/board.php?bo_table=s4_3&wr_id=252)를 별도로 게시했다. 아래의 직급·급여·사업소 사례는 **2026년 8월 종료된 공고 기준**이므로, 신규 공고에 그대로 적용하지 말고 공식 모집표를 확인해야 한다.
+**2027년 상반기 채용 공고(2026년 12월 12일 확인)** — 캠코FMC가 게시한 [2027년 상반기 일반직 및 현장직 채용 공고](https://www.kamcofmc.co.kr/bbs/board.php?bo_table=s4_3&wr_id=252) 가운데 [현장직 공통 모집](https://recruit.incruit.com/kamcofmc/job/2611060013)은 **2026년 11월 24일 오후 6시**에 접수가 마감됐다. 아래 직급·급여·사업소 사례는 **2026년 8월에 마감된 하반기 현장직 2차 공고**를 기준으로 정리했다.
 
 ## 캠코FMC 시설직, 같은 회사인데 무슨 일이 다를까?
 

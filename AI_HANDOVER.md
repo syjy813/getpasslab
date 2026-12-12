@@ -2,7 +2,14 @@
 
 실행 지침은 [AGENTS.md](AGENTS.md). 과거 작업은 Git·PR·[audits](docs/audits/), 이전 인계는 [레거시 문서](docs/archives/AI_HANDOVER.legacy-2026-11-08.md)를 참조한다.
 
-## 현재 상태 — 브랜드 검색 최적화
+## 현재 작업 — 공개 콘텐츠 품질 개선
+
+- **2026-12-12 KST · 기준 `main@82a2a8c5` · `fix/public-content-audit-20261212`.** 공개 챕터 136편과 시설관리 매거진 49편을 다룬 검수 보고서의 수정 9건을 별도 작업 브랜치에 반영했다.
+- 챕터 7편의 위험성평가·소방시설 자체점검·안전보건교육·산업안전보건관리비 기준과 FTA 식·도미노 단계표·굴착 기울기 표를 보완했다. 캠코FMC 글은 현장직 공통 모집의 접수 마감 시각을 표시한다. 챕터 수식의 CSS와 폰트는 사이트에서 직접 제공한다.
+- Production 설정 빌드, 공개 학습·본문·SEO 검사, 시설 발행·분류·기존 릴리스 검사 통과. 공개 185편을 320·390·1440px에서 외부 요청을 차단하고 확인했다. 총 555건에서 화면 넘침·이미지 누락·수식 렌더링 오류 0건. 변경된 9건의 HTML과 185편의 canonical·robots·title을 기준 빌드와 대조했다.
+- 배포는 사용자 승인 후 진행한다. 2026-12-17 시행 예정인 기계설비법 개정은 시행 이후 관련 매거진 글에서 재확인한다.
+
+## 최근 완료 — 브랜드 검색 최적화
 
 - **기준 2026-12-04 22:37 KST · `main@71c8c5f3`.** [PR #335](https://github.com/syjy813/getpasslab/pull/335)의 HEAD `75969de7`에서 CI 8개 모두 통과. 당시 최신 main `346434b9`의 조회수 데이터 갱신을 포함한 GitHub 테스트 병합 tree와 squash 병합 tree `aedc40fb4fa168099fe2f90d15be14f93651abcf`가 동일하다. [SEO CI](https://github.com/syjy813/getpasslab/actions/runs/47343050374) 및 [광고 QA](https://github.com/syjy813/getpasslab/actions/runs/47343050426) 통과. [Pages 47344659365](https://github.com/syjy813/getpasslab/actions/runs/47344659365) build/deploy 성공.
 - **Production 검증 완료.** `/`, `/about/`, `/facility-management/`, `/certifications/` 모두 HTTP 200. 홈 title은 `겟패랩(GetPassLab) | 자격증·시설관리 정보 플랫폼`. 홈·소개 description에 세 브랜드 표기, 소개 본문과 공통 푸터에 한글명, WebSite JSON-LD에 `alternateName: ["겟패랩","겟패스랩"]` 반영. 각 canonical·robots·OG·네이버 확인 메타·로고·파비콘 확인. 사이트맵 색인과 하위 XML에 네 URL이 모두 있으며 실제 URL 수는 610개다. robots.txt는 Googlebot·Yeti의 네 URL 수집을 허용한다.
