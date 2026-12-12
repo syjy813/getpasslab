@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { assertPublicCopyrightEdits } from './read-public-copyright-edits.mjs';
 
 const readPage = route => readFileSync(join('dist', route, 'index.html'), 'utf8');
 const chapterConsolidations = JSON.parse(readFileSync('src/config/chapterConsolidations.json', 'utf8'));
@@ -40,6 +41,8 @@ if (process.argv.includes('--production')) {
   console.log('[Public learning release] Production pause and learning pages verified.');
   process.exit(0);
 }
+
+assertPublicCopyrightEdits();
 
 for (const [slug, fallback] of Object.entries(retiredLogoThumbnails)) {
   assert(!existsSync(join('dist', 'images', 'facility-career', 'list-thumbnails', `${slug}.webp`)), `${slug}: retired branded thumbnail published`);
@@ -113,8 +116,8 @@ for (const route of heldRoutes) {
 }
 for (const file of readdirSync('dist', { recursive: true }).filter(file => file.endsWith('.html'))) {
   const html = readFileSync(join('dist', file), 'utf8');
-  for (const [,href] of html.matchAll(/<a\\b[^>]*\\bhref=["']([^"']+)["']/gi)) {
-    const url = new URL(href, siteUrl + '/' + file.replace(/index\\.html$/, ''));
+  for (const [,href] of html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)) {
+    const url = new URL(href, siteUrl + '/' + file.replace(/index\.html$/, ''));
     if (url.origin !== siteUrl) continue;
     const route = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
     assert(!heldRoutes.has(route), `${file}: link to held chapter ${route}`);
