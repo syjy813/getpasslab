@@ -1,6 +1,6 @@
 ---
 title: '[사수골대 ep.3-2 희망편] 골프장 시설관리: 시설팀의 일이 분명한 골프장을 찾습니다'
-description: 골프장에는 장기근속하며 업무를 긍정적으로 평가한 사례도 있습니다. 운영사 채용에서는 건물 설비 업무와 코스관리를 구분한 사례, 숙식과 동계 휴장 조건을 제시한 사례를 확인할 수 있습니다.
+description: 운영사 채용에서는 건물 설비 업무와 코스관리를 구분한 사례, 숙식과 동계 휴장 조건을 제시한 사례를 확인할 수 있습니다.
 category: career
 navigationCategory: stories
 status: published
@@ -9,29 +9,14 @@ updatedAt: '2026-11-18'
 reviewedAt: '2026-11-18'
 featured: false
 summary:
-- 골프장에는 장기근속하며 업무를 긍정적으로 평가한 사례도 있습니다. 운영사 채용에서는 건물 설비 업무와 코스관리를 구분한 사례, 숙식과 동계 휴장 조건을 제시한 사례를 확인할 수 있습니다. 실제 업무 분장과 교육·정비 지원, 근무와 생활 조건이 자신에게 맞는지 비교해야 합니다.
+- 운영사 채용에서는 건물 설비 업무와 코스관리를 구분한 사례, 숙식과 동계 휴장 조건을 제시한 사례를 확인할 수 있습니다. 실제 업무 분장과 교육·정비 지원, 근무와 생활 조건이 자신에게 맞는지 비교해야 합니다.
 sources:
-- title: G05 · 골프장 뉴비인데 예초기 마스터 될 지경
-  url: https://gall.dcinside.com/board/view/?id=siseol&no=560366
-  note: 2026-05-18 게시. 2026-11-18 본문 재확인. 면접 설명과 예초 지원 빈도 증가에 대한 본인 진술만 채택. 댓글·비위 추측은 사용하지 않음.
 - title: GJ02 · 동촌골프클럽 시설관리직 신입/경력 채용
   url: https://www.kgba.or.kr/bbs/board.php?bo_table=06sub01&sca=%EC%B6%A9%EC%B2%AD%EC%A7%80%EC%97%AD&wr_id=1469
   note: 2026-04-16 공고. 2026-11-18 검색 결과 및 동일 게시글의 지역 매개변수 포함 URL로 본문 재확인. 전기·기계·냉난방·영선·그늘집·소방 보조, 숙식·스케줄 근무 표기 확인. 본문에 현재 구인 중이라고 쓰지 않음.
 - title: GJ03 · 아난티중앙골프클럽 직원 채용(아이언맨, 코스관리)
   url: https://kgba.or.kr/bbs/board.php?bo_table=06sub01&wr_id=2181
   note: 2026-07-08 게시, 2026-11-13 조사 결과 재사용. 이번 직접 열람 실패 및 보완검색 미확보. 동계휴장 일수·임금 산식은 본문에서 생략하고 공고상 조건과 실제 적용을 구분.
-- title: G01 · 골프장 시설관리 근무 한달간 후기,리뷰
-  url: https://gall.dcinside.com/board/view/?id=siseol&no=103238
-  note: 2023-01-03 게시. 기존 조사 재사용, 이번 재열람 미수행.
-- title: G04 · 장기근속자의 업무 부담 평가 글
-  url: https://gall.dcinside.com/board/view/?id=siseol&no=509304
-  note: 2026-02-14 게시. 기존 조사 재사용. 취업시장·지원자 수에 관한 일반화는 채택하지 않음.
-- title: N06 · 골프장 시설관리
-  url: https://cafe.naver.com/114er/190154
-  note: 2026-11-13 본문·표시 댓글 9개 조사 기록 재사용. 본문의 지원자와 재직자 댓글 작성자, 타인의 의견을 구분.
-- title: N07 · 골프장 시설관리 하시는 분들에 여쭙습니다.
-  url: https://cafe.naver.com/114er/210141
-  note: 2026-11-13 업무 관련 댓글 조사 기록 재사용. 전체 표시 댓글 36개를 모두 정독·검증했다고 확대하지 않음.
 related:
 - sasugoldae-golf-course-despair
 - sasugoldae

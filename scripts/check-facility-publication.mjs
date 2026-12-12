@@ -173,7 +173,7 @@ const communityOutputAdditions = communityReleaseArticles.map(({route}) => `dist
 const cavitationOutput='dist/images/energy-management/boiler-feed-pump-cavitation-v2.webp';
 const cavitationOutputAdditions=fs.existsSync('public/images/energy-management/boiler-feed-pump-cavitation-v2.webp')?[cavitationOutput]:[];
 for(const file of cavitationOutputAdditions)assert.equal(hash(fs.readFileSync(file)), '9927a6bcebd898245b8589d6287b79f4812b28cef94e9a747891bd23b906b54c', 'exact reviewed cavitation output');
-const licenseOutputAdditions = ['public/fonts/Pretendard-LICENSE.txt','public/licenses/KaTeX-LICENSE.txt'].map(file => {
+const licenseOutputAdditions = ['public/fonts/Pretendard-LICENSE.txt','public/licenses/KaTeX-LICENSE.txt','public/licenses/KaTeX-fonts-OFL.txt'].map(file => {
  const output=file.replace(/^public\//,'dist/');
  assert.deepEqual(fs.readFileSync(output),fs.readFileSync(file),file+': exact distributed notice');
  return output;

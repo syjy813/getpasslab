@@ -274,6 +274,7 @@ if (fs.existsSync(readingShare)) {
   assert.equal(hash(fs.readFileSync(readingShare)), '7624861a6d93b2ae525cd4c29b11c70c4d751e890a14cc56bd03d98c3a341cc4', 'reviewed reading share component');
 }
 const rightsReviewAdditions = {
+  'public/licenses/KaTeX-fonts-OFL.txt': 'fc32e7cf29f42a2d1b3cf45f2cdadacf874c3c06',
  'public/fonts/Pretendard-LICENSE.txt':'c0592ca0072da4537bdc064eb935d88e9bb4361d',
  'public/licenses/KaTeX-LICENSE.txt':'37c6433e3bedca7a97e08fe35d98582a5f7bac0c',
  'src/config/retiredFacilityLogoThumbnails.json':'b2fc9dccc4b2b944d4392996e927e5b4a08a755a',
@@ -344,9 +345,17 @@ const martCovers="  'hobyeongbaekma-mart-despair': '/images/facility-series/ep4-
     // The page inventory is still exact; SEO/link/browser tests cover contents.
     generated++;
   } else {
-    assert.equal(hash(bytes), facilityReview.current[file], file + ': unmodified native source/public bytes');
+    let baselineBytes = bytes;
+    if (file === 'src/pages/privacy.astro') {
+      const policy = bytes.toString('utf8');
+      const copy = 'Kakao AdFit 광고를 제공하는 기간에는 광고 운영과 성과 측정에 AdFit을 이용합니다. 광고가 표시되는 페이지에서';
+      const previous = '서비스는 광고 제공과 광고 성과 측정을 위해 Kakao AdFit을 사용합니다. AdFit 광고가 표시되는 페이지에서';
+      assert.equal(policy.split(copy).length, 2, file + ': approved AdFit disclosure');
+      baselineBytes = Buffer.from(policy.replace(copy, previous));
+    }
+    assert.equal(hash(baselineBytes), facilityReview.current[file], file + ': unmodified native source/public bytes');
     if (facilityReview.changes[file]) {
-      assert.equal(hash(beforeFacilityLaunch(file, bytes)), facilityReview.changes[file].beforeSHA256,
+      assert.equal(hash(beforeFacilityLaunch(file, baselineBytes)), facilityReview.changes[file].beforeSHA256,
         file + ': original publication delta');
     }
   }
