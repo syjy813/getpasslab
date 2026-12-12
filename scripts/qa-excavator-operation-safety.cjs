@@ -6,6 +6,7 @@ const { createHash } = require('node:crypto');
 const { currentRoute } = require('./current-chapter-consolidations.cjs');
 const review = JSON.parse(fs.readFileSync('docs/audits/2026-10-07-excavator-operation-safety/review.json'));
 const questions = JSON.parse(fs.readFileSync('src/data/questions/industrial-safety.json'));
+const { held, checkHeld, checkHeldHttp } = require('./current-chapter-holds.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const out = path.resolve('qa-results/excavator-operation-safety');
 fs.mkdirSync(out, { recursive: true });
@@ -15,6 +16,16 @@ const save = () => fs.writeFileSync(path.join(out, 'results.json'), JSON.stringi
 let browser;
 (async () => {
   const route = new URL(review.chapter.url).pathname;
+  // The immutable source/assignment checks run separately in ci-archived-history.
+  // A held chapter intentionally has no current article DOM or question buttons.
+  if(held(route)){
+    await checkHeldHttp(base,route);
+    const category=route.replace(/[^/]+\/$/,'');
+    const response=await fetch(base+category);assert.equal(response.status,200,category);
+    assert(!(await response.text()).includes('href="'+route+'"'),route+' must not be listed');
+    result.held404=true;result.passed=true;result.finishedAt=new Date().toISOString();save();
+    console.log('[Approved held route] 404 and absent from subject listing: '+route);return;
+  }
   const related = currentRoute('/industrial-safety/written/construction/vehicle-overturn-prevention/');
   for (const current of [route, related, '/industrial-safety/written/construction/']) {
     const response = await fetch(base + current);

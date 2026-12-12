@@ -1,6 +1,9 @@
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const { held, checkHeld }=require('./current-chapter-holds.cjs');
+const { openChapter }=require('./current-chapter-consolidations.cjs');
+const { mobileLearningSample }=require('./current-mobile-learning-samples.cjs');
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:4321';
 const out=process.env.QA_OUTPUT_DIR||'qa-results/mobile-learning-ux';
 fs.mkdirSync(out,{recursive:true});
@@ -16,13 +19,15 @@ let browser;
   browser=await chromium.launch();
   for(const width of [320,390,768,1440]){
     const context=await browser.newContext({viewport:{width,height:844},isMobile:width<768,hasTouch:width<768});
-    // Tests do not request ads or analytics. KaTeX keeps the production stylesheet.
-    await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin||new URL(r.request().url()).hostname==='cdn.jsdelivr.net'?r.continue():r.abort());
+    // The production stylesheet and fonts are served by the same origin.
+    await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
     const page=await context.newPage();
     page.on('pageerror',e=>report.errors.push(String(e)));
-    for(const route of routes){
+    for(const source of routes){
+      const route=mobileLearningSample(source);
       try{
-        assert.equal((await page.goto(base+route,{waitUntil:'load'})).status(),200);
+        if(held(source)) await checkHeld(page,base,source);
+        await openChapter(page,base,held(source)?route:source);
         await page.evaluate(()=>document.fonts.ready);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'page overflow');
         assert.equal(await page.locator('h1').count(),1);
@@ -130,7 +135,7 @@ let browser;
     }
     // Exercise long menus at short/normal heights and a simulated 34px bottom inset.
     if(width<1024){
-      const longRoute=chapterRoutes.find(r=>r.endsWith('/character-codes/'));
+      const longRoute=mobileLearningSample(chapterRoutes.find(r=>r.endsWith('/character-codes/')));
       for(const height of [360,844])for(const safeArea of [0,34]){
         await page.setViewportSize({width,height});await page.goto(base+longRoute);
         if(safeArea)await page.addStyleTag({content:`@media(max-width:1023px){body.chapter-page{--chapter-mobile-nav-space:${72+safeArea}px}.chapter-mobile-nav{padding-bottom:${8+safeArea}px}}`});
@@ -138,7 +143,7 @@ let browser;
         const menu=page.locator('.gnb-chapter-dropdown'),bar=page.locator('.chapter-mobile-nav');
         const box=await menu.boundingBox(),footer=await bar.boundingBox();
         assert(box.x>=0&&box.x+box.width<=width+1&&box.y+box.height<=footer.y-8,'long menu does not cover footer');
-        assert(await menu.locator('a').count()>100,'long list fixture');
+        assert(await menu.evaluate(element=>element.scrollHeight>element.clientHeight),'long list fixture must scroll');
         const last=menu.locator('a').last();await last.scrollIntoViewIfNeeded();
         const lastBox=await last.boundingBox();
         assert(lastBox.y>=box.y-1&&lastBox.y+lastBox.height<=box.y+box.height+1,'last chapter can be reached inside the menu');

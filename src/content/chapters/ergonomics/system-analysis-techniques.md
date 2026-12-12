@@ -51,7 +51,7 @@ related: ["eta-event-tree", "therp-human-error", "fta-procedure"]
 
 <p>고장평점법의 5가지 평가요소</p>
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>#</th><th>요소</th></tr></thead><tbody><tr><td>1</td><td>기능적 고장 영향의 중요도</td></tr><tr><td>2</td><td>영향을 미치는 시스템의 범위</td></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>#</th><th>요소</th></tr></thead><tbody><tr><td>1</td><td>기능적 고장 영향의 중요도</td></tr><tr><td>2</td><td>영향을 미치는 시스템의 범위</td></tr><tr><td>3</td><td>고장 발생의 빈도</td></tr><tr><td>4</td><td>고장 방지의 가능성</td></tr><tr><td>5</td><td>신규 설계의 정도</td></tr></tbody></table></div>
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>용어</th><th>의미</th><th>주의점</th></tr></thead><tbody><tr><td>귀납적</td><td>부품 고장 → 시스템 영향 방향</td><td>FTA(연역)와 반대</td></tr><tr><td>고장형태(Mode)</td><td>고장이 나타나는 방식</td><td>단선·마모·누설 등</td></tr><tr><td>CA</td><td>치명도 분석 — FMEA에 심각도 정량화 결합</td><td>FMECA로 확장</td></tr></tbody></table></div>
 

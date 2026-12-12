@@ -63,7 +63,7 @@ status: "완료"
 
 <p>농도 단위는 보통 공기 중 <strong>부피비 %</strong><br>지정수량의 L·kg 또는 증기비중과 혼용하지 않음</p>
 
-<p>일반적으로 하한계가 낮고 연소범위가 넓을수록 위험성이 큼<br>메탄 약 5<del>15%, 프로판 약 2.1</del>9.5%, 수소 <strong>4.1~75%</strong>(교재: 대기압·21℃)를 대표적인 비교 값으로 사용</p>
+<p>일반적으로 하한계가 낮고 연소범위가 넓을수록 위험성이 큼<br>메탄 약 5~15%, 프로판 약 2.1~9.5%, 수소 <strong>4.1~75%</strong>(교재: 대기압·21℃)를 대표적인 비교 값으로 사용</p>
 
 <p>범위의 폭은 상한계−하한계<br>폭발 위험은 농도 외에도 밀폐·점화원·온도 조건의 영향을 받음</p>
 
@@ -131,11 +131,19 @@ status: "완료"
 
 ### 연소범위 수치를 비교할 때
 
-<p>대표 연소범위는 <strong>메탄 5<del>15vol%, 프로판 2.1</del>9.5vol%</strong><br>주성분과 연결해 판단<br>혼합가스의 실제 값은 조성에 따라 달라질 수 있으므로 순수 성분 대표값과 구별</p>
+<p>대표 연소범위는 <strong>메탄 5~15vol%, 프로판 2.1~9.5vol%</strong><br>주성분과 연결해 판단<br>혼합가스의 실제 값은 조성에 따라 달라질 수 있으므로 순수 성분 대표값과 구별</p>
 
 ## 학습용 적용 사례
 
 <p>가스가 공기보다 무겁다는 정보는 어디에 체류할 가능성이 큰지를 판단하는 데 사용함. 그것만으로 가스 농도가 연소 범위에 들어갔다거나 점화가 시작됐다고 판단할 수 없음. 탐지기 설치 위치를 묻는 보기와, 점화원 유무에 따라 어떤 온도 기준을 묻는 보기가 같은 조건을 사용하지 않는 이유임.</p>
+
+## 근거와 기준
+
+- <a href="https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=287381&amp;efYd=20260701&amp;efYn=Y&amp;nwJoYnInfo=Y&amp;chrClsCd=010202&amp;ancYnChk=0">위험물안전관리법 시행령</a> (인화점 분류)
+- <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000244810&amp;admRulId=83614&amp;joTpYn=N&amp;languageType=KO&amp;chrClsCd=010201">NFTC 101</a> (주방자동소화장치)
+- <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000216264&amp;admRulId=83633&amp;joTpYn=N&amp;languageType=KO&amp;chrClsCd=010201">NFTC 206</a> (가스누설경보기)
+
+통합 전 원고의 법령 확인일: 2026-10-14
 
 <dialog id="fire-bulk-image-dialog" class="sample-image-layer" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="320" height="320" alt=""></div></dialog>
 

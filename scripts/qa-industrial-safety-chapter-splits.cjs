@@ -9,6 +9,7 @@ const images = new Set(JSON.parse(fs.readFileSync('src/data/question-assets/indu
 const subjects = { 1: 'safety-management', 2: 'ergonomics', 3: 'mechanical', 4: 'electrical', 5: 'chemical', 6: 'construction' };
 review.chapters = require('./current-20190804-review.cjs').chapters(review.chapters);
 const { retired, currentRoute, currentQuestions, checkRedirect, openChapter } = require('./current-chapter-consolidations.cjs');
+const { held, checkHeld, checkHeldHttp } = require('./current-chapter-holds.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const out = path.resolve(process.env.QA_OUTPUT_DIR || 'qa-results/industrial-safety-chapter-splits');
 fs.mkdirSync(out, { recursive: true });
@@ -40,12 +41,14 @@ async function layout(page) {
   browser = await chromium.launch();
   // Exact build comparison also makes this reusable against Production.
   for (const row of review.chapters) {
+    if (held(url(row))) { await checkHeldHttp(base,url(row)); continue; }
     const response = await fetch(base + url(row));
     assert.equal(response.status, 200, `${row.slug}: HTTP`);
     const actual = Buffer.from(await response.arrayBuffer()), expected = fs.readFileSync('dist' + url(row) + 'index.html');
     assert.equal(createHash('sha256').update(actual).digest('hex'), createHash('sha256').update(expected).digest('hex'), `${row.slug}: served HTML differs from reviewed build`);
   }
-  result.exactHtmlMatches = review.chapters.length;
+  result.exactHtmlMatches = review.chapters.filter(row=>!held(url(row))).length;
+  result.heldRoutes = review.chapters.filter(row=>held(url(row))).map(url);
   for (const width of [320, 390, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: width < 768, hasTouch: width < 768 });
     await context.route('**/*', route => { const u = new URL(route.request().url()); return u.origin === new URL(base).origin || u.hostname === 'cdn.jsdelivr.net' ? route.continue() : route.abort(); });
@@ -56,6 +59,7 @@ async function layout(page) {
     const viewport = { width, pages: [], navigation: [], regression: [] }; result.viewports.push(viewport);
     for (const row of review.chapters) {
       current = `${width}/${row.slug}`;
+      if (held(url(row))) { await checkHeld(page,base,url(row)); viewport.navigation.push({source:row.slug,held404:true}); continue; }
       if (retired(url(row))) { await checkRedirect(page, base, url(row)); viewport.navigation.push({ source: row.slug, redirected: true }); continue; }
       const expected = currentQuestions(url(row), { primary: row.questions, support: [] });
       assert.equal((await page.goto(base + url(row), { waitUntil: 'networkidle' })).status(), 200);
@@ -70,6 +74,7 @@ async function layout(page) {
       for (const target of row.related) {
         if (!bySlug.has(target)) continue;
         const destination = currentRoute(url(bySlug.get(target)));
+        if (held(destination)) { assert.equal(await page.locator(`.related-list a[href="${destination}"]`).count(),0,`${current}: no link to held chapter`); continue; }
         if (destination !== url(row)) {
           assert(await page.locator(`.related-list a[href="${destination}"]`).count() > 0, `${current}: related ${target}`);
         }
@@ -110,6 +115,13 @@ async function layout(page) {
       const parent = currentRoute(source);
       for (const slug of family.children) {
         const child = currentRoute(url(bySlug.get(slug)));
+        if (held(parent) || held(child)) {
+          if(held(parent)) await checkHeld(page,base,parent);
+          if(held(child)) await checkHeld(page,base,child);
+          if(!held(parent)){await openChapter(page,base,source); assert.equal(await page.locator(`.related-list a[href="${child}"]`).count(),0);}
+          if(!held(child)){await openChapter(page,base,child); assert.equal(await page.locator(`.related-list a[href="${parent}"]`).count(),0);}
+          viewport.navigation.push({parent:family.parent,child:slug,held404:true});continue;
+        }
         await openChapter(page, base, source);
         if (parent === child) {
           assert.equal(await page.locator(`.related-list a[href="${child}"]`).count(), 0, child + ': no link to the current chapter');
@@ -124,6 +136,7 @@ async function layout(page) {
       }
     }
     for (const target of ['/industrial-safety/written/mechanical/lathe-safety/', '/industrial-safety/written/safety-management/accident-analysis-tools/', '/computer-literacy/written/computer-basics/ipv4-ipv6-addresses/', '/energy-management/written/thermal-equipment/boiler-types-construction/']) {
+      if(held(target)){await checkHeld(page,base,target);viewport.regression.push({url:target,held404:true});continue;}
       assert(fs.existsSync('dist' + target + 'index.html'), `missing regression route ${target}`);
       current = `${width}/regression${target}`;
       await openChapter(page, base, target);

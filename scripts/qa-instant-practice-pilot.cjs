@@ -4,13 +4,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
+const { checkHeldHttp } = require('./current-chapter-holds.cjs');
 const dir = path.resolve('qa-results/instant-practice-coverage');
 fs.mkdirSync(dir, { recursive: true });
-const report = { base, samples: [], errors: [] };
+const report = { base, samples: [], heldRoutes: [], errors: [] };
 const samples = [
-  { cert: 'industrial-safety', subject: 'safety-management', slug: 'accident-prevention-principles', count: 6, explain: true, widths: [320,390,1440] },
-  { cert: 'energy-management', subject: 'thermal-equipment', slug: 'heating-systems', count: 116, explain: false, widths: [390] },
-  { cert: 'computer-literacy', subject: 'computer-basics', slug: 'computer-classification', count: 5, explain: false, widths: [390] },
+  { cert: 'industrial-safety', subject: 'safety-management', slug: 'safety-education-hours', count: 4, complete: true, popupId: '20220305_007', widths: [320,390,1440] },
+  { cert: 'energy-management', subject: 'thermal-equipment', slug: 'heating-systems', count: 116, widths: [390] },
+  { cert: 'computer-literacy', subject: 'computer-basics', slug: 'cpu-operations-control', count: 17, widths: [390] },
 ];
 let browser;
 async function verify(sample, width) {
@@ -56,7 +57,7 @@ async function verify(sample, width) {
   });
   assert(visual.outsideArticle && visual.titleBackground === 'rgba(0, 0, 0, 0)' && visual.titleMarker === 'none' && !visual.headerOverlap && visual.fit && visual.docScroll <= visual.docWidth + 1, width + 'px: ' + JSON.stringify(visual));
   await dialog.screenshot({ path: path.join(dir, sample.cert + '-' + width + '-initial.png') });
-  const loopCount = sample.explain ? sample.count : 2;
+  const loopCount = sample.complete ? sample.count : 2;
   for (let i=0; i<loopCount; i++) {
     const check=item.locator('[data-practice-check]');
     assert(await check.isDisabled());
@@ -69,15 +70,15 @@ async function verify(sample, width) {
     assert.equal(await item.locator('.practice-choice.is-correct').count(), 1);
     assert(await item.locator('[data-practice-answer]').textContent());
     const explanationLabel = (await item.locator('[data-practice-explanation-label]').textContent()).trim();
-    assert.equal(explanationLabel, sample.explain ? '해설' : '해설 상태');
-    if (!sample.explain) assert((await item.locator('[data-practice-explanation]').textContent()).includes('검증된 문항별 해설'));
+    assert.equal(explanationLabel, '해설 상태');
+    assert((await item.locator('[data-practice-explanation]').textContent()).includes('검증된 문항별 해설'));
     if (i === 0) await dialog.screenshot({ path: path.join(dir,sample.cert+'-'+width+'-graded.png') });
     await item.locator('[data-practice-next]').click();
   }
-  if (sample.explain) {
+  if (sample.complete) {
     const completed=dialog.locator('[data-practice-complete]');
     assert(await completed.isVisible());
-    assert((await completed.locator('[data-practice-score]').textContent()).includes('6문제 중'));
+    assert((await completed.locator('[data-practice-score]').textContent()).includes(sample.count + '문제 중'));
     await dialog.screenshot({path:path.join(dir,sample.cert+'-'+width+'-complete.png')});
     await completed.locator('[data-practice-restart]').click();
     assert(await item.isVisible());
@@ -95,19 +96,26 @@ async function verify(sample, width) {
   await dialog.locator('[data-practice-close]').click();
   assert(!(await dialog.isVisible()));
   assert.equal(errors.length,0, 'page errors: '+JSON.stringify(errors));
-  if (sample.cert==='industrial-safety') {
-    const old=page.locator('[data-open="20220424_010"]');
+  if (sample.popupId) {
+    const old=page.locator('[data-open="' + sample.popupId + '"]');
     await old.click();
     const existing=page.locator('#deferred-question-dialog');
     assert(await existing.isVisible());
     await existing.locator('[data-reveal]').waitFor({state:'visible'});
     await existing.locator('[data-close]').click();
   }
-  report.samples.push({cert:sample.cert,slug:sample.slug,width,questionCount:sample.count,scoreAndNavigation:'PASS',modalAndStyles:'PASS',existingPopup:sample.cert==='industrial-safety'?'PASS':'not checked'});
+  report.samples.push({cert:sample.cert,slug:sample.slug,width,questionCount:sample.count,scoreAndNavigation:'PASS',modalAndStyles:'PASS',existingPopup:sample.popupId?'PASS':'not checked'});
   await context.close();
 }
 (async()=>{
-  browser=await chromium.launch({headless:true});
+  for (const route of [
+    '/industrial-safety/written/safety-management/accident-prevention-principles/',
+    '/computer-literacy/written/computer-basics/computer-classification/',
+  ]) {
+    await checkHeldHttp(base, route);
+    report.heldRoutes.push(route);
+  }
+  browser=await chromium.launch({headless:true, executablePath:process.env.QA_BROWSER_EXECUTABLE});
   for(const sample of samples)for(const width of sample.widths) {
     try {await verify(sample,width)}catch(err){report.errors.push({cert:sample.cert,width,error:String(err),stack:err.stack})}
   }

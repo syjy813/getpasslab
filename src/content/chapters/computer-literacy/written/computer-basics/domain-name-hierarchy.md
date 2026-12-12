@@ -40,7 +40,7 @@ status: "완료"
 
 <p>둘은 서로 대응될 수 있지만 동일한 값이나 동일한 개념이 아님</p>
 
-<p>DNS의 실제 이름→주소 변환은 다음 「DNS의 도메인 이름 변환」에서 다룸</p>
+<p>DNS의 실제 이름→주소 변환은 아래 DNS 설명에서 확인함</p>
 
 ### 퀵돔 QuickDom
 
@@ -56,7 +56,7 @@ status: "완료"
 
 <p>2015년 기출의 핵심 대응</p>
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>도메인</th><th>교육기관</th></tr></thead><tbody><tr><td><code>ac.kr</code></td><td>대학·대학원</td></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>도메인</th><th>교육기관</th></tr></thead><tbody><tr><td><code>es.kr</code></td><td>초등학교</td></tr><tr><td><code>ms.kr</code></td><td>중학교</td></tr><tr><td><code>hs.kr</code></td><td>고등학교</td></tr><tr><td><code>ac.kr</code></td><td>대학·대학원</td></tr></tbody></table></div>
 
 <p>따라서 <code>sc - 고등학교</code>는 틀림</p>
 
@@ -88,7 +88,7 @@ status: "완료"
 
 <p><code>루트 도메인이 국가를 구별함</code>이나 <code>DNS가 국가 도메인 자체를 등록·관리함</code>처럼 <strong>도메인 계층·등록 정책과 이름 해석을 섞은 설명</strong>을 정답으로 고르지 않음</p>
 
-<p>도메인 계층 자체는 「도메인 이름의 계층 읽기」, IP 설정은 「IP 수동 설정과 DHCP 자동 할당」, URL은 「HTTP 전송과 URL의 구성」에서 다룸</p>
+<p>도메인 계층 및 URL의 구성은 이 챕터의 해당 절에서 구분하며, DHCP는 IP 설정 정보를 자동으로 할당하는 역할임</p>
 
 ## HTTP와 웹 주소의 구성
 
@@ -96,7 +96,7 @@ status: "완료"
 
 ### HTTP
 
-<ul><li>하이퍼텍스트 문서 전송</li></ul>
+<ul><li>웹 서버와 웹 브라우저 사이의 통신</li><li>하이퍼텍스트 문서 전송</li></ul>
 
 <p>FTP는 파일 전송, SMTP는 전자우편 송신에 사용하므로 구별함</p>
 
@@ -106,7 +106,7 @@ status: "완료"
 
 <p><code>https://example.com:443/docs/page.html</code></p>
 
-<ul><li><code>https</code> → 프로토콜·스킴</li><li><code>example.com</code> → 호스트</li><li><code>/docs/page.html</code> → 경로</li></ul>
+<ul><li><code>https</code> → 프로토콜·스킴</li><li><code>example.com</code> → 호스트</li><li><code>443</code> → 포트</li><li><code>/docs/page.html</code> → 경로</li></ul>
 
 ### DNS와 구별
 

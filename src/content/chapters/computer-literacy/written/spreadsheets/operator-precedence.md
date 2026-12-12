@@ -94,6 +94,8 @@ status: "완료"
 <p><code>=첫범위+둘째범위</code>는 <strong>두 범위 전체를 더하는 SUM이 아님</strong><br>
 대응 값은 2+3과 4+5이므로, 전체 합계 14라는 설명은 오답</p>
 
+<p>2015년 3월 기출의 A1:A2는 1과 3, B1:B2는 2와 4임<br>COUNT는 4, AVERAGE는 2.5이고 SUMPRODUCT는 1×2 + 3×4 = 14임. <code>=범위1+범위2</code>에서 대응값은 3과 7이며, 전체 합계인 10이 바로 나오는 식은 아님</p>
+
 <p>실제 표시값은 Excel 버전·수식 입력 위치·배열 입력 방식에 따라 차이<br>
 동적 배열로 빈 영역에 펼치면 5와 9, 이전 방식의 같은 행 교차라면 해당 행의 값만 계산</p>
 
@@ -112,3 +114,4 @@ status: "완료"
 ## 근거와 기준
 
 - <a href="https://support.microsoft.com/en-us/excel/calculation-operators-and-precedence-in-excel">Microsoft Excel 연산자 우선순위</a>
+- [Microsoft Excel 사양 및 제한](https://support.microsoft.com/en-us/excel/excel-specifications-and-limits) (함수 중첩 64수준)

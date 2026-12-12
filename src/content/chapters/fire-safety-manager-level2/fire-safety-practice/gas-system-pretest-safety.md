@@ -135,6 +135,13 @@ status: "완료"
 
 <p>학습용 그림에 기동 신호는 들어왔지만 방출 확인 표시가 나타나지 않았다고 가정함. 솔레노이드와 기동용기 쪽의 명령을 봤다는 사실만으로 실제 방출이 확인됐다고 해석하지 않음. 시험 상태를 묻는 문제에서는 그림이 실제 방출인지 점검용으로 격리된 상태인지 먼저 확인함.</p>
 
+## 근거와 기준
+
+- <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000243916">NFTC 106</a> (이산화탄소소화설비 방출 방식)
+- <a href="https://www.law.go.kr/lbook/lbFileDownload.do?flExt=pdf&amp;lbookConflSeq=104873&amp;lbookSeq=105457">이산화탄소소화설비 점검표</a> (기동장치 및 방출표시등 점검 항목)
+
+통합 이전 원고의 참고자료를 복원함
+
 <dialog id="fire-bulk-image-dialog" class="sample-image-layer fire-original-dialog" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="380" height="600" alt=""></div></dialog>
 
 <script src="/scripts/fire-bulk-zoom.js" defer></script>

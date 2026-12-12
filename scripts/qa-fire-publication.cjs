@@ -4,6 +4,7 @@ const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:4321';
 const output=process.env.QA_OUTPUT_DIR||'qa-results/fire-publication';
 fs.mkdirSync(output,{recursive:true});
+const { currentPublishedChapters }=require('./current-published-chapter-qa.cjs');
 const table=JSON.parse(fs.readFileSync('docs/drafts/fire-level2-mock-exam/question-table.json','utf8'));
 const release=JSON.parse(fs.readFileSync('docs/releases/2026-10-20-fire-practice/publication.json','utf8'));
 const fields=['id','chapterId','chapterTitle','subjectId','question','choices','answerNumber','explanation','isCore','questionType','sourceQuestionId'];
@@ -50,8 +51,10 @@ const report={base,published:expected.length,subjects:[1421,907],held:release.he
     };
     for(const width of [390,1440]){
       await page.setViewportSize({width,height:900});
-      const chapter=payload.chapters[0];
-      await page.goto(base+chapter.href,{waitUntil:'networkidle'});
+      const chapter=currentPublishedChapters().find(row=>row.certification==='fire-safety-manager-level2' && row.fields.chapter_id==='FSM2-001');
+      assert(chapter,'public grade and appointment lesson');
+      assert.equal(payload.chapters.find(row=>row.id==='FSM2-001')?.href,chapter.route);
+      await page.goto(base+chapter.route,{waitUntil:'networkidle'});
       assert.equal(await page.locator('[data-fire-practice-entry] a').count(),2);
       await page.goto(base + await page.locator('[data-fire-practice-entry] a').first().getAttribute('href'),{waitUntil:'networkidle'});
       await page.waitForFunction(()=>document.querySelector('[data-start]')?.disabled===false);

@@ -25,11 +25,19 @@ status: 완료
 
 ### 핵심 검산
 
-<p>2018년 4월 시험 100번의 혼합비와 하한계는 다음과 같음</p>
+<p>2018년 4월 시험 100번의 혼합비는 50 : 30 : 20이고 각 성분의 하한계는 5.0, 3.0, 2.1vol%임</p>
+
+$$
+\begin{aligned}
+\sum_i y_i/L_i &= 50/5.0+30/3.0+20/2.1\\
+&\approx29.524\\
+L_{\mathrm{mix}}&=100/29.524\approx3.4\ \mathrm{vol\%}
+\end{aligned}
+$$
 
 <p>성분별 하한계의 단순 평균이나 가장 작은 하한계만 선택하지 않음</p>
 
-<ul><li>분율과 하한계의 단위를 모두 vol%로 맞춤</li><li>각 성분의 <code>yᵢ/Lᵢ</code>를 먼저 더한 뒤 100으로 나눔</li><li>혼합가스의 하한계와 상한계를 혼동하지 않음</li><li>문제에서 제시한 성분비와 하한계를 우선 사용함</li></ul>
+<ul><li>분율과 하한계의 단위를 모두 vol%로 맞춤</li><li>각 성분의 <code>yᵢ/Lᵢ</code>를 먼저 더한 뒤 100을 그 합으로 나눔</li><li>혼합가스의 하한계와 상한계를 혼동하지 않음</li><li>문제에서 제시한 성분비와 하한계를 우선 사용함</li></ul>
 
 <ul><li><code>Σ(yᵢ/Lᵢ)</code>와 <code>Σ(yᵢ×Lᵢ)</code>를 바꾸지 않음</li><li>분모의 합을 계산한 뒤 다시 역수를 취하는 순서를 지킴</li><li>vol%와 소수 분율을 혼용하지 않음</li></ul>
 
@@ -40,6 +48,8 @@ status: 완료
 <p>연결 기출의 위험도 H는 연소범위의 상한 U와 하한 L로 계산함</p>
 
 <p>분자는 연소 가능한 농도 구간의 폭이며, 분모는 <strong>하한 L</strong>임</p>
+
+$$H=\frac{U-L}{L}$$
 
 ### 계산 예
 
@@ -71,29 +81,28 @@ status: 완료
 
 <p>폭발범위는 압력의 영향도 받으며, 상한과 하한의 변화 양상은 서로 다를 수 있음</p>
 
-<p>위험도 H와 혼합가스 한계의 계산은 각각 별도 챕터에서 적용함</p>
+<p>위험도 H와 혼합가스 한계는 위의 두 계산식을 구분하여 적용함</p>
 
 ## 혼합물의 조성 기준 맞추기
 
 ### 조성비로 가중한 역수 계산
 
-<p>혼합가스의 각 가연성 성분 조성비를 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, 성분별 폭발하한을 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">L_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>라고 하면 Le Chatelier 식을 적용함</p>
+가연성 성분만의 조성비를 합계 1인 소수 분율 $p_i$로 나타낼 경우 다음 식을 적용함
 
-<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>는 가연성 성분끼리의 비율을 합계 <strong>1</strong>로 맞춘 값임</p>
+$$
+L_{\mathrm{mix}}=\frac{1}{\sum_i p_i/L_i},\qquad
+U_{\mathrm{mix}}\approx\frac{1}{\sum_i p_i/U_i}
+$$
 
-<p>백분율 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>를 합계 100으로 사용한다면 다음 식으로 계산함</p>
-
-<p>혼합가스의 상한은 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">L_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 대신 각 성분의 상한 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">U_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>를 넣어 같은 방식으로 계산함</p>
+합계 100인 백분율 조성비를 쓰면 분자가 100임. 성분별 상한계로 혼합 상한을 추정할 때는 해당 관계식이 적용되는 문제 조건을 전제로 함
 
 ### 프로판·메탄 3:1 예
 
-<p>체적비가 3:1이면 조성비는 0.75·0.25임</p>
+체적비가 3:1이면 조성비는 0.75와 0.25임. 하한이 각각 2.5vol%와 5.0vol%이면
 
-<p>하한이 2.5vol%·5.0vol%이면 다음과 같음</p>
+$$L_{\mathrm{mix}}=\frac{1}{0.75/2.5+0.25/5.0}\approx2.86\ \mathrm{vol\%}$$
 
-<p>계산 결과는 약 <strong>2.9vol%</strong>임</p>
-
-<p>디에틸에테르·에틸알코올이 3:1이고 하한이 1.9·4.3vol%이면 같은 식의 결과는 약 <strong>2.2vol%</strong>임</p>
+디에틸에테르·에틸알코올이 3:1이고 하한이 1.9·4.3vol%이면 같은 식의 결과는 약 2.2vol%임
 
 ### 공기가 포함된 혼합물
 
@@ -111,7 +120,7 @@ status: 완료
 
 ### 혼합물끼리 비교하는 순서
 
-<ol><li>각 성분의 조성과 하한을 확인함</li><li>조성비의 합계를 1 또는 100으로 맞춤</li><li>조성비를 성분별 하한으로 나누어 합함</li><li>역수를 취하여 혼합가스 하한을 구함</li></ol>
+<ol><li>각 성분의 조성과 하한을 확인함</li><li>조성비의 합계를 1 또는 100으로 맞춤</li><li>조성비를 성분별 하한으로 나누어 합함</li><li>조성비 합계가 1이면 1을, 100이면 100을 그 합으로 나눔</li></ol>
 
 <p>혼합가스의 하한과 상한은 성분별 한계값과 조성비를 사용해 각각 계산함</p>
 

@@ -19,7 +19,7 @@ examComment: 단계 순서 나열형과 재해발생 방정식(α=잠재된 위�
 
 <p>하인리히 도미노(연쇄성) 이론 — 재해는 5개 골패가 연쇄적으로 넘어지듯 발생</p>
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>사회적 환경 및 유전적 요소</strong></td></tr><tr><td><strong>3</strong></td><td><strong>불안전한 행동 및 불안전한 상태</strong></td></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>1</td><td>사회적 환경 및 유전적 요소</td></tr><tr><td>2</td><td>개인적 결함</td></tr><tr><td>3</td><td>불안전한 행동 및 불안전한 상태</td></tr><tr><td>4</td><td>사고</td></tr><tr><td>5</td><td>재해(상해)</td></tr></tbody></table></div>
 
 <p>핵심 명제 — 3단계(불안전한 행동·상태)를 제거하면 연쇄가 끊겨 사고·재해로 이어지지 않음</p>
 
@@ -39,7 +39,7 @@ examComment: 단계 순서 나열형과 재해발생 방정식(α=잠재된 위�
 
 <p>버드의 신(수정) 도미노 이론 — 하인리히 5단계를 관리 중심으로 재구성</p>
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>단계</th><th>내용</th><th>괄호 명칭</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><strong>제어(통제)의 부족</strong></td><td>관리</td></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>단계</th><th>내용</th><th>괄호 명칭</th></tr></thead><tbody><tr><td>1</td><td>제어(통제)의 부족</td><td>관리</td></tr><tr><td>2</td><td>기본원인</td><td>기원</td></tr><tr><td>3</td><td>직접원인</td><td>징후</td></tr><tr><td>4</td><td>사고</td><td>접촉</td></tr><tr><td>5</td><td>상해</td><td>손실</td></tr></tbody></table></div>
 
 <p>재해 발생의 근원적 원인 = 1단계 관리(제어)의 부족</p>
 

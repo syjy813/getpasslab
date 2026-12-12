@@ -187,6 +187,20 @@ for(const [file,sha] of Object.entries(baseline)){
  // Facility lists/related links and XML reflect the reviewed release. Native
  // guard separately pins old source files and the three PR245 SVG renders.
  if(file.startsWith('dist/facility-management/')||file.endsWith('.xml')||approvedRenders.has(file))continue;
+ if(file==='dist/styles/fire-panel-lessons.css'){
+  const css=fs.readFileSync(file);
+  const marker='\n/* Consolidated lessons keep figures as standalone blocks instead of legacy lesson wrappers. */';
+  const index=css.indexOf(marker);
+  if(index>=0){
+   const pins=JSON.parse(fs.readFileSync('docs/audits/2026-12-11-chapter-content-integrity/source-blobs.json','utf8'));
+   const source='public/styles/fire-panel-lessons.css';
+   const gitBlob=createHash('sha1').update('blob '+css.length+'\0').update(css).digest('hex');
+   assert.equal(gitBlob,pins[source],file+': reviewed chapter style bytes');
+   assert.equal(hash(css.subarray(0,index)),sha,file+': historical stylesheet prefix');
+   unchanged++;
+   continue;
+  }
+ }
  const protectedBytes=beforeSeoBreadcrumbs(file,beforeSearchBranding(file,beforeBulkVisuals(file,beforePendingOutput(file,beforeBrandSeoOutput(file,fs.readFileSync(file))))));
  assert.equal(hash(protectedBytes),sha,file+': existing public bytes protected');unchanged++;
 }

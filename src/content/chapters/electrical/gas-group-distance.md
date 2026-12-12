@@ -19,8 +19,6 @@ examComment: 그룹 하나를 지정하고 수치를 고르는 단답 계산형 
 
 <p>내압방폭구조 “d” 기기의 플랜지 개구부에서 장애물(벽·배관 등)까지 확보해야 하는 최소 거리</p>
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>가스 그룹</th><th>최소 이격거리</th></tr></tbody></table></div>
-
 ### 이격거리 기준
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>항목</th><th>값</th><th>단위</th><th>주의점</th></tr></thead><tbody><tr><td>IIA (프로판급)</td><td>10</td><td>mm</td><td>최솟값</td></tr><tr><td>IIB (에틸렌급)</td><td>30</td><td>mm</td><td>10→30 간격이 가장 큼</td></tr><tr><td>IIC (수소·아세틸렌급)</td><td>40</td><td>mm</td><td>최댓값</td></tr></tbody></table></div>

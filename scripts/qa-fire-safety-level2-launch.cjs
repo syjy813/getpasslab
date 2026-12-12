@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const { currentRoute } = require('./current-chapter-consolidations.cjs');
+const { held, checkHeld } = require('./current-chapter-holds.cjs');
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
 const dir = process.env.QA_OUTPUT_DIR || 'qa-results/fire-safety-level2';
 const certificationHome = '/certifications/';
@@ -81,7 +82,10 @@ fs.mkdirSync(dir, {recursive:true});
     // Existing scopes retain their chapter layout and question popups.
     const page = await browser.newPage({viewport:{width:390,height:900}});
     await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
-    for (const route of ['/industrial-safety/written/construction/hanging-scaffold-wire-rope/','/energy-management/written/thermal-equipment/draft-flue-gas/','/computer-literacy/written/spreadsheets/goal-seek/']) {
+    for(const route of ['/industrial-safety/written/construction/hanging-scaffold-wire-rope/','/computer-literacy/written/spreadsheets/goal-seek/']) {
+      if(held(route)){await checkHeld(page,base,route);report.cases.push({route,held404:'PASS'});}
+    }
+    for (const route of ['/industrial-safety/written/construction/steel-frame-work/','/energy-management/written/thermal-equipment/draft-flue-gas/','/computer-literacy/written/spreadsheets/operator-precedence/']) {
       const response=await page.goto(base+currentRoute(route)); assert.equal(response.status(),200);
       assert.equal(await page.locator('h1').count(),1);
       const trigger=page.locator('[data-open]').first();

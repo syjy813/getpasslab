@@ -2,9 +2,11 @@ const assert = require('node:assert/strict');
 const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 const { openFacilityToc } = require('./facility-toc-qa.cjs');
 
+const { held, checkHeld } = require('./current-chapter-holds.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const route = '/facility-management/intro/daegonggong/';
-const chapterRoute = '/computer-literacy/written/computer-basics/computer-classification/';
+const formerChapterRoute = '/computer-literacy/written/computer-basics/computer-classification/';
+const chapterRoute = held(formerChapterRoute) ? '/computer-literacy/written/computer-basics/cpu-operations-control/' : formerChapterRoute;
 const isPrivatePreview = process.env.QA_FACILITY_PREVIEW === '1';
 
 async function measureLayout(page, sideSelector) {
@@ -43,6 +45,7 @@ async function run() {
     for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width, height: 850 });
       await chapter.setViewportSize({ width, height: 850 });
+      if(held(formerChapterRoute)) await checkHeld(chapter,base,formerChapterRoute);
       const [articleResponse, chapterResponse] = await Promise.all([page.goto(base + route), chapter.goto(base + chapterRoute)]);
       assert.equal(articleResponse.status(), 200);
       assert.equal(chapterResponse.status(), 200);

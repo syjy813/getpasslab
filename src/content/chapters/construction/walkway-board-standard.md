@@ -37,7 +37,7 @@ related: ["safety-handrail-structure", "steel-pipe-scaffold"]
 
 <p>「산업안전보건기준에 관한 규칙」 제24조의 사다리식 통로 기준은 구조와 재료, 치수, 미끄럼·추락 방지조치를 함께 규정함</p>
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>항목</th><th>기준</th></tr></thead><tbody><tr><td>구조·재료</td><td>견고한 구조, 심한 손상·부식 등이 없는 재료</td></tr><tr><td>발판</td><td>간격을 일정하게 설치</td></tr><tr><td>발판과 벽 사이</td><td><strong>15cm 이상</strong></td></tr><tr><td>넘어짐·미끄러짐</td><td>방지조치 실시</td></tr><tr><td>사다리 상단</td><td>걸쳐놓은 지점에서 <strong>60cm 이상</strong> 올라가도록 설치</td></tr><tr><td>통로 길이</td><td><strong>10m 이상</strong>이면 <strong>5m 이내마다</strong> 계단참 설치</td></tr><tr><td>일반 사다리식 통로 기울기</td><td><strong>75도 이하</strong></td></tr><tr><td>고정식 사다리식 통로 기울기</td><td><strong>90도 이하</strong></td></tr><tr><td>고정식 통로 높이</td><td><strong>7m 이상</strong>이면 2.5m 지점부터 현행 추락방지조치 적용</td></tr><tr><td>접이식 사다리</td><td>사용 중 접히거나 펼쳐지지 않도록 철물 등으로 견고하게 조치</td></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>항목</th><th>기준</th></tr></thead><tbody><tr><td>구조·재료</td><td>견고한 구조, 심한 손상·부식 등이 없는 재료</td></tr><tr><td>발판</td><td>간격을 일정하게 설치</td></tr><tr><td>발판과 벽 사이</td><td><strong>15cm 이상</strong></td></tr><tr><td>통로 폭</td><td><strong>30cm 이상</strong></td></tr><tr><td>넘어짐·미끄러짐</td><td>방지조치 실시</td></tr><tr><td>사다리 상단</td><td>걸쳐놓은 지점에서 <strong>60cm 이상</strong> 올라가도록 설치</td></tr><tr><td>통로 길이</td><td><strong>10m 이상</strong>이면 <strong>5m 이내마다</strong> 계단참 설치</td></tr><tr><td>일반 사다리식 통로 기울기</td><td><strong>75도 이하</strong></td></tr><tr><td>고정식 사다리식 통로 기울기</td><td><strong>90도 이하</strong></td></tr><tr><td>고정식 통로 높이</td><td><strong>7m 이상</strong>이면 2.5m 지점부터 현행 추락방지조치 적용</td></tr><tr><td>접이식 사다리</td><td>사용 중 접히거나 펼쳐지지 않도록 철물 등으로 견고하게 조치</td></tr></tbody></table></div>
 
 ### 기출 당시 기준
 
@@ -67,15 +67,13 @@ related: ["safety-handrail-structure", "steel-pipe-scaffold"]
 
 <p>사다리식 통로의 <code>10m 이상 → 5m 이내마다 계단참</code>과 비계다리의 <code>높이 8m 이상 → 7m 이내마다 계단참</code>은 서로 다른 기준임</p>
 
-<p>비계다리와 가설통로의 세부 기준은 <code>가설통로·계단 기준</code> 챕터에서 다룸</p>
-
 ## 가설통로·비계다리의 계단참
 
 ### 가설통로의 경사와 안전난간
 
 <p>가설통로는 작업 중 이동할 수 있도록 임시로 설치한 통로임</p>
 
-<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>항목</th><th>연결 기출의 기준</th></tr></thead><tbody><tr><td>경사</td><td>원칙적으로 30도 이하</td></tr><tr><td>미끄럼 방지</td><td>경사가 15도를 초과하면 미끄러지지 않는 구조</td></tr><tr><td>안전난간</td><td>추락 위험 장소에 설치</td></tr></tbody></table></div>
+<div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><thead><tr><th>항목</th><th>연결 기출의 기준</th></tr></thead><tbody><tr><td>구조</td><td>견고하게 설치</td></tr><tr><td>경사</td><td>원칙적으로 30도 이하</td></tr><tr><td>미끄럼 방지</td><td>경사가 15도를 초과하면 미끄러지지 않는 구조</td></tr><tr><td>안전난간</td><td>추락 위험 장소에 설치</td></tr></tbody></table></div>
 
 <p>경사 상한은 계단을 설치하거나 <strong>높이 2m 미만의 통로에 튼튼한 손잡이</strong>를 설치한 경우 예외가 있음</p>
 
@@ -87,8 +85,6 @@ related: ["safety-handrail-structure", "steel-pipe-scaffold"]
 
 <div class="sample-table-scroll" tabindex="0" aria-label="비교 표"><table><tbody><tr><th>통로</th><th>적용 조건</th><th>설치 간격</th></tr><tr><td>수직갱에 가설된 통로</td><td>길이 15m 이상</td><td>10m 이내마다</td></tr><tr><td>건설공사의 비계다리</td><td>높이 8m 이상</td><td>7m 이내마다</td></tr></tbody></table></div>
 
-<p>계단·계단참 자체의 강도는 별도 챕터에서 확인함</p>
-
 ## 계단참 구조의 하중
 
 ### 계단과 계단참에 작용하는 하중
@@ -97,7 +93,7 @@ related: ["safety-handrail-structure", "steel-pipe-scaffold"]
 
 <p>연결 기출에서 계단·계단참의 최소 강도는 <strong>매제곱미터당 500kg 이상의 하중</strong>임</p>
 
-<p>이는 <strong>면적 1m²마다의 하중 기준</strong>임</p>
+<p>이는 <strong>면적 1m²마다의 하중 기준</strong>이며 계단 및 계단참의 안전율은 4 이상임</p>
 
 <p>가설통로의 경사와 수직갱·비계다리 계단참의 설치 간격은 가설통로·계단 기준에서 따로 확인함</p>
 
@@ -106,5 +102,7 @@ related: ["safety-handrail-structure", "steel-pipe-scaffold"]
 <p>사다리식 통로의 길이가 제시된 문제와 비계다리의 높이가 제시된 문제는 계단참 간격을 판단하는 출발 조건부터 다름. 설치 간격을 묻는 보기에 계단참의 구조 하중 수치를 넣거나, 통로발판의 겹침 기준을 계단참의 거리 기준으로 적용하지 않음. 기출과 적용 기준의 시점이 함께 제시되면 각 기준의 근거를 분리함.</p>
 
 ## 근거와 기준
+
+- <a href="https://www.law.go.kr/행정규칙/가설공사표준안전작업지침">가설공사 표준안전 작업지침 제15조</a> (통로발판)
 
 - <a href="https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&amp;joBrNo=00&amp;joNo=0024&amp;lsiSeq=273603&amp;urlMode=lsScJoRltInfoR">산업안전보건기준에 관한 규칙 제24조</a>

@@ -57,8 +57,6 @@ related: ["system-analysis-techniques", "eta-event-tree", "human-error-by-proces
 
 <p><strong>확정 주의</strong>  “작업을 하지 않음”은 omission, “불필요한 작업을 함”은 extraneous act임<br>순서를 잘못 지킨 경우와 시점을 놓친 경우도 별도로 구분함</p>
 
-<p>이 챕터는 Swain의 omission, commission, sequential, time, extraneous 오류 분류를 다룸<br>THERP 계산, FMEA·FTA·ETA, Rasmussen 등 다른 이론의 상세 설명은 범위에서 제외함</p>
-
 ## 학습용 적용 사례
 
 <p>해야 할 확인 단계를 하지 않았으면 생략 오류이고, 확인했지만 해야 할 시점을 놓쳤다면 시간 오류에 해당함. 그 오류가 전체 작업에 미치는 영향을 추정하려면 확인 전후 단계를 따로 나누고 앞선 실패가 뒤 행동을 바꾸는지를 확인함. 단일 단계의 성공확률과 여러 단계가 모두 성공할 확률의 계산 범위도 구별함.</p>

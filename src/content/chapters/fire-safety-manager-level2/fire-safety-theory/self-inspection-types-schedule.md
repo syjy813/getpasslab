@@ -53,13 +53,15 @@ status: "완료"
 
 </div>
 
-관리업자가 서류를 제출한 날부터 관계인의 15일을 새로 세지 않음. 종료일을 기준으로 두 기한을 계산하고, 보고를 마치면 **보고일**로부터 게시와 일반 보수의 기한을 확인함. 관계인은 자체점검 결과와 이행계획을 보고함. 2026년 12월 4일 개정 기준으로 관리업자에게 맡긴 경우에는 점검인력 배치확인서와 종합·작동점검 계약금액이 구분된 자체점검 계약서도 첨부함
+관리업자가 서류를 제출한 날부터 관계인의 15일을 새로 세지 않음. 종료일을 기준으로 두 기한을 계산하고, 보고를 마치면 **보고일**로부터 게시와 일반 보수의 기한을 확인함. 관계인은 자체점검 결과와 이행계획을 보고하고, 관리업자에게 맡긴 경우에는 점검인력 배치확인서를 첨부함
+
+**2027년 3월 5일부터 실시한 자체점검**을 관리업자에게 맡긴 경우에는 자체점검 계약서도 첨부함. 계약서에는 종합점검과 작동점검의 계약금액을 구분하고, 소방안전관리업무 대행을 일괄 계약했다면 대행금액도 구분함
 
 중대위반사항은 일반 수리 기간까지 기다리지 않고 지체 없이 조치함. 수리 규모나 절차가 복잡하면 관할 소방관서가 완료 기간을 달리 정할 수 있음. 이미 통보받은 완료 기간의 연기를 신청하는 경우에는 기간 만료 **3일 전까지** 정당한 사유를 입증하는 서류와 함께 신청함
 
 <div class="learning-visuals fire-bulk-visuals"><figure><figcaption><strong>점검 종료와 보고일을 각각 출발점으로 확인</strong></figcaption><img src="/images/fire-safety-manager-level2/inspection-report-timeline-v1.svg" alt="점검 종료 → 15일 이내 보고 → 보고 후 10·20일 조치 → 완료 후 10일 보고" width="320" height="327" loading="lazy" decoding="async"><button class="fire-bulk-zoom" data-fire-src="/images/fire-safety-manager-level2/inspection-report-timeline-v1.svg" data-fire-alt="점검 종료 → 15일 이내 보고 → 보고 후 10·20일 조치 → 완료 후 10일 보고" aria-haspopup="dialog" aria-controls="fire-bulk-image-dialog">그림 확대 ↗</button></figure></div>
 
-<p class="fire-source-note">확인 근거 · <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1030669593" target="_blank" rel="noopener">소방시설법 시행규칙 제23조 · 2026년 12월 4일 시행본</a> · <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291409" target="_blank" rel="noopener">시행규칙 제24조·제25조</a> · <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=166491025" target="_blank" rel="noopener">시행규칙 별표 3</a></p>
+<p class="fire-source-note">확인 근거 · <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1030669593" target="_blank" rel="noopener">소방시설법 시행규칙 제23조 · 2026년 12월 4일 시행본</a> · <a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20261204&amp;lsiSeq=292557" target="_blank" rel="noopener">시행규칙 제24조·제25조 및 부칙 제1조·제2조</a> · <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=170626897" target="_blank" rel="noopener">시행규칙 별표 3</a></p>
 
 <dialog id="fire-bulk-image-dialog" class="sample-image-layer" aria-labelledby="fire-bulk-image-title"><div class="image-layer-head"><h2 id="fire-bulk-image-title">그림 확대</h2><button data-fire-close autofocus>닫기</button></div><div class="fire-bulk-zoom-scroll" tabindex="0" role="region" aria-label="확대 그림. 가로와 세로 이동 가능"><img width="320" height="320" alt=""></div></dialog>
 <script src="/scripts/fire-bulk-zoom.js" defer></script>

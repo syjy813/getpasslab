@@ -33,6 +33,19 @@ status: 완료
 
 <p>2021년 5월 시험 36번은 5분 동안 배기량 90 L, 배기 중 산소 16%, 이산화탄소 4%, 흡기 공기 중 산소 21%, 질소 79%를 제시함</p>
 
+<p>흡기와 배기의 질소량이 같다고 가정하여 흡기량을 보정함</p>
+
+| 계산 단계 | 계산 결과 |
+|---|---|
+| 배기 질소량 | 90 × (1 − 0.16 − 0.04) = 72 L |
+| 흡기량 | 72 ÷ 0.79 ≈ 91.14 L |
+| 흡기 산소량 | 91.14 × 0.21 ≈ 19.14 L |
+| 배기 산소량 | 90 × 0.16 = 14.40 L |
+| 5분 산소소비량 | 19.14 − 14.40 ≈ 4.74 L |
+| 분당 산소소비량 | 4.74 ÷ 5 = 0.948 L/min |
+
+<p>따라서 1번 0.948 L/min이 정답임</p>
+
 <p>배기량 90 L에 단순히 산소 차이 5%만 곱하면 질소 보정이 빠짐</p>
 
 <ul><li>전신 육체 활동의 측정법으로 산소소비량 측정을 선택함</li><li>질소량을 기준으로 흡기량을 역산하는 조건을 확인함</li><li>총 산소소비량과 분당 산소소비량의 단위를 구분함</li></ul>
@@ -41,19 +54,27 @@ status: 완료
 
 ## 작업 소비량을 사용한 휴식시간
 
-<p>Murrell 방법은 작업 중 소비하는 에너지와 휴식 중 소비하는 에너지의 차이를 이용해 8시간 작업에서 필요한 휴식시간을 산정하는 방식임</p>
+<p>Murrell 방법은 작업 시 에너지소비량과 허용 평균 에너지소비량의 차이를 이용하여 총 작업시간에 포함할 휴식시간을 산정하는 방식임</p>
 
 <p>문항에서 제시한 성별과 산소소비량의 조건을 그대로 사용함</p>
 
 <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>E</mi><mo>−</mo><mi>S</mi><mo stretchy="false">)</mo></mrow><mrow><mi>E</mi><mo>−</mo><mn>1.5</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">R = \frac{T(E-S)}{E-1.5}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.4133em;vertical-align:-0.4033em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mbin mtight">−</span><span class="mord mtight">1.5</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4033em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></p>
 
-<ul><li><strong>(R)</strong>: 휴식시간(분)</li><li><strong>(T)</strong>: 전체 작업시간(분)</li><li><strong>(E)</strong>: 작업 시 에너지 소비량</li><li><strong>(S)</strong>: 휴식 시 에너지 소비량</li></ul>
+<ul><li><strong>(R)</strong>: 휴식시간(분)</li><li><strong>(T)</strong>: 전체 작업시간(분)</li><li><strong>(E)</strong>: 작업 시 에너지 소비량</li><li><strong>(S)</strong>: 허용 평균 에너지소비량(kcal/min)</li></ul>
 
 <p>기출문항은 8시간 근무와 산소소비량 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.3</mn><mtext> L/min</mtext></mrow><annotation encoding="application/x-tex">1.3\ \text{L/min}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1.3</span><span class="mspace"> </span><span class="mord text"><span class="mord">L/min</span></span></span></span></span>을 주고 남성 작업자의 Murrell 계산 결과를 물음</p>
 
-<p>문제에서 정한 남성 기준과 단위를 적용하면 정답 보기인 144분에 해당함</p>
+<p>2019년 8월 38번은 산소 1L당 약 5kcal, 남성의 허용 평균 5kcal/min, 휴식 시 소비량 1.5kcal/min을 적용함</p>
 
-<p>분모 (E-1.5)를 (E+1.5)로 바꾸거나 전체 작업시간을 시간 그대로 대입하지 않음<br>산소소비량의 단위를 임의로 kcal로 바꾸지 말고 문항에서 사용하는 환산 조건을 유지함</p>
+- 전체 시간: 8 × 60 = 480분
+- 작업 시 소비량: 1.3 × 5 = 6.5kcal/min
+- 허용 평균 소비량: 5kcal/min
+
+$$R=\frac{480(6.5-5)}{6.5-1.5}=144\ \mathrm{min}$$
+
+<p>따라서 3번 144분이 정답임</p>
+
+<p>분모 (E-1.5)를 (E+1.5)로 바꾸거나 전체 작업시간을 시간 그대로 대입하지 않음<br>산소소비량(L/min)은 문제에 맞는 열량 환산 기준으로 kcal/min으로 변환한 후 식에 대입함</p>
 
 ## 상대 대사율의 분자와 분모
 
@@ -61,7 +82,9 @@ status: 완료
 
 <p>작업 시 대사량과 안정 시 대사량의 차이를 기초대사량으로 나눈 상대 지표로, 작업 강도를 비교하는 데 사용함</p>
 
-<ul><li><strong>(M)</strong>: 작업 시 대사량</li><li><strong>(M_0)</strong>: 안정 시 대사량</li></ul>
+$$RMR=\frac{M-M_0}{B}$$
+
+<ul><li><strong>(M)</strong>: 작업 시 대사량</li><li><strong>(M_0)</strong>: 안정 시 대사량</li><li><strong>(B)</strong>: 기초대사량</li></ul>
 
 <p>기출문항에서는 작업 강도를 RMR 구간으로 분류하며 중작업(보통작업)을 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>∼</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2\sim4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> RMR로 제시함</p>
 

@@ -1,12 +1,14 @@
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const {createHash}=require('node:crypto'),{pathToFileURL}=require('node:url');
+const {createHash}=require('node:crypto');
+const {chapters,checkCurrentQuestionPayload}=require('./current-20190804-review.cjs');
 const audit='docs/audits/2026-10-06-industrial-20190804-full-review';
 const review=JSON.parse(fs.readFileSync(audit+'/review.json'));
-review.chapters=require('./current-20190804-review.cjs').chapters(review.chapters);
+review.chapters=chapters(review.chapters);
 const questions=JSON.parse(fs.readFileSync('src/data/questions/industrial-safety.json')).filter(q=>q.id.startsWith('20190804_')).sort((a,b)=>a.number-b.number);
 const registry=JSON.parse(fs.readFileSync('src/data/question-assets/industrial-safety.json'));
 const { retired, currentQuestions, checkRedirect, openChapter } = require('./current-chapter-consolidations.cjs');
+const { held, checkHeld, checkHeldHttp } = require('./current-chapter-holds.cjs');
 const base=(process.env.QA_BASE_URL||'http://127.0.0.1:4321').replace(/\/$/,'');
 const out=path.resolve('qa-results/industrial-20190804-review');fs.mkdirSync(out,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -14,9 +16,8 @@ const result={base,startedAt:new Date().toISOString(),exactHtmlMatches:0,viewpor
 const save=()=>fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(result,null,2)+'\n');
 let browser;
 (async()=>{
- for(const row of review.articles){const route=new URL(row.url).pathname,response=await fetch(base+route);assert.equal(response.status,200);assert.equal(hash(Buffer.from(await response.arrayBuffer())),hash(fs.readFileSync('dist'+route+'index.html')));result.exactHtmlMatches++}
- const payload=await fetch(base+review.questionPayload.path);assert.equal(payload.status,200);assert.equal(hash(Buffer.from(await payload.arrayBuffer())),review.questionPayload.sha256);
- const built=(await import(pathToFileURL(path.resolve('dist'+review.questionPayload.path)))).default;for(const q of questions)assert.deepEqual(built.find(row=>row.id===q.id),q);
+ for(const row of review.articles){const route=new URL(row.url).pathname;if(held(route)){await checkHeldHttp(base,route);continue;}const response=await fetch(base+route);assert.equal(response.status,200);assert.equal(hash(Buffer.from(await response.arrayBuffer())),hash(fs.readFileSync('dist'+route+'index.html')));result.exactHtmlMatches++}
+ await checkCurrentQuestionPayload(base);
  const images={};for(const row of registry.filter(r=>r.id.startsWith('20190804_'))){const file=fs.readdirSync('dist/_astro').find(f=>f.startsWith(row.id+'.')&&f.endsWith('.png'));assert(file);const url='/_astro/'+file,response=await fetch(base+url);assert.equal(response.status,200);assert.equal(hash(Buffer.from(await response.arrayBuffer())),hash(fs.readFileSync('dist'+url)));images[row.id]={url,width:row.width,height:row.height}}
  browser=await chromium.launch({executablePath:process.env.QA_BROWSER_EXECUTABLE});
  await Promise.all([320,390,1440].map(async width=>{
@@ -24,7 +25,7 @@ let browser;
   await context.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===new URL(base).origin||u.hostname==='cdn.jsdelivr.net'?r.continue():r.abort()});
   const page=await context.newPage();page.on('pageerror',e=>result.errors.push(String(e)));page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)result.errors.push(`${r.status()} ${r.url()}`)});
   const viewport={width,pages:[],publicPopups:[],fixturePopups:[]};result.viewports.push(viewport);
-  for(const row of review.chapters){const route=new URL(row.url).pathname;if(retired(route)){await checkRedirect(page,base,route);continue;}const expected=currentQuestions(route,{primary:row.questions,support:[]});await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),row.url);assert.deepEqual(await page.locator('main [data-open]').evaluateAll(es=>es.map(e=>e.dataset.open)),[...expected.primary,...expected.support]);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+  for(const row of review.chapters){const route=new URL(row.url).pathname;if(held(route)){await checkHeld(page,base,route);viewport.pages.push({slug:row.slug,held404:true});continue;}if(retired(route)){await checkRedirect(page,base,route);continue;}const expected=currentQuestions(route,{primary:row.questions,support:[]});await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),row.url);assert.deepEqual(await page.locator('main [data-open]').evaluateAll(es=>es.map(e=>e.dataset.open)),[...expected.primary,...expected.support]);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
    for(const id of expected.primary.filter(id=>id.startsWith('20190804_'))){const q=questions.find(q=>q.id===id),d=page.locator('#deferred-question-dialog');await page.locator(`[data-open="${id}"]`).click();await d.locator('[data-reveal]').waitFor({state:'visible'});assert.equal(await d.locator('[data-question-body]').textContent(),q.body);await page.keyboard.press('Escape');viewport.publicPopups.push(id)}viewport.pages.push(row.slug);
   }
   await openChapter(page,base,'/industrial-safety/written/ergonomics/cutset-pathset/');await page.evaluate(()=>document.fonts.ready);

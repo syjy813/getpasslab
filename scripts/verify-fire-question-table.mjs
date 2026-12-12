@@ -56,6 +56,7 @@ for(const f of ['general740.json','hard740.json','core500.json'])for(const q of 
 }
 for(const [name,digest] of Object.entries(meta.inputSHA256))assert.equal(hash(fs.readFileSync(path.join(dir,name))),digest);
 assert.equal(hash(fs.readFileSync(path.join(dir,'question-table.json'))),meta.tableSHA256);
+assert.equal(hash(fs.readFileSync(path.join(root,'docs/audits/2026-12-12-question-repairs/fire-questions.json'))),meta.postPublicationCorrectionsSHA256);
 assert.equal(hash(fs.readFileSync(correctionsPath)),meta.editorialCorrectionsSHA256);assert.equal(meta.editorialCorrectedCount,167);
 const html=fs.readFileSync(path.join(dir,'question-table.html'),'utf8');
 assert(!/__DATA__|__SCRIPT__|__TOKENS__|__SUMMARY_ROWS__/.test(html));
