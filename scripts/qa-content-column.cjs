@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
 
+const { held, checkHeld } = require('./current-chapter-holds.cjs');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const routes = [
   ['/'],
@@ -12,7 +13,7 @@ const routes = [
   ['/facility-management/stories/'],
   ['/about/'],
   ['/facility-management/career/what-is-facility-management/', 'body > .facility-main'],
-  ['/computer-literacy/written/computer-basics/computer-classification/', 'body > .chapter-wrap'],
+  ['/computer-literacy/written/computer-basics/cpu-operations-control/', 'body > .chapter-wrap'],
 ];
 const white = [255, 255, 255];
 const gray = [249, 250, 251];
@@ -67,6 +68,8 @@ async function run() {
     await page.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
     for (const width of [320, 390, 768, 1200, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
+      const former='/computer-literacy/written/computer-basics/computer-classification/';
+      if(held(former)) await checkHeld(page,base,former);
       for (const [route, selector] of routes) {
         assert.equal((await page.goto(base + route)).status(), 200);
         const layout = await page.evaluate(selector => {

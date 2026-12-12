@@ -116,7 +116,9 @@ const serializeJsonLd = (value: Record<string, unknown>) =>
     {jsonLd.map((data) => (
       <script type="application/ld+json" set:html={serializeJsonLd(data)} />
     ))}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    {!bodyClass?.split(/\s+/).includes('chapter-page') && (
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    )}
   </head>
   <body class={bodyClass}>
     {!focusMode && <GNB chapterNavigation={chapterNavigation} />}

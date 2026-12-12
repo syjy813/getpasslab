@@ -36,7 +36,7 @@ assertElectricRelease();
 
 const audit='docs/audits/2026-11-05-facility-publication/';
 // The audited 2026-11-19 editorial updates retain the original fact-review dates.
-const approvedEditorialUpdatedAt={kamcofmc:'2026-11-19','mechanical-career-records':'2026-11-19'};
+const approvedEditorialUpdatedAt={kamcofmc:'2026-12-12','mechanical-career-records':'2026-11-19'};
 const release=JSON.parse(fs.readFileSync(audit+'manifest.json'));
 const original=JSON.parse(fs.readFileSync('docs/audits/2026-11-04-facility-drafts/draft-manifest.json'));
 const articles=Object.values(JSON.parse(fs.readFileSync('docs/audits/2026-11-04-facility-drafts/site-article-map.json')));

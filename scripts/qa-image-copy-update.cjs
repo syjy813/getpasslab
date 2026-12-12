@@ -1,4 +1,5 @@
 const { openChapter } = require('./current-chapter-consolidations.cjs');
+const { held, checkHeld } = require('./current-chapter-holds.cjs');
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');const assert=require('node:assert/strict');const fs=require('node:fs');
 const base=process.env.QA_BASE_URL||'http://127.0.0.1:4321';const out='qa-results/certification-discovery';fs.mkdirSync(out,{recursive:true});
 (async()=>{const browser=await chromium.launch();for(const width of [320,390,768,1440]){const page=await browser.newPage({viewport:{width,height:900}});await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
@@ -8,4 +9,5 @@ for(const label of ['관 안을 흐르는 것','관의 배치','동체 방향','
 assert(!(await page.locator('article').innerText()).includes('학습용 재구성'));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
 await page.locator('.learning-visuals--boiler-types').scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/boiler-copy-${width}.png`});
 await openChapter(page,base,'/energy-management/written/thermal-equipment/draft-flue-gas/');const btn=page.getByRole('button',{name:'② 압입통풍 확대 보기'});await btn.click();assert(await page.locator('.learning-image-dialog[open]').isVisible());await page.keyboard.press('Escape');assert(!(await page.locator('.learning-image-dialog').isVisible()));
-await page.goto(base+'/fire-safety-manager-level2/written/fire-safety-practice/receiver-circuit-continuity-test/');assert.equal(await page.locator('.fire-panel-note').count(),0);assert((await page.locator('article').innerText()).includes('도통시험'));assert(await page.locator('.fire-bulk-zoom').count());console.log('PASS',width);await page.close();}await browser.close();})().catch(e=>{console.error(e);process.exit(1)});
+const former='/fire-safety-manager-level2/written/fire-safety-practice/receiver-circuit-continuity-test/';if(held(former))await checkHeld(page,base,former);
+await openChapter(page,base,held(former)?'/fire-safety-manager-level2/written/fire-safety-practice/p-receiver-indicators-switches/':former);assert.equal(await page.locator('.fire-panel-note').count(),0);assert((await page.locator('article').innerText()).includes('도통시험'));assert(await page.locator('.fire-bulk-zoom').count());console.log('PASS',width);await page.close();}await browser.close();})().catch(e=>{console.error(e);process.exit(1)});

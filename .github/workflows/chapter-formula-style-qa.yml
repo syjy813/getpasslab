@@ -6,6 +6,7 @@ on:
       - 'src/styles/global.css'
       - 'src/styles/industrialReadability.css'
       - 'src/layouts/ChapterLayout.astro'
+      - 'src/layouts/BaseLayout.astro'
       - 'docs/audits/2026-10-05-all-chapter-gray-formulas/**'
       - 'scripts/*chapter-formula-style*'
       - 'scripts/current-20190804-review.cjs'
@@ -40,10 +41,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Build isolated preview for practice regression checks
-        env:
-          SITE_QUESTION_PRACTICE: "true"
+      - name: Build public pages
         run: npm run build
+      - run: node scripts/check-public-learning-release.mjs
       - name: Verify immutable formula style history
         run: node scripts/ci-archived-history.cjs "node scripts/check-chapter-formula-style.mjs"
       - name: Prepare temporary browser tooling
