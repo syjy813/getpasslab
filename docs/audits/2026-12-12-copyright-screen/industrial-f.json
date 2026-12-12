@@ -1,0 +1,129 @@
+{
+  "base": "58a25278",
+  "method": "Source status, image/link references, explicit provenance keywords; not external similarity or rendered-page verification.",
+  "rows": [
+    {
+      "slug": "safety-management/annual-1000-rate",
+      "status": "완료",
+      "blob": "f9ff2ad5aabc13537fdfdc2da11c29a11e992eb6",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "safety-management/cumulative-noise-dose",
+      "status": "미시작",
+      "blob": "47ad7e14daa29b4fef59b3a6d1180b8eb2c961b1"
+    },
+    {
+      "slug": "safety-management/group-discussion-methods",
+      "status": "완료",
+      "blob": "cbb8924d42d613cc4b92a13c4a0da7b1f3353e8c",
+      "images": [],
+      "flags": [
+        "<p>“다수의 근로자에게 조직적 교육”이나 “특별한 교재·시설 활용”은 Off-JT 쪽 특징임<br>반대로 직장의 실정에 맞는 실제적 지도와 직속 상사에 의한 교육은 OJT의 특징임</p>"
+      ]
+    },
+    {
+      "slug": "safety-management/hearing-protection",
+      "status": "미시작",
+      "blob": "d68d0f082948ff7cf876460cd374d4091b087b48"
+    },
+    {
+      "slug": "safety-management/heinrich-domino-theory",
+      "status": "완료",
+      "blob": "9c779415ba92f4bdf0f44d59402f9d02443b54b9",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "safety-management/human-error-by-process",
+      "status": "완료",
+      "blob": "1c5f3b256bbe5c1ea0fee81ce3b11b43ca650998",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "safety-management/pavlov-conditioning",
+      "status": "미시작",
+      "blob": "694abaf13c76ff5396c1c9acdf57b03418366549"
+    },
+    {
+      "slug": "safety-management/protective-equipment-types",
+      "status": "완료",
+      "blob": "ec90c7ee12caf5a78f746bcbfef2ebdb033043dc",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "safety-management/risk-reduction-priority",
+      "status": "완료",
+      "blob": "8c59d516e4c3f44dff4f3777dca6ac8ad3c56218",
+      "images": [],
+      "flags": [
+        "<p>현행 지침 제12조는 제거와 대체를 첫 단계에 함께 두고, 공학적 대책, 관리적 대책, 개인용 보호구를 차례로 고려하도록 정함</p>",
+        "- [산업안전보건법 시행규칙 제37조부터 제37조의4까지](https://www.law.go.kr/법령/산업안전보건법시행규칙/제37조) (2026년 12월 8일 시행본)",
+        "- [사업장 위험성평가에 관한 지침 제6조·제9조·제12조 및 제17조·제21조](https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000288038) (고용노동부고시 제2026-73호, 2026년 11월 4일 시행)"
+      ]
+    },
+    {
+      "slug": "safety-management/safety-devices",
+      "status": "미시작",
+      "blob": "f63bdebf9423cf85812d7e42d2bf61f54b0258b8"
+    },
+    {
+      "slug": "safety-management/safety-education-hours",
+      "status": "완료",
+      "blob": "c5657ff7278252ff200e14af34a509527aa5206f",
+      "images": [],
+      "flags": [
+        "- [산업안전보건법 시행규칙](https://www.law.go.kr/법령/산업안전보건법시행규칙) 제26조·제29조 (2026년 12월 8일 시행본)",
+        "- [별표 4 안전보건교육 교육과정별 교육시간](https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=172104099&gubun=) (2026년 12월 2일 개정)"
+      ]
+    },
+    {
+      "slug": "safety-management/safety-education-stages",
+      "status": "완료",
+      "blob": "2f377c77625e36398470565840af8c7f5cdf9a5b",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "safety-management/safety-signs",
+      "status": "완료",
+      "blob": "f07bcda1cdc2527db25d6cce8c694c475563f277",
+      "images": [
+        "/images/chapters/safety-signs/industrial-safety-health-rules-annex-6-page-1.gif",
+        "/images/chapters/safety-signs/industrial-safety-health-rules-annex-6-page-2.gif"
+      ],
+      "flags": [
+        "      alt=\"산업안전보건법 시행규칙 별표 6 안전보건표지 원본 1쪽: 금지표지, 경고표지, 지시표지\"",
+        "      alt=\"산업안전보건법 시행규칙 별표 6 안전보건표지 원본 2쪽: 안내표지, 관계자외 출입금지, 문자 추가 시 예시문\"",
+        "    원본: 국가법령정보센터 <a href=\"https://www.law.go.kr/법령별표서식/(산업안전보건법 시행규칙,20260801,별표6)\" target=\"_blank\" rel=\"external noopener\">「산업안전보건법 시행규칙」 별표 6(시행 2026 · 8 · 1.)</a>의 안전보건표지 도안 1·2쪽",
+        "    표지 도안은 원본을 유지하고 검정 분류 제목 영역만 가독성을 위해 덧씌웠으며, 학습에 필요한 표지 부분만 표시했음 · 용도·설치 장소·형태·색채 기준은 <a href=\"https://www.law.go.kr/법령별표서식/(산업안전보건법 시행규칙,20260801,별표7)\" target=\"_blank\" rel=\"external noopener\">별표 7</a>에서 확인함"
+      ]
+    },
+    {
+      "slug": "safety-management/severity-rate",
+      "status": "완료",
+      "blob": "8c5e51cf53ce5792897462efe512cf06d40dc3f4",
+      "images": [],
+      "flags": [
+        "수록 기출처럼 1,000명이 주 48시간씩 52주 근무하고 결근율이 3%라면 예정 시간은 2,496,000시간임",
+        "- [박문각 산업안전기사 기출 복원 교재 2022년 4월 2번](https://att.pmg.co.kr/FileData/CO/2026%20%EB%B0%95%EB%AC%B8%EA%B0%81%20%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EA%B8%B0%EC%82%AC%20%ED%95%84%EA%B8%B0%2B%EB%AC%B4%EB%A3%8C%ED%8A%B9%EA%B0%95_CBT%EA%B8%B0%EC%B6%9C%EB%B3%B5%EC%9B%90%EB%AC%B8%EC%A0%9C%282018%EB%85%84~2022%EB%85%84%29.pdf#page=324)",
+        "- [2022년 4월 2번 기출 복원 자료](https://matchoom.kr/exam/engineer-industrial-safety-2022-2-written/question/2)"
+      ]
+    },
+    {
+      "slug": "safety-management/twa-calculation",
+      "status": "미시작",
+      "blob": "c4cd3761813570d3905bffbb49a347e34e8bd25b"
+    },
+    {
+      "slug": "safety-management/zero-accident-movement",
+      "status": "완료",
+      "blob": "3a56d51563a598866e98cecea7325800d07d471d",
+      "images": [],
+      "flags": []
+    }
+  ]
+}
