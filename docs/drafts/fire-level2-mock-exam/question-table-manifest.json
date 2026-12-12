@@ -10,7 +10,7 @@
     "general-editorial.json": "8809c0ba904e98306040f9d7b04ce2555645ff933d559a2eb6958c100e289f65",
     "hard-editorial.json": "a5b2378a9d1d9c3eb7ffb7e6ebafd936d22c6c38ca0c161fb9252d9bab8d052b"
   },
-  "tableSHA256": "d424ac984eb8066fbdc257b54eec8455b462f03465b014cedc12d0a49ebe072e",
+  "tableSHA256": "05c87414ebabf70ed8043bd285a3b762df7dac4217c9ded0da000d2cfbff1076",
   "rowCount": 2480,
   "coreOriginalCount": 500,
   "authoredCount": 1980,
@@ -57,5 +57,6 @@
   "publicationApprovalSHA256": "c809775d607ec2c84762a82b7ea6309865bd7e9c82c670e1b0692033a72dd7a9",
   "publishedCount": 2328,
   "heldCount": 152,
-  "standardizationRevision": "docs/releases/2026-10-21-fire-standard-questions/revision.json"
+  "standardizationRevision": "docs/releases/2026-10-21-fire-standard-questions/revision.json",
+  "postPublicationCorrectionsSHA256": "391e311dea153f64f3d65f9cb202ff930b2198d3d08536c5d61739eaa25f2dea"
 }

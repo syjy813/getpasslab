@@ -44,6 +44,7 @@
   "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/fire-pumps-piping-components.md": "2cedc9bd882d1a26f59f3cabd4d21fed035b39b6",
   "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/management-target-grades.md": "ccd8618f62e1bc116153ae3f1107fee0c3251b73",
   "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/manager-duties-owner-responsibility.md": "1478ca3ecabc8f9069bd48c86caf52bb870d6a53",
+  "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/penalties-administrative-fines.md": "35e18a7a4e1d8f139b34645a8f6c0470fc5bc179",
   "src/content/chapters/fire-safety-manager-level2/fire-safety-theory/self-inspection-types-schedule.md": "5d74c5f780af73c90b8437b3496eb72cbc75c7ce",
   "src/content/chapters/mechanical/surging-phenomenon.md": "2414d7bf6867ee20d64f48af03403f34452b896e",
   "src/content/chapters/mechanical/test-types.md": "c557cc95f6c0111ceec802f9dd7cf43344080e6c",
@@ -54,6 +55,7 @@
   "src/content/chapters/safety-management/safety-education-hours.md": "c5657ff7278252ff200e14af34a509527aa5206f",
   "src/content/chapters/safety-management/safety-education-stages.md": "4c0aebbaaa619359891afef52d01b07cf679be97",
   "src/content/chapters/safety-management/zero-accident-movement.md": "e1189a74bd69ae5497ad7bbabd31095a2af6dbe2",
+  "src/data/questions/industrial-safety.json": "5ab01944d2a34be7e61a49ce5964f4ed7e12431d",
   "src/layouts/BaseLayout.astro": "9762b74542799a1d9320181d45e2ac465f69f459",
   "src/layouts/ChapterLayout.astro": "33f85d5c37a1305392e13899d06652767a3e49a0"
 }

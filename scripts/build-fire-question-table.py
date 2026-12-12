@@ -100,8 +100,19 @@ def main():
             assert q==previous[q['id']],f"Stale standardization baseline: {q['id']}"
             q.update(replacements[q['id']])
             assert hashlib.sha256(json.dumps(q,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==reviews[q['id']]['afterSHA256']
+    repairs_path=ROOT/'docs/audits/2026-12-12-question-repairs/fire-questions.json'
+    repairs=read(repairs_path)
+    original_table_bytes=(json.dumps(rows,ensure_ascii=False,indent=2)+'\n').encode()
+    assert hashlib.sha256(original_table_bytes).hexdigest()==revision['tableSHA256']==repairs['previousTableSHA256']
+    by_id={q['id']:q for q in rows}
+    for qid, patch in repairs['corrections'].items():
+        q=by_id[qid]
+        assert set(patch['set'])==set(patch['before'])=={'question','explanation'}
+        assert all(q[field]==value for field,value in patch['before'].items())
+        assert hashlib.sha256(json.dumps(q,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==patch['beforeSHA256']
+        q.update(patch['set'])
+        assert hashlib.sha256(json.dumps(q,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()==patch['afterSHA256']
     save(P/'question-table.json',rows)
-    assert sha(P/'question-table.json')==revision['tableSHA256']
     names={'source_reconstruction':'핵심 원본','source_variant':'핵심 변형','general':'일반'}
     summary=[]
     for kind,label in names.items():
@@ -116,6 +127,7 @@ def main():
       'legacyInputs':'Historical pool files are preserved; use question-table.json for current type and core flags.',
       'editorialCorrectionsSHA256':sha(correction_path),'editorialCorrectedCount':len(corrections),'semanticReview':'model-first-pass-targeted-corrections','publicationStatus':'partial','publicationApprovalSHA256':sha(publication_path),'publishedCount':2328,'heldCount':152}
     manifest['standardizationRevision']='docs/releases/2026-10-21-fire-standard-questions/revision.json'
+    manifest['postPublicationCorrectionsSHA256']=sha(repairs_path)
     save(P/'question-table-manifest.json',manifest)
     lines=['# 통합 문항 관리표','',
       '[필터 가능한 관리표 열기](question-table.html) · [통합 데이터](question-table.json)','',
