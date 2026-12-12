@@ -1,0 +1,113 @@
+{
+  "base": "58a25278",
+  "method": "Source status, image/link references, explicit provenance keywords; not external similarity or rendered-page verification.",
+  "rows": [
+    {
+      "slug": "ergonomics/inspired-volume-correction",
+      "status": "미시작",
+      "blob": "dedcdae4201c1d434516b63dab4d57d147283893"
+    },
+    {
+      "slug": "ergonomics/luminous-intensity",
+      "status": "미시작",
+      "blob": "09ba34ca3992b2498d9b30d15d471c0688679cd7"
+    },
+    {
+      "slug": "ergonomics/msd-investigation-cycle",
+      "status": "미시작",
+      "blob": "25c9765a1ec7354d57c08c62285a0ebd609e04bf"
+    },
+    {
+      "slug": "ergonomics/oxygen-consumption",
+      "status": "완료",
+      "blob": "b9f79107a4f683b62a892f9f430d782718af1e36",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "ergonomics/reliability-rt",
+      "status": "완료",
+      "blob": "3b437056bbfe7ca051b54f6242178f2da6667639",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "ergonomics/safety-assessment-basic-principles",
+      "status": "완료",
+      "blob": "f936c0f82fffbc85b184293554c59a1abbdfc8d2",
+      "images": [],
+      "flags": [
+        "- [박문각 산업안전기사 기출 복원 교재의 정량평가 표](https://att.pmg.co.kr/FileData/CO/2026%20%EB%B0%95%EB%AC%B8%EA%B0%81%20%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EA%B8%B0%EC%82%AC%20%ED%95%84%EA%B8%B0%2B%EB%AC%B4%EB%A3%8C%ED%8A%B9%EA%B0%95_CBT%EA%B8%B0%EC%B6%9C%EB%B3%B5%EC%9B%90%EB%AC%B8%EC%A0%9C%282018%EB%85%84~2022%EB%85%84%29.pdf#page=206)",
+        "- [2020년 9월 정량평가 문항의 표와 풀이](https://gichulkok.com/saneop-anjeon-gisa/2020-4/25)"
+      ]
+    },
+    {
+      "slug": "ergonomics/system-analysis-techniques",
+      "status": "완료",
+      "blob": "55d71cd76ae06fae1e0400eaff6829a292edfaa4",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "ergonomics/therp-human-error",
+      "status": "완료",
+      "blob": "756c00f24164176b4714efe422351a0c71ad431e",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "ergonomics/total-noise-dose",
+      "status": "완료",
+      "blob": "dc9e5f8b10e76942ff2c25949a3616d5c5ace29d",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "ergonomics/workplace-illuminance-standard",
+      "status": "미시작",
+      "blob": "8ebb9cfa9e2db75422ae38d6abb3047027240652"
+    },
+    {
+      "slug": "ergonomics/workplace-layout-principles",
+      "status": "완료",
+      "blob": "7e0c1d7b2a2b6ca9713cd876e93f5c2512ac3d36",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/boiler-safety-devices",
+      "status": "완료",
+      "blob": "70d230aec785148815754c34ff6b0dacdf6628ac",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/circular-saw-devices",
+      "status": "완료",
+      "blob": "42e4abb7d5a1365c18cf69269b99b98cc328bc7b",
+      "images": [],
+      "flags": [
+        "*내용 기준: [한국산업안전보건공단, 산업안전보건기준에 관한 규칙 해설(59쪽)](https://www.kosha.or.kr/ebook/fcatalog/access/ecatalogt.jsp?Dir=633&callmode=normal&catimage=&eclang=ko&start=58&um=s) · GetPassLab 학습용 정리*"
+      ]
+    },
+    {
+      "slug": "mechanical/crane-safety-devices",
+      "status": "완료",
+      "blob": "61a4d2f2d59bee54cf78a7f830f6d7f99f159b59",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/divider-blade-installation",
+      "status": "미시작",
+      "blob": "48265017455af1e883140b9657588fbdaf89bfc1"
+    },
+    {
+      "slug": "mechanical/equipment-safety-three",
+      "status": "완료",
+      "blob": "32354a04ac831a0f702ced437ba6c8e358dc218c",
+      "images": [],
+      "flags": []
+    }
+  ]
+}
