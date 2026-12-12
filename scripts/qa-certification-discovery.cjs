@@ -2,13 +2,14 @@ const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {currentRoute}=require('./current-chapter-consolidations.cjs');
+const { held, checkHeld }=require('./current-chapter-holds.cjs');
 const base=(process.env.QA_BASE_URL||'http://127.0.0.1:4321').replace(/\/$/,'');
 const out=process.env.QA_OUTPUT_DIR||'qa-results/certification-discovery';
 fs.mkdirSync(out,{recursive:true});
 const samples=[
  ['industrial-safety','mechanical','boiler-safety-devices'],
  ['energy-management','thermal-equipment','draft-flue-gas'],
- ['computer-literacy','computer-basics','computer-classification'],
+ ['computer-literacy','computer-basics','ipv4-ipv6-addresses'],
  ['fire-safety-manager-level2','fire-safety-practice','pump-performance-tests'],
 ];
 const certHome='/certifications/';
@@ -29,6 +30,8 @@ let browser,activePage;
   const context=await browser.newContext({viewport:size});
   await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
   const page=await context.newPage();activePage=page;page.on('pageerror',e=>report.errors.push(String(e)));
+  const formerSample='/computer-literacy/written/computer-basics/computer-classification/';
+  if(held(formerSample)){await checkHeld(page,base,formerSample);report.cases.push({route:formerSample,...size,scenario:'approved held route returns 404',result:'PASS'});}
   const home=await page.goto(base+'/');
   assert.equal(home.status(),200);
   assert.equal(page.url(),base+'/');
@@ -132,7 +135,7 @@ let browser,activePage;
  await context.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname==='getpasslab.co.kr'){const response=await r.fetch({url:base+u.pathname+u.search});return r.fulfill({response});}if(u.hostname==='t1.kakaocdn.net')return r.fulfill({contentType:'application/javascript',body:sdk});return r.abort();});
  const page=await context.newPage();activePage=page;page.on('pageerror',e=>report.errors.push(String(e)));
  for(const [c,s,ch]of samples){
-  await page.setViewportSize({width:390,height:844});await page.goto(`https://getpasslab.co.kr/${c}/written/${s}/${ch}/`);await page.waitForFunction(()=>document.querySelector('[data-mobile-top-ad] ins[data-qa-filled]'));
+  await page.setViewportSize({width:390,height:844});await page.goto('https://getpasslab.co.kr'+currentRoute(`/${c}/written/${s}/${ch}/`));await page.waitForFunction(()=>document.querySelector('[data-mobile-top-ad] ins[data-qa-filled]'));
   const adCount=await page.locator('.kakao_ad_area').count();
   await page.setViewportSize({width:320,height:700});await page.waitForFunction(()=>document.querySelector('[data-mobile-top-ad]').hasAttribute('data-adfit-unavailable'));
   const d=await page.evaluate(layout);assert(d.client<320,'test must exercise occupied scrollbar width');assert(d.scroll<=d.client+1,'loaded fixed unit must not overflow');
@@ -187,7 +190,7 @@ let browser,activePage;
   }
   await homeContext.close();
  }
- const footerRoutes=samples.flatMap(([c,s,ch])=>[`/${c}/written/${s}/`,`/${c}/written/${s}/${ch}/`]);
+ const footerRoutes=samples.flatMap(([c,s,ch])=>[`/${c}/written/${s}/`,currentRoute(`/${c}/written/${s}/${ch}/`)]);
  const exclusions=['/about/','/terms/','/privacy/','/fire-safety-manager-level2/practice/'];
  const commonContext=await browser.newContext({viewport:{width:390,height:844}});
  await commonContext.addInitScript(()=>{document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='html{overflow-y:scroll;scrollbar-gutter:stable}::-webkit-scrollbar{width:15px;height:15px}';document.head.append(s);});});

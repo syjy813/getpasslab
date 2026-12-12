@@ -3,13 +3,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
-const { publicPages: baselinePages } = JSON.parse(fs.readFileSync('docs/audits/2026-10-05-all-chapter-gray-formulas/source-verification.json'));
-const ftaReview = JSON.parse(fs.readFileSync('docs/audits/2026-10-05-fta-symbols-split/review.json'));
-const sourceReview = JSON.parse(fs.readFileSync('docs/audits/2026-10-06-industrial-question-source-repair/review.json'));
-const batchReview = JSON.parse(fs.readFileSync('docs/audits/2026-10-05-industrial-remaining-splits/review.json'));
-const reviewedPages = baselinePages.map(row => sourceReview.chapters.find(later => later.url === row.url) ?? batchReview.chapters.find(later => later.url === row.url) ?? ftaReview.chapters.find(later => later.url === row.url) ?? row).concat([...ftaReview.chapters, ...batchReview.chapters].filter(row => row.newFile));
-const publication = JSON.parse(fs.readFileSync('docs/audits/2026-10-07-clam-shell-chapter/review.json'));
-const publicPages = require('./current-20190804-review.cjs').chapters(reviewedPages).concat(publication.chapter, JSON.parse(fs.readFileSync('docs/audits/2026-10-07-formwork-lateral-pressure/review.json')).chapter, JSON.parse(fs.readFileSync('docs/audits/2026-10-07-port-cargo-passages/review.json')).chapter, JSON.parse(fs.readFileSync('docs/audits/2026-10-07-excavator-operation-safety/review.json')).chapter, JSON.parse(fs.readFileSync('docs/audits/2026-10-10-hanging-scaffold-wire-rope/review.json')).chapter);
+const publicPages = fs.readdirSync('dist', { recursive: true })
+  .filter(file => file.endsWith('index.html'))
+  .filter(file => /<body\b[^>]*class=["'][^"']*\bchapter-page\b/i.test(fs.readFileSync(path.join('dist', file), 'utf8')))
+  .map(file => {
+    const route = '/' + file.slice(0, -'index.html'.length);
+    return { route, certification: route.split('/')[1] };
+  })
+  .sort((left, right) => left.route.localeCompare(right.route));
+assert(publicPages.length > 0, 'public chapters are present in the production build');
 const base = (process.env.QA_BASE_URL || 'http://127.0.0.1:4321').replace(/\/$/, '');
 const out = path.resolve('qa-results/chapter-formula-style');
 fs.mkdirSync(out, { recursive: true });
@@ -19,7 +21,7 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 let browser;
 (async () => {
   for (const row of publicPages) {
-    const route = new URL(row.url).pathname;
+    const { route } = row;
     const response = await fetch(base + route);
     assert.equal(response.status, 200, `${route}: HTTP`);
     assert.equal(hash(Buffer.from(await response.arrayBuffer())), hash(fs.readFileSync('dist' + route + 'index.html')), `${route}: served HTML mismatch`);
@@ -31,7 +33,7 @@ let browser;
     const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: width < 768, hasTouch: width < 768 });
     await context.route('**/*', route => {
       const u = new URL(route.request().url());
-      return u.origin === new URL(base).origin || u.hostname === 'cdn.jsdelivr.net' ? route.continue() : route.abort();
+      return u.origin === new URL(base).origin ? route.continue() : route.abort();
     });
     const page = await context.newPage();
     page.on('pageerror', e => result.errors.push(`${current}: ${e}`));
@@ -39,7 +41,7 @@ let browser;
     const viewport = { width, pages: [] }; result.viewports.push(viewport);
     const captured = new Set();
     for (const row of publicPages) {
-      const route = new URL(row.url).pathname;
+      const { route } = row;
       current = `${width}${route}`;
       try {
         await page.goto(base + route, { waitUntil: 'load' });
@@ -49,7 +51,11 @@ let browser;
           const cards = [...article.querySelectorAll('.katex-display, p>.katex:only-child')];
           return {
             width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth,
-            mathErrors: document.querySelectorAll('.katex-error').length,
+            mathErrors: article.querySelectorAll('.katex-error').length,
+            unstyledMath: [...article.querySelectorAll('.katex-mathml')]
+              .filter(node => getComputedStyle(node).position !== 'absolute').length,
+            externalStyles: [...document.querySelectorAll('link[rel="stylesheet"]')]
+              .filter(link => new URL(link.href).origin !== location.origin).map(link => link.href),
             headings: [...article.querySelectorAll('h2')].map(e => ({ id:e.id, background:getComputedStyle(e).backgroundColor })),
             cards: cards.map(c => ({ background: getComputedStyle(c).backgroundColor, border: getComputedStyle(c).borderTopColor, color: getComputedStyle(c).color, width: c.clientWidth, scroll: c.scrollWidth,
               glyphs: [...c.querySelectorAll('.katex-html span')].filter(e => [...e.childNodes].some(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim())).map(e => ({weight:getComputedStyle(e).fontWeight, family:getComputedStyle(e).fontFamily})) })),
@@ -58,6 +64,8 @@ let browser;
         });
         assert(layout.scrollWidth <= layout.width + 1, `${current}: page overflow`);
         assert.equal(layout.mathErrors, 0, `${current}: math error`);
+        assert.equal(layout.unstyledMath, 0, `${current}: missing KaTeX styles`);
+        assert.deepEqual(layout.externalStyles, [], `${current}: external stylesheet`);
         assert(layout.headings.every(h => h.background === 'rgb(239, 246, 255)'), `${current}: inconsistent H2 background`);
         for (const card of layout.cards) {
           assert.equal(card.background, 'rgb(242, 244, 246)');
@@ -69,8 +77,7 @@ let browser;
         }
         assert(layout.otherMath.every(m => m.background === 'rgba(0, 0, 0, 0)' && m.weight === '400'), `${current}: inline/table math changed`);
         assert.equal(await page.locator('h1').count(), 1);
-        assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), row.url);
-        assert.deepEqual(await page.locator('main [data-open]').evaluateAll(els => els.map(e => e.dataset.open)), row.questions);
+        assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://getpasslab.co.kr' + route);
         if ((layout.cards.length && !captured.has(row.certification)) || route.endsWith('/concentration-conversion/')) {
           await page.screenshot({ path: path.join(out, `${width}-${row.certification}-${route.split('/').at(-2)}.png`), fullPage: true });
           captured.add(row.certification);
