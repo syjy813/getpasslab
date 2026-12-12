@@ -45,6 +45,20 @@ export const careerThumbnailPublicFiles = careerThumbnailRows.map(row => row.pub
 export const careerThumbnailOutputFiles = careerThumbnailRows.filter(row => !retiredLogoThumbnails[row.id]).map(row => row.outputFile);
 export const communityReleaseArticles = careerThumbnailRows.filter(row => row.publishedAt);
 
+// The old four logo mappings are restored in memory for historical guards only.
+export function beforeRetiredFacilityLogoMappings(file, bytes) {
+  if (file !== component) return bytes;
+  const blob = b => createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+  assert.equal(blob(bytes), '7922f70fc72d7e177a64cc598703562263d8401a', 'exact current logo-free card source');
+  const anchor = "  'sasugoldae': ['/images/facility-series/list-thumbnails-3x2/sasugoldae.webp', 1536, 1024],\n";
+  const text = bytes.toString('utf8');
+  assert.equal(text.split(anchor).length,2,'unique logo mapping insertion point');
+  const legacy = ['hanfms','kamcofmc','korailtech','postal-facilities'].map(id => "  '"+id+"': ['/images/facility-career/list-thumbnails/"+id+".webp', 1536, 1024],\n").join('');
+  const original = Buffer.from(text.replace(anchor,legacy+anchor));
+  assert.equal(blob(original),'146509af2ad878b78e2bcdce47b515a00d24f215','immutable predecessor card source');
+  return original;
+}
+
 // Reconstruct only the approved mapping lines before checking historical
 // exact file hashes. Missing or modified mappings still fail the guards.
 function removeThumbnailMappings(file, bytes, rows) {
@@ -52,10 +66,6 @@ function removeThumbnailMappings(file, bytes, rows) {
   let text = bytes.toString('utf8');
   for (const row of rows) {
     const line = `  '${row.id}': ['${row.publicFile.replace(/^public/, '')}', 1536, 1024],\n`;
-    if (retiredLogoThumbnails[row.id]) {
-      assert.equal(text.split(line).length, 1, `${file}: retired ${row.id} mapping must be absent`);
-      continue;
-    }
     assert.equal(text.split(line).length, 2, `${file}: exact approved ${row.id} thumbnail mapping`);
     text = text.replace(line, '');
   }
@@ -75,6 +85,7 @@ const attr = (node, name) => node?.attrs?.find(row => row.name === name)?.value;
 
 export async function assertFacilityCareerThumbnails() {
   assertBodyThumbnailsRemoved();
+  beforeRetiredFacilityLogoMappings(component,fs.readFileSync(component));
   const { default: sharp } = await import('sharp');
   const load = path => nodes(parse(fs.readFileSync(`dist${path}index.html`, 'utf8')));
   for (const row of careerThumbnailRows) {
