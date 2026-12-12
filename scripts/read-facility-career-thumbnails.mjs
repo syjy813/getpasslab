@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { parse } from 'parse5';
 
 const component = 'src/components/FacilityCard.astro';
+const retiredLogoThumbnails = JSON.parse(fs.readFileSync('src/config/retiredFacilityLogoThumbnails.json', 'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 // Approved listing-only thumbnails for career and standalone facility articles.
@@ -41,7 +42,7 @@ export const careerThumbnailRows = [
   route: `/facility-management/${row.category ?? 'jobs'}/${row.id}/`,
 }));
 export const careerThumbnailPublicFiles = careerThumbnailRows.map(row => row.publicFile);
-export const careerThumbnailOutputFiles = careerThumbnailRows.map(row => row.outputFile);
+export const careerThumbnailOutputFiles = careerThumbnailRows.filter(row => !retiredLogoThumbnails[row.id]).map(row => row.outputFile);
 export const communityReleaseArticles = careerThumbnailRows.filter(row => row.publishedAt);
 
 // Reconstruct only the approved mapping lines before checking historical
@@ -51,6 +52,10 @@ function removeThumbnailMappings(file, bytes, rows) {
   let text = bytes.toString('utf8');
   for (const row of rows) {
     const line = `  '${row.id}': ['${row.publicFile.replace(/^public/, '')}', 1536, 1024],\n`;
+    if (retiredLogoThumbnails[row.id]) {
+      assert.equal(text.split(line).length, 1, `${file}: retired ${row.id} mapping must be absent`);
+      continue;
+    }
     assert.equal(text.split(line).length, 2, `${file}: exact approved ${row.id} thumbnail mapping`);
     text = text.replace(line, '');
   }
@@ -73,7 +78,14 @@ export async function assertFacilityCareerThumbnails() {
   const { default: sharp } = await import('sharp');
   const load = path => nodes(parse(fs.readFileSync(`dist${path}index.html`, 'utf8')));
   for (const row of careerThumbnailRows) {
-    for (const [file, kind] of [[row.publicFile, 'source'], [row.outputFile, 'built']]) {
+    const fallback = retiredLogoThumbnails[row.id];
+    const copies = [[row.publicFile, 'source']];
+    if (fallback) {
+      assert(!fs.existsSync(row.outputFile), `${row.id}: retired branded asset must not be published`);
+      const meta = await sharp(fs.readFileSync(`dist${fallback}`)).metadata();
+      assert.deepEqual([meta.format, meta.width, meta.height], ['webp', 1440, 1080], `${row.id}: existing editorial fallback`);
+    } else copies.push([row.outputFile, 'built']);
+    for (const [file, kind] of copies) {
       const bytes = fs.readFileSync(file);
       assert.equal(sha(bytes), row.hash, `${row.id}: approved ${kind} image bytes`);
       assert(bytes.length < 160_000, `${row.id}: optimized WebP`);
@@ -88,8 +100,8 @@ export async function assertFacilityCareerThumbnails() {
       const card = load(page).find(node => node.tagName === 'a' && attr(node, 'href') === row.route && attr(node, 'class')?.split(' ').includes('facility-card'));
       assert(card, `${page}: card for ${row.route}`);
       const img = nodes(card).find(node => node.tagName === 'img');
-      assert.equal(attr(img, 'src'), row.publicFile.replace(/^public/, ''), `${row.id}: listing thumbnail`);
-      assert.deepEqual([attr(img, 'width'), attr(img, 'height')], ['1536', '1024'], `${row.id}: image aspect reservation`);
+      assert.equal(attr(img, 'src'), fallback ?? row.publicFile.replace(/^public/, ''), `${row.id}: listing thumbnail`);
+      assert.deepEqual([attr(img, 'width'), attr(img, 'height')], fallback ? ['1440', '1080'] : ['1536', '1024'], `${row.id}: image aspect reservation`);
     }
     const article = load(row.route);
     const thumbnailFolder = row.publicFile.slice('public'.length, row.publicFile.lastIndexOf('/') + 1);
