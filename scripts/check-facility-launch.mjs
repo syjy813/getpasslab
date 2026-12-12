@@ -154,7 +154,7 @@ const learningReleaseBlobs = {
   } : {}),
 };
 const isLearningReleaseSource = file =>
-  Object.hasOwn(learningReleaseBlobs, file) && gitBlob(fs.readFileSync(file)) === learningReleaseBlobs[file];
+  Object.hasOwn(learningReleaseBlobs, file) && gitBlob(beforePublicCopyrightEdits(file, fs.readFileSync(file))) === learningReleaseBlobs[file];
 if (isLearningReleaseSource('src/pages/index.astro')) {
   assert.equal(hash(fs.readFileSync('dist/index.html')), hash(fs.readFileSync('dist/facility-management/index.html')),
     'the root serves the facility magazine HTML directly');
