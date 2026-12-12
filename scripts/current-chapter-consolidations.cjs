@@ -3,6 +3,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const yaml = require('js-yaml');
 const redirects = require('../src/config/chapterConsolidations.json');
+const heldRoutes = new Set(require('../src/config/chapterPublicationHolds.json'));
+const held = route => heldRoutes.has(route.replace(/\/$/, '') + '/');
+async function assertHeldRoute(base, route) {
+  assert(held(route), `${route}: route not in approved hold inventory`);
+  assert(!fs.existsSync(path.join('dist', route, 'index.html')), `${route}: held route emitted`);
+  const response = await fetch(base + route, {redirect:'manual'});
+  assert.equal(response.status, 404, `${route}: held route HTTP`);
+}
 
 const targets = new Set(Object.values(redirects));
 const targetSlugs = new Set([...targets].map(route => route.split('/').at(-2)));
@@ -52,4 +60,4 @@ async function openChapter(page, base, source) {
   return destination;
 }
 
-module.exports = { redirects, retired, currentRoute, currentQuestions, checkRedirect, openChapter };
+module.exports = { redirects, retired, held, assertHeldRoute, currentRoute, currentQuestions, checkRedirect, openChapter };
