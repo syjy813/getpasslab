@@ -1,3 +1,4 @@
+import { beforePublicCopyrightEdits } from './read-public-copyright-edits.mjs';
 import { beforeBodyThumbnailRemoval } from './read-facility-body-thumbnails.mjs';
 // Exact, approved November 18 deltas; older audit records remain immutable.
 import fs from 'node:fs';
@@ -9,6 +10,7 @@ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 export const seriesSourceAdditions=seriesRelease.articles.flatMap(r=>[r.source,r.image]);
 export const seriesOutputAdditions=seriesRelease.articles.flatMap(r=>['dist'+r.route+'index.html',r.image.replace(/^public/,'dist')]);
 export function beforePendingRelease(file,bytes){
+ bytes=beforePublicCopyrightEdits(file,bytes);
  const row=seriesRelease.changes[file];
  if(!row)return bytes;
  bytes=beforeBodyThumbnailRemoval(file, bytes);
