@@ -1,0 +1,136 @@
+{
+  "base": "58a25278",
+  "method": "Source status, image/link references, explicit provenance keywords; not external similarity or rendered-page verification.",
+  "rows": [
+    {
+      "slug": "computer-basics/printer-installation-default",
+      "status": "완료",
+      "blob": "e63bc6228405d5d782e67df227516bbddea1c49c",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "computer-basics/programs-and-windows-features",
+      "status": "완료",
+      "blob": "210872971b0544a7c6b06e2c8b874e4d837ccc15",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "computer-basics/recycle-bin-recovery",
+      "status": "완료",
+      "blob": "e7657e651ef8dd59f10fdf918ae3fd91c411549b",
+      "images": [],
+      "flags": [
+        "파일 탐색기 기출은 **어느 파일이 선택됐는지 → 어느 드라이브로 보냈는지 → 원본이 남는지 → 휴지통에서 복원할 수 있는지** 순서로 풀 수 있음. 같은 키라 해도 클릭할 때와 끌어다 놓을 때 역할이 다르므로 키 이름과 함께 동작을 확인함",
+        "## 원본, 복사본, 바로 가기 추적",
+        "선택된 A와 C를 C 드라이브의 문서 폴더에서 C 드라이브의 보관 폴더로 보조 키 없이 끌면 두 항목이 이동함. 같은 동작으로 USB의 파일을 일반 로컬 바탕 화면으로 끌면 드라이브가 달라 복사로 판단함. Alt를 누르고 끈 경우에는 대상 위치에 원본을 가리키는 바로 가기가 만들어지므로, 원본이 이동했다고 읽지 않음. 2020년 2월 보조 기출에서는 Ctrl + Shift 드래그도 바로 가기 아이콘 생성으로 채점함",
+        "휴지통 아이콘은 하나로 보여도 로컬 드라이브별로 삭제된 항목을 관리할 수 있음. 휴지통 안에서 할 수 있는 작업은 복원이나 영구 삭제로 판단하며, 수록 문항에서는 원본을 직접 실행하거나 파일 이름을 자유롭게 편집한다는 선택지가 틀림. 휴지통을 비워 확보하는 공간은 저장장치 용량이며 RAM이 늘어나는 것은 아님. 문서의 바로 가기만 휴지통에 보냈다면 복원하는 대상도 바로 가기임. 원본 파일을 삭제했는지는 원래 폴더에서 따로 판단함"
+      ]
+    },
+    {
+      "slug": "computer-basics/security-cia-threats",
+      "status": "완료",
+      "blob": "0b58ef196309ee2e658b276aff9ca0de0ea573c4",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "computer-basics/sharing-facts-rights",
+      "status": "완료",
+      "blob": "3ddbef21fdabbc974a13034a464f1803125c80e3",
+      "images": [],
+      "flags": [
+        "## 공유 전 원출처와 맥락",
+        "<ul><li>원출처가 무엇인지 확인</li><li>제목만이 아니라 본문·맥락 확인</li><li>날짜가 오래된 정보인지 확인</li><li>사실·의견·광고를 구별</li></ul>",
+        "<p>공개 게시물의 이미지가 주제와 맞는다는 사실을 확인했더라도 작성자의 이용 허락과 개인이 식별되는 정보를 따로 살펴야 함. AI로 요약한 문장이 원본과 맞는지 확인하는 일 역시 이미지 이용권을 확인하는 일과 다른 절차임. 각각 어떤 결정을 위해 원출처나 사용 조건을 확인하는지를 기록함.</p>"
+      ]
+    },
+    {
+      "slug": "computer-basics/software-types",
+      "status": "완료",
+      "blob": "8b35cbaf413de61b398976ee05dfdd098cc4783e",
+      "images": [],
+      "flags": [
+        "<p>2015년 10월 10번 원본 그림의 소프트웨어 분류</p>",
+        "<p>사용자가 문서를 편집하는 프로그램과, 문서를 여는 동안 메모리·저장장치 사용을 관리하는 프로그램은 맡은 일이 다름. 단위 시간 동안 작업을 얼마나 처리했는지와 한 요청을 보내 답이 나올 때까지 얼마 걸렸는지도 같은 지표가 아님. 이용 환경을 묻는 보기에서는 서버·모바일·개인용 장치 중 문제가 요구하는 조건을 확인함.</p>"
+      ]
+    },
+    {
+      "slug": "computer-basics/storage-devices",
+      "status": "완료",
+      "blob": "fcfbd33b9c656dcd2cce4e8dcfe3ac3d18ca15d8",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "computer-basics/system-about-information",
+      "status": "완료",
+      "blob": "6dae2207e15822eca833a67b15d91d43e2b593e9",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "computer-basics/user-accounts-uac",
+      "status": "완료",
+      "blob": "3e1fdd21963df83a306418ebf0a1903c1acdaa94",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "computer-basics/wav-midi-audio",
+      "status": "완료",
+      "blob": "9801c486a1f06afa224f562b1fff5320f0dd881c",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "computer-basics/windows-apps-files-windows",
+      "status": "완료",
+      "blob": "744e6e3e44c1b4b6538731a9b94e659897e871eb",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "spreadsheets/cell-entry-edit-navigation",
+      "status": "완료",
+      "blob": "806b5b22b1bc865c53330e149bc5f54e937cffca",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "spreadsheets/excel-interface-view",
+      "status": "완료",
+      "blob": "2d453a66fa13ed1002400bb86fbb0356832c5a78",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "spreadsheets/operator-precedence",
+      "status": "완료",
+      "blob": "b7fd55596de172128172fe7863330d1c6d5e0e38",
+      "images": [
+        "/images/computer-literacy/named-range-products.svg",
+        "/images/computer-literacy/named-range-index.svg"
+      ],
+      "flags": [
+        "- <a href=\"https://support.microsoft.com/en-us/excel/calculation-operators-and-precedence-in-excel\">Microsoft Excel 연산자 우선순위</a>"
+      ]
+    },
+    {
+      "slug": "spreadsheets/worksheet-rename-move-copy-delete",
+      "status": "완료",
+      "blob": "ff7d324106785366a83b509244502941f3c500a5",
+      "images": [],
+      "flags": [
+        "`Ctrl`을 누른 채 탭을 끌면 원본은 남고 사본이 만들어지며, 같은 이름이 중복되지 않도록 사본 이름에 번호가 붙을 수 있음",
+        "문제에서 기존 데이터를 유지하면서 탭만 감추라면 숨기기, 같은 내용을 남겨 다른 위치에서 수정하라면 복사, 원본 탭 자체를 옮기라면 이동을 적용함",
+        "작업 결과를 판단할 때는 원본 보존 여부와 현재 선택된 시트 범위를 함께 확인함",
+        "- [Microsoft Excel 이름 바꾸기](https://support.microsoft.com/en-us/excel/rename-a-worksheet)",
+        "- [Microsoft Excel 시트 이동·복사](https://support.microsoft.com/en-us/excel/get-started/move-or-copy-worksheets-or-worksheet-data)",
+        "- [Microsoft Excel 시트 그룹](https://support.microsoft.com/en-us/excel/group-worksheets)",
+        "- [Microsoft Excel 사양 및 제한](https://support.microsoft.com/en-us/excel/excel-specifications-and-limits)"
+      ]
+    }
+  ]
+}
