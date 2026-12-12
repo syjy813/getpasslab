@@ -1,3 +1,4 @@
+import { beforePublicCopyrightEdits } from './read-public-copyright-edits.mjs';
 import {beforePendingRelease,seriesSourceAdditions,seriesOutputAdditions} from './read-pending-release.mjs';
 import {beforeSasugoldae, sasugoldaeSourceAdditions, sasugoldaeOutputAdditions} from './read-sasugoldae-release.mjs';
 import {hotelRelease, assertHotelRelease} from './read-hotel-two-parter-release.mjs';
@@ -292,7 +293,7 @@ for (const file of files) {
     if (Object.hasOwn(editorialBlobs, file)) reviewedEditorialPaths.push(file);
     continue;
   }
-  const bytes = beforeSasugoldae(file, beforePublicSectorVisuals(file, beforeBulkVisuals(file, beforeBrandSeoSource(file, fs.readFileSync(file)))));
+  const bytes = beforeSasugoldae(file, beforePublicSectorVisuals(file, beforeBulkVisuals(file, beforeBrandSeoSource(file, beforePublicCopyrightEdits(file, fs.readFileSync(file))))));
   if (Object.hasOwn(editorialBlobs, file)) {
     if (file === 'src/styles/facility.css') {
       const originalFacilityCss=fs.readFileSync(episode00Integration.previousStyle,'utf8')+integratedImageStyles;
