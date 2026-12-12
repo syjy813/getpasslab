@@ -4,7 +4,7 @@ description: "하수처리장이 빌딩 시설관리와 다른 점을 실제 공
 category: stories
 status: published
 publishedAt: '2026-11-29'
-updatedAt: '2026-11-29'
+updatedAt: '2026-12-12'
 reviewedAt: '2026-11-29'
 summary:
 - "하수처리장에서는 펌프와 밸브 같은 설비를 관리하면서, 하수가 공정을 거쳐 제대로 처리되는지도 확인한다. 기계·전기 정비만 맡는 곳과 공정 운전·수질 관리까지 맡는 곳이 있다."
@@ -19,12 +19,6 @@ sources:
 - title: "고용24 케이엔씨 공공하수처리시설 운영관리 공고"
   url: "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=K162212610060029"
   note: "광주·전남 현장 순회, 설비 점검, 수질관리, 비상근무를 명시한 채용 사례."
-- title: "하수처리장 근무 후기"
-  url: "https://gall.dcinside.com/board/view/?id=siseol&no=309413"
-  note: "설비 주변 작업과 근무환경을 이야기한 한 근무자의 공개 후기."
-- title: "하수처리장 경력자의 이직 고민"
-  url: "https://gall.dcinside.com/board/view/?id=siseol&no=530078"
-  note: "설비, 대수선과 보고서 업무를 적은 경력자의 공개 사례."
 - title: "안전보건공단 황화수소 안전자료"
   url: "https://oshri.kosha.or.kr/kosha/data/musculoskeletalPreventionData_A.do?articleNo=296270&attachNo=166725&mode=download"
   note: "하수처리시설 일부 설비에서 발생할 수 있는 황화수소 위험에 관한 자료."
@@ -62,9 +56,9 @@ legalReview: true
 
 이 공고는 주 5일 근무를 제시하면서 집중호우나 장마 때 비상근무 지원도 명시했다. **주간 근무로 표시돼도 현장 순회와 비상 출근이 포함될 수 있다.** 한 사업장에 상주하는지, 여러 시설을 도는지, 호출이 오면 누가 먼저 나가는지는 별도로 물어볼 만하다. [고용24 케이엔씨 공공하수처리시설 운영관리 공고](https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=K162212610060029)
 
-## 후기에서 말하는 근무환경은 어느 정도 참고할까?
+## 작업 구역과 안전관리 체계는 어떻게 확인할까?
 
-시설관리 갤러리의 2024년 후기에는 냄새가 나는 구역의 작업과, 하수에 섞인 이물질을 걸러내는 스크린 주변의 정리 작업이 나온다. 다른 글에서는 하수처리장 근무자가 설비 점검 외에 대수선과 보고서 업무까지 맡았다고 적었다. 두 사례에서 알 수 있는 것은 현장 조건과 맡는 일의 폭이 다르다는 점이다. [하수처리장 근무 후기](https://gall.dcinside.com/board/view/?id=siseol&no=309413) · [하수처리장 경력자의 이직 고민](https://gall.dcinside.com/board/view/?id=siseol&no=530078)
+하수처리시설에서는 하수를 직접 취급하는 구역과 전기실·제어실처럼 다른 기능을 맡는 공간을 구분해서 살펴봐야 한다. 예를 들어 유입부의 스크린은 하수에 섞인 이물질을 걸러내는 설비다. 시설팀이 그 설비를 점검하는지, 이물질 처리까지 담당하는지는 업무분장을 확인해야 한다. 냄새가 발생하는 구역에 얼마나 자주 출입하는지, 작업 후 세척과 보호구 관리 시설은 갖춰져 있는지도 지원 전에 물어볼 수 있다.
 
 냄새와 별개로 **집수조나 맨홀에 들어가는 작업이 배정되는지**는 안전과 직결된다. 안전보건공단은 하수처리장의 일부 침전지·펌프장 집수조를 황화수소 발생 위험 장소로 다룬다. 사업주가 근로자에게 밀폐공간 작업을 시킬 때는 작업 프로그램을 운영하고, 작업 전 산소·유해가스 측정 결과와 감시인 등 사전 확인 사항을 챙겨야 한다. 면접에서는 신입이 어디까지 작업하는지, 교육과 현장 감독은 누가 맡는지 확인할 수 있다. [안전보건공단 황화수소 안전자료](https://oshri.kosha.or.kr/kosha/data/musculoskeletalPreventionData_A.do?articleNo=296270&attachNo=166725&mode=download) · [산업안전보건기준에 관한 규칙 제619조](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034211117)
 
