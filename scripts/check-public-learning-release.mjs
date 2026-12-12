@@ -5,6 +5,8 @@ import { join } from 'node:path';
 const readPage = route => readFileSync(join('dist', route, 'index.html'), 'utf8');
 const chapterConsolidations = JSON.parse(readFileSync('src/config/chapterConsolidations.json', 'utf8'));
 const siteUrl = 'https://getpasslab.co.kr';
+const retiredLogoThumbnails = JSON.parse(readFileSync('src/config/retiredFacilityLogoThumbnails.json', 'utf8'));
+const retiredLogoPaths = Object.keys(retiredLogoThumbnails).map(slug => `/images/facility-career/list-thumbnails/${slug}.webp`);
 const heldRoutes = new Set(JSON.parse(readFileSync('src/config/chapterPublicationHolds.json', 'utf8')));
 assert.equal(heldRoutes.size, 212, 'approved temporary hold inventory');
 const issue = /data-(?:question-role|deferred-question|instant-practice|practice-src|fire-payload|fire-practice-entry|adfit-(?:unit|floating|responsive)|home-ad|footer-ad|mobile-top-ad)\b|kakaocdn\.net\/kas\/static\/ba\.min\.js|광고 영역 미리보기/;
@@ -27,12 +29,21 @@ if (process.argv.includes('--production')) {
     const response = await fetch(`${base}/practice-data/${cert}.json`, { cache: 'no-store' });
     assert.equal(response.status, 404, cert);
   }
+  for (const path of retiredLogoPaths) {
+    const response = await fetch(base + path, { cache: 'no-store' });
+    assert.equal(response.status, 404, `${path}: retired branded thumbnail must not be public`);
+  }
   for (const file of ['ads.txt', 'robots.txt']) {
     const response = await fetch(`${base}/${file}`);
     assert.equal(response.status, 200, file);
   }
   console.log('[Public learning release] Production pause and learning pages verified.');
   process.exit(0);
+}
+
+for (const [slug, fallback] of Object.entries(retiredLogoThumbnails)) {
+  assert(!existsSync(join('dist', 'images', 'facility-career', 'list-thumbnails', `${slug}.webp`)), `${slug}: retired branded thumbnail published`);
+  assert(existsSync(join('dist', fallback)), `${slug}: existing editorial fallback missing`);
 }
 
 let pageCount = 0;
@@ -50,6 +61,7 @@ for (const file of readdirSync('dist', { recursive: true })) {
       `${file}: unexpected summary paragraph after chapter title`);
   }
   assert(!issue.test(html), `${file} still renders a paused feature`);
+  for (const path of retiredLogoPaths) assert(!html.includes(path), `${file}: reference to retired branded thumbnail`);
   assert(!/href=["'][^"']*\/fire-safety-manager-level2\/practice\//.test(html)
     || file === 'fire-safety-manager-level2/practice/index.html', `${file} links to the paused exam`);
 }
