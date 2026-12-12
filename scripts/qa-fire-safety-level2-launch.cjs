@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { chromium } = require(process.env.QA_PLAYWRIGHT_MODULE || 'playwright');
-const { currentRoute } = require('./current-chapter-consolidations.cjs');
+const { currentRoute, held, assertHeldRoute } = require('./current-chapter-consolidations.cjs');
 const base = process.env.QA_BASE_URL || 'http://127.0.0.1:4321';
 const dir = process.env.QA_OUTPUT_DIR || 'qa-results/fire-safety-level2';
 const certificationHome = '/certifications/';
@@ -82,7 +82,9 @@ fs.mkdirSync(dir, {recursive:true});
     const page = await browser.newPage({viewport:{width:390,height:900}});
     await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
     for (const route of ['/industrial-safety/written/construction/hanging-scaffold-wire-rope/','/energy-management/written/thermal-equipment/draft-flue-gas/','/computer-literacy/written/spreadsheets/goal-seek/']) {
-      const response=await page.goto(base+currentRoute(route)); assert.equal(response.status(),200);
+      const destination=currentRoute(route);
+      if (held(destination)) { await assertHeldRoute(base,destination); report.cases.push({route,held:true}); continue; }
+      const response=await page.goto(base+destination); assert.equal(response.status(),200,destination);
       assert.equal(await page.locator('h1').count(),1);
       const trigger=page.locator('[data-open]').first();
       await trigger.click();

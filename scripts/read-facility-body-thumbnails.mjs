@@ -1,3 +1,4 @@
+import { beforePublicCopyrightEdits } from './read-public-copyright-edits.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -22,6 +23,7 @@ const kamcoRecruitmentUpdate = [
 ];
 
 export function beforeBodyThumbnailEditorialEdits(file, bytes) {
+  bytes = beforePublicCopyrightEdits(file, bytes);
   if (file !== 'src/content/facility/kamcofmc.md') return bytes;
   let article = bytes.toString('utf8');
   for (const [current, previous] of kamcoRecruitmentUpdate) {
@@ -33,6 +35,7 @@ export function beforeBodyThumbnailEditorialEdits(file, bytes) {
 
 // Reinsert the exact deleted image block for existing source fingerprint checks.
 export function beforeBodyThumbnailRemoval(file, bytes) {
+  bytes = beforePublicCopyrightEdits(file, bytes);
   const slug = /^src\/content\/facility\/([\w-]+)\.md$/.exec(file)?.[1];
   const row = bodyThumbnailRemovals[slug];
   if (!row) return bytes;

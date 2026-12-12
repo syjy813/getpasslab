@@ -1,0 +1,134 @@
+{
+  "base": "58a25278",
+  "method": "Source status, image/link references, explicit provenance keywords; not external similarity or rendered-page verification.",
+  "rows": [
+    {
+      "slug": "construction/excavation-slope-standard",
+      "status": "완료",
+      "blob": "6e392473a8f1ebae9c555bb488c75f5ec7e5a10f",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "construction/forklift-stability-criteria",
+      "status": "미시작",
+      "blob": "bace73443f8d5d78084e637a889a2dafd7b3f257"
+    },
+    {
+      "slug": "construction/forklift-stability-formula",
+      "status": "미시작",
+      "blob": "f2c01df07aab65d04d4300754542142b04ff0064"
+    },
+    {
+      "slug": "construction/pile-driver-stability",
+      "status": "완료",
+      "blob": "ac3de422e025a5d5eab28f450a063799dcd815c9",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "construction/safety-handrail-structure",
+      "status": "완료",
+      "blob": "e63094179f1278dc01a021cca1a2f405179c7719",
+      "images": [],
+      "flags": [
+        "- <a href=\"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EB%B3%B4%EA%B1%B4%EA%B8%B0%EC%A4%80%EC%97%90%EA%B4%80%ED%95%9C%EA%B7%9C%EC%B9%99\">산업안전보건기준에 관한 규칙</a>"
+      ]
+    },
+    {
+      "slug": "construction/safety-management-cost",
+      "status": "완료",
+      "blob": "f7fc67a4e7457537b682cd18f1a618e63d95e4dd",
+      "images": [],
+      "flags": [
+        "- [고용노동부 고시 제2025-11호 건설업 산업안전보건관리비 계상 및 사용기준](https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000254546)"
+      ]
+    },
+    {
+      "slug": "construction/soil-collapse-prevention",
+      "status": "완료",
+      "blob": "140dac8391dbf07a767ce9fbd1810cdfd7b48198",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "construction/steel-frame-work",
+      "status": "완료",
+      "blob": "7bfb7310aa3343b345fc643631ae543626077d01",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "construction/steel-pipe-scaffold",
+      "status": "완료",
+      "blob": "80dd92c873eed7c7e2a85ab011ba4ef26359e0f9",
+      "images": [],
+      "flags": [
+        "<p class=\"fire-source-note\">확인 근거 · <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=153999\" target=\"_blank\" rel=\"noopener\">산업안전보건기준에 관한 규칙 제59조·제60조·제62조 및 별표 5</a></p>"
+      ]
+    },
+    {
+      "slug": "construction/walkway-board-standard",
+      "status": "완료",
+      "blob": "d6dcac7b131d3c7bf1236d720a3e8be51bc6f24e",
+      "images": [],
+      "flags": [
+        "<div class=\"sample-table-scroll\" tabindex=\"0\" aria-label=\"비교 표\"><table><thead><tr><th>작업환경</th><th>현행 조치</th></tr></thead><tbody><tr><td>등받이울이 있어도 이동에 지장이 없는 경우</td><td>바닥에서 <strong>2.5m</strong> 되는 지점부터 등받이울 설치</td></tr><tr><td>등받이울이 있으면 근로자가 이동이 곤란한 경우</td><td>한국산업표준에 적합한 개인용 추락 방지 시스템 설치 + 한국산업표준에 적합한 전신안전대 사용</td></tr></tbody></table></div>",
+        "- <a href=\"https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&amp;joBrNo=00&amp;joNo=0024&amp;lsiSeq=273603&amp;urlMode=lsScJoRltInfoR\">산업안전보건기준에 관한 규칙 제24조</a>"
+      ]
+    },
+    {
+      "slug": "electrical/basic-electric-terms",
+      "status": "미시작",
+      "blob": "3a3c514df5dd6c3cc5a0ce7b069576ebc555d8b7"
+    },
+    {
+      "slug": "electrical/electric-shock-factors",
+      "status": "미시작",
+      "blob": "986331b809589956c6330d4a855e2f15dbbae8dd"
+    },
+    {
+      "slug": "electrical/explosion-proof-code",
+      "status": "완료",
+      "blob": "90ef97a41ac76baf24e83220e5a7517ce486257a",
+      "images": [],
+      "flags": [
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math ><semantics><mrow><mtext>Ex</mtext><mtext>  </mtext><mtext>  </mtext><munder><munder><mtext>ia</mtext><mo stretchy=\"true\">⏟</mo></munder><mtext>방폭구조</mtext></munder><mtext>  </mtext><mtext>  </mtext><munder><munder><mtext>IIC</mtext><mo stretchy=\"true\">⏟</mo></munder><mtext>가스그룹</mtext></munde",
+        "-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z\"></path></svg></span><span class=\"brace-center\" style=\"height:0.548em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"0.548em\" viewbox=\"0 0 400000 548\" preserveaspectratio=\"xMidYMin slice\"><path d=\"M199572 214",
+        "-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z\"></path></svg></span><span class=\"brace-right\" style=\"height:0.548em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"0.548em\" viewbox=\"0 0 400000 548\" preserveaspectratio=\"xMaxYMin slice\"><path d=\"M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3",
+        "-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z\"></path></svg></span></span></span><span style=\"top:-3em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"mord\"><span class=\"mord text\"><span class=\"mord\">ia</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.648em;\">",
+        "-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z\"></path></svg></span><span class=\"brace-center\" style=\"height:0.548em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"0.548em\" viewbox=\"0 0 400000 548\" preserveaspectratio=\"xMidYMin slice\"><path d=\"M199572 214",
+        "-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z\"></path></svg></span><span class=\"brace-right\" style=\"height:0.548em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"0.548em\" viewbox=\"0 0 400000 548\" preserveaspectratio=\"xMaxYMin slice\"><path d=\"M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3",
+        "-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z\"></path></svg></span></span></span><span style=\"top:-3em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"mord\"><span class=\"mord text\"><span class=\"mord\">IIC</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.648em;\"",
+        "-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z\"></path></svg></span><span class=\"brace-center\" style=\"height:0.548em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"0.548em\" viewbox=\"0 0 400000 548\" preserveaspectratio=\"xMidYMin slice\"><path d=\"M199572 214",
+        "-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z\"></path></svg></span><span class=\"brace-right\" style=\"height:0.548em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"0.548em\" viewbox=\"0 0 400000 548\" preserveaspectratio=\"xMaxYMin slice\"><path d=\"M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3",
+        "-174 2.7-5 6-9 10-13 .7-1 7.3-1 20-1h17z\"></path></svg></span></span></span><span style=\"top:-3em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"mord\"><span class=\"mord text\"><span class=\"mord\">T4</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.648em;\">",
+        "-331-161C60.687 138.7 32.312 99.3 7 54L0 41V6z\"></path></svg></span><span class=\"brace-center\" style=\"height:0.548em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"0.548em\" viewbox=\"0 0 400000 548\" preserveaspectratio=\"xMidYMin slice\"><path d=\"M199572 214",
+        "-5-4-11-12-44.7-59.3-101.3-106.3-170-141s-145.3-54.3-229-60H0V214z\"></path></svg></span><span class=\"brace-right\" style=\"height:0.548em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"0.548em\" viewbox=\"0 0 400000 548\" preserveaspectratio=\"xMaxYMin slice\"><path d=\"M399994 0l6 6v35l-6 11c-56 104-135.3 181.3-238 232-57.3"
+      ]
+    },
+    {
+      "slug": "electrical/gas-group-distance",
+      "status": "완료",
+      "blob": "bde2413a485c5b08133e12098f220fc45f70b539",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "electrical/grounding-types",
+      "status": "완료",
+      "blob": "da83fb9f1051b9820f32bfc47248c2a4f805460d",
+      "images": [],
+      "flags": [
+        "- [산업안전보건기준에 관한 규칙 제302조](https://www.law.go.kr/법령/산업안전보건기준에관한규칙/제302조)",
+        "- [한국전기설비규정](https://www.law.go.kr/행정규칙/한국전기설비규정)",
+        "- [2020년 6월 69번 기출 복원 자료](https://www.comcbt.com/cbt/page/12557/)"
+      ]
+    },
+    {
+      "slug": "electrical/insulation-calculation",
+      "status": "미시작",
+      "blob": "4460eb5a137a54be02189241e2e54d2f4c250a81"
+    }
+  ]
+}

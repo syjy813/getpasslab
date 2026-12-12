@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { parse } from 'parse5';
 
 const component = 'src/components/FacilityCard.astro';
+const retiredLogoThumbnails = JSON.parse(fs.readFileSync('src/config/retiredFacilityLogoThumbnails.json', 'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 // Approved listing-only thumbnails for career and standalone facility articles.
@@ -41,8 +42,22 @@ export const careerThumbnailRows = [
   route: `/facility-management/${row.category ?? 'jobs'}/${row.id}/`,
 }));
 export const careerThumbnailPublicFiles = careerThumbnailRows.map(row => row.publicFile);
-export const careerThumbnailOutputFiles = careerThumbnailRows.map(row => row.outputFile);
+export const careerThumbnailOutputFiles = careerThumbnailRows.filter(row => !retiredLogoThumbnails[row.id]).map(row => row.outputFile);
 export const communityReleaseArticles = careerThumbnailRows.filter(row => row.publishedAt);
+
+// The old four logo mappings are restored in memory for historical guards only.
+export function beforeRetiredFacilityLogoMappings(file, bytes) {
+  if (file !== component) return bytes;
+  const blob = b => createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+  assert.equal(blob(bytes), '7922f70fc72d7e177a64cc598703562263d8401a', 'exact current logo-free card source');
+  const anchor = "  'sasugoldae': ['/images/facility-series/list-thumbnails-3x2/sasugoldae.webp', 1536, 1024],\n";
+  const text = bytes.toString('utf8');
+  assert.equal(text.split(anchor).length,2,'unique logo mapping insertion point');
+  const legacy = ['hanfms','kamcofmc','korailtech','postal-facilities'].map(id => "  '"+id+"': ['/images/facility-career/list-thumbnails/"+id+".webp', 1536, 1024],\n").join('');
+  const original = Buffer.from(text.replace(anchor,legacy+anchor));
+  assert.equal(blob(original),'146509af2ad878b78e2bcdce47b515a00d24f215','immutable predecessor card source');
+  return original;
+}
 
 // Reconstruct only the approved mapping lines before checking historical
 // exact file hashes. Missing or modified mappings still fail the guards.
@@ -70,10 +85,18 @@ const attr = (node, name) => node?.attrs?.find(row => row.name === name)?.value;
 
 export async function assertFacilityCareerThumbnails() {
   assertBodyThumbnailsRemoved();
+  beforeRetiredFacilityLogoMappings(component,fs.readFileSync(component));
   const { default: sharp } = await import('sharp');
   const load = path => nodes(parse(fs.readFileSync(`dist${path}index.html`, 'utf8')));
   for (const row of careerThumbnailRows) {
-    for (const [file, kind] of [[row.publicFile, 'source'], [row.outputFile, 'built']]) {
+    const fallback = retiredLogoThumbnails[row.id];
+    const copies = [[row.publicFile, 'source']];
+    if (fallback) {
+      assert(!fs.existsSync(row.outputFile), `${row.id}: retired branded asset must not be published`);
+      const meta = await sharp(fs.readFileSync(`dist${fallback}`)).metadata();
+      assert.deepEqual([meta.format, meta.width, meta.height], ['webp', 1440, 1080], `${row.id}: existing editorial fallback`);
+    } else copies.push([row.outputFile, 'built']);
+    for (const [file, kind] of copies) {
       const bytes = fs.readFileSync(file);
       assert.equal(sha(bytes), row.hash, `${row.id}: approved ${kind} image bytes`);
       assert(bytes.length < 160_000, `${row.id}: optimized WebP`);
@@ -88,8 +111,8 @@ export async function assertFacilityCareerThumbnails() {
       const card = load(page).find(node => node.tagName === 'a' && attr(node, 'href') === row.route && attr(node, 'class')?.split(' ').includes('facility-card'));
       assert(card, `${page}: card for ${row.route}`);
       const img = nodes(card).find(node => node.tagName === 'img');
-      assert.equal(attr(img, 'src'), row.publicFile.replace(/^public/, ''), `${row.id}: listing thumbnail`);
-      assert.deepEqual([attr(img, 'width'), attr(img, 'height')], ['1536', '1024'], `${row.id}: image aspect reservation`);
+      assert.equal(attr(img, 'src'), fallback ?? row.publicFile.replace(/^public/, ''), `${row.id}: listing thumbnail`);
+      assert.deepEqual([attr(img, 'width'), attr(img, 'height')], fallback ? ['1440', '1080'] : ['1536', '1024'], `${row.id}: image aspect reservation`);
     }
     const article = load(row.route);
     const thumbnailFolder = row.publicFile.slice('public'.length, row.publicFile.lastIndexOf('/') + 1);

@@ -1,0 +1,123 @@
+{
+  "base": "58a25278",
+  "method": "Source status, image/link references, explicit provenance keywords; not external similarity or rendered-page verification.",
+  "rows": [
+    {
+      "slug": "electrical/leakage-breaker-ratings",
+      "status": "완료",
+      "blob": "6e6053304175a2285f299a496de80cea5358cea9",
+      "images": [],
+      "flags": [
+        "<p class=\"fire-source-note\">확인 근거 · <a href=\"https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=153999\" target=\"_blank\" rel=\"noopener\">산업안전보건기준에 관한 규칙 제304조</a></p>"
+      ]
+    },
+    {
+      "slug": "electrical/leakage-vulnerable-points",
+      "status": "완료",
+      "blob": "046fb945d6b8b8a5bc599c6768a6414aae114fcf",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "electrical/power-cut-rate",
+      "status": "미시작",
+      "blob": "cb97e360cbcbb1dc98c2e9af8d975202bbe6f515"
+    },
+    {
+      "slug": "electrical/power-off-procedure",
+      "status": "완료",
+      "blob": "04a3db780405b8a43b60aa143a6a0a196c63a770",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "electrical/shock-prevention",
+      "status": "완료",
+      "blob": "363642aa41c4ed4ff80b0d80b55b6c59d29eb4e3",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "electrical/static-occurrence-factors",
+      "status": "완료",
+      "blob": "7f36a053720f85fd1529181d4357623930fe5e3e",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "electrical/ventricular-fibrillation-current",
+      "status": "완료",
+      "blob": "950eff136d8b638ee5006e871add0ba068ed82b5",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "electrical/vf-danger-energy",
+      "status": "완료",
+      "blob": "193452d68cff34089f70383306d80bda4714b718",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "electrical/welder-shock-protector",
+      "status": "완료",
+      "blob": "f8ec93bea4db6b106ad8aa185fb8a3589f8177f7",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "ergonomics/anthropometry-design",
+      "status": "완료",
+      "blob": "a3260604fdf2b304498c55a7730e4eee48d0d5bb",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "ergonomics/articulation-index",
+      "status": "완료",
+      "blob": "a6d42179683528b57b4654ba88b435a6ebbc3669",
+      "images": [],
+      "flags": [
+        "이 계산은 해당 기출 그림에 주어진 값과 가중치를 그대로 적용하는 판별법으로 사용하고, 현대 SII의 일반 계산 절차 전체를 이 한 식으로 대체해 해석하지 않음"
+      ]
+    },
+    {
+      "slug": "ergonomics/chemical-plant-safety-assessment",
+      "status": "미시작",
+      "blob": "a91318880d3c77bf84169332f3bf18ad5c5d652a"
+    },
+    {
+      "slug": "ergonomics/ecrs-principle",
+      "status": "완료",
+      "blob": "a073bc69cf44ca695815e2e63dd12f786c2064a3",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "ergonomics/fta-procedure",
+      "status": "완료",
+      "blob": "9b992dd78b330f9cf762f3755048c3a48999d4db",
+      "images": [
+        "/images/chapters/cutset-pathset/cutset-pathset.svg"
+      ],
+      "flags": []
+    },
+    {
+      "slug": "ergonomics/fta-symbols",
+      "status": "완료",
+      "blob": "4bcab81739ea5f599bec92a13a05baf85a4364f5",
+      "images": [
+        "/images/chapters/fta-symbols/fta-event-symbols.svg",
+        "/images/chapters/fta-symbols/fta-logic-gates.svg"
+      ],
+      "flags": []
+    },
+    {
+      "slug": "ergonomics/illuminance-luminance-reflectance",
+      "status": "완료",
+      "blob": "10bf101580b558a3476f605d9d7325d480796471",
+      "images": [],
+      "flags": []
+    }
+  ]
+}

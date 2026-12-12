@@ -1,3 +1,4 @@
+import { beforePublicCopyrightEdits } from './read-public-copyright-edits.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -7,6 +8,7 @@ import {createHash} from 'node:crypto';
 export const bodyHeroRemoval = JSON.parse(fs.readFileSync('docs/audits/2026-11-17-hobyeongbaekma-body-heroes/manifest.json'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 export function beforeBodyHeroRemoval(file, bytes) {
+  bytes = beforePublicCopyrightEdits(file, bytes);
   const row = bodyHeroRemoval.articles.find(row => row.file === file);
   if (!row) return bytes;
   assert.equal(sha(bytes), row.afterSHA256, file + ': only approved leading figure removed');

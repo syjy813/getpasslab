@@ -1,3 +1,4 @@
+import { beforePublicCopyrightEdits } from './read-public-copyright-edits.mjs';
 import {beforePendingRelease,seriesSourceAdditions,seriesOutputAdditions} from './read-pending-release.mjs';
 import {beforeSasugoldae, sasugoldaeSourceAdditions, sasugoldaeOutputAdditions} from './read-sasugoldae-release.mjs';
 import {hotelRelease, assertHotelRelease} from './read-hotel-two-parter-release.mjs';
@@ -153,7 +154,7 @@ const learningReleaseBlobs = {
   } : {}),
 };
 const isLearningReleaseSource = file =>
-  Object.hasOwn(learningReleaseBlobs, file) && gitBlob(fs.readFileSync(file)) === learningReleaseBlobs[file];
+  Object.hasOwn(learningReleaseBlobs, file) && gitBlob(beforePublicCopyrightEdits(file, fs.readFileSync(file))) === learningReleaseBlobs[file];
 if (isLearningReleaseSource('src/pages/index.astro')) {
   assert.equal(hash(fs.readFileSync('dist/index.html')), hash(fs.readFileSync('dist/facility-management/index.html')),
     'the root serves the facility magazine HTML directly');
@@ -272,12 +273,19 @@ const readingShare = 'src/components/ReadingShare.astro';
 if (fs.existsSync(readingShare)) {
   assert.equal(hash(fs.readFileSync(readingShare)), '7624861a6d93b2ae525cd4c29b11c70c4d751e890a14cc56bd03d98c3a341cc4', 'reviewed reading share component');
 }
+const rightsReviewAdditions = {
+  'public/licenses/KaTeX-fonts-OFL.txt': 'fc32e7cf29f42a2d1b3cf45f2cdadacf874c3c06',
+ 'public/fonts/Pretendard-LICENSE.txt':'c0592ca0072da4537bdc064eb935d88e9bb4361d',
+ 'public/licenses/KaTeX-LICENSE.txt':'37c6433e3bedca7a97e08fe35d98582a5f7bac0c',
+ 'src/config/retiredFacilityLogoThumbnails.json':'b2fc9dccc4b2b944d4392996e927e5b4a08a755a',
+};
+for(const [file,expected] of Object.entries(rightsReviewAdditions)) assert.equal(gitBlob(fs.readFileSync(file)),expected,file+': exact rights-review addition');
 const files = [
   ...walk('src'),
   ...walk('public'),
   ...walk('dist').filter(file => /\.(html|xml)$/.test(file)),
 // Daily GA4 snapshots are validated by their dedicated analytics workflow, not UI fingerprints.
-] .filter(file => !(file === holdFile && isLearningReleaseSource(file)) && !(file === 'src/config/chapterConsolidations.json' && isLearningReleaseSource(file)) && file !== cavitationAsset && file !== readingShare && file !== 'src/config/publicFeatures.ts' && !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
+] .filter(file => !Object.hasOwn(rightsReviewAdditions,file) && !(file === holdFile && isLearningReleaseSource(file)) && !(file === 'src/config/chapterConsolidations.json' && isLearningReleaseSource(file)) && file !== cavitationAsset && file !== readingShare && file !== 'src/config/publicFeatures.ts' && !newlyPublishedContent.has(file) && !electricSourceAdditions.includes(file) && !electricOutputAdditions.includes(file) && !seriesSourceAdditions.includes(file) && !seriesOutputAdditions.includes(file) && file !== 'src/data/facility-page-views.json' && !thumbnailPublicFiles.includes(file) && !careerThumbnailPublicFiles.includes(file) && !storyThumbnail3x2PublicFiles.includes(file) && !facilityIAFiles.has(file) && !facilityIANewRoutes.has(file) && !sasugoldaeSourceAdditions.includes(file) && !sasugoldaeOutputAdditions.includes(file) && !Object.hasOwn(hotelRelease.additions, file) && !hotelRelease.outputAdditions.includes(file) && !Object.hasOwn(episode00Release.additions, file) && !episode00Release.outputAdditions.includes(file) && !hospitalSourceAdditions.has(file) && !hospitalOutputAdditions.has(file) && !departmentStoreSourceAdditions.has(file) && !departmentStoreOutputAdditions.has(file) && !martSourceAdditions.has(file) && !martOutputAdditions.has(file) && !hospitalExtraSourceAdditions.has(file) && !hospitalExtraOutputAdditions.has(file) && !Object.hasOwn(draftManifest.source, file) && !newArticlePaths.includes(file)).sort();
 assert.deepEqual(files, Object.keys(facilityReview.current).filter(file => !facilityIAFiles.has(file) && !heldOutput.has(file)).sort(), 'same non-IA source and public URL inventory');
 const reviewedEditorialPaths = [];
 let generated = 0;
@@ -286,7 +294,7 @@ for (const file of files) {
     if (Object.hasOwn(editorialBlobs, file)) reviewedEditorialPaths.push(file);
     continue;
   }
-  const bytes = beforeSasugoldae(file, beforePublicSectorVisuals(file, beforeBulkVisuals(file, beforeBrandSeoSource(file, fs.readFileSync(file)))));
+  const bytes = beforeSasugoldae(file, beforePublicSectorVisuals(file, beforeBulkVisuals(file, beforeBrandSeoSource(file, beforePublicCopyrightEdits(file, fs.readFileSync(file))))));
   if (Object.hasOwn(editorialBlobs, file)) {
     if (file === 'src/styles/facility.css') {
       const originalFacilityCss=fs.readFileSync(episode00Integration.previousStyle,'utf8')+integratedImageStyles;
@@ -337,9 +345,17 @@ const martCovers="  'hobyeongbaekma-mart-despair': '/images/facility-series/ep4-
     // The page inventory is still exact; SEO/link/browser tests cover contents.
     generated++;
   } else {
-    assert.equal(hash(bytes), facilityReview.current[file], file + ': unmodified native source/public bytes');
+    let baselineBytes = bytes;
+    if (file === 'src/pages/privacy.astro') {
+      const policy = bytes.toString('utf8');
+      const copy = 'Kakao AdFit 광고를 제공하는 기간에는 광고 운영과 성과 측정에 AdFit을 이용합니다. 광고가 표시되는 페이지에서';
+      const previous = '서비스는 광고 제공과 광고 성과 측정을 위해 Kakao AdFit을 사용합니다. AdFit 광고가 표시되는 페이지에서';
+      assert.equal(policy.split(copy).length, 2, file + ': approved AdFit disclosure');
+      baselineBytes = Buffer.from(policy.replace(copy, previous));
+    }
+    assert.equal(hash(baselineBytes), facilityReview.current[file], file + ': unmodified native source/public bytes');
     if (facilityReview.changes[file]) {
-      assert.equal(hash(beforeFacilityLaunch(file, bytes)), facilityReview.changes[file].beforeSHA256,
+      assert.equal(hash(beforeFacilityLaunch(file, baselineBytes)), facilityReview.changes[file].beforeSHA256,
         file + ': original publication delta');
     }
   }

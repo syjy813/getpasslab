@@ -1,0 +1,138 @@
+{
+  "base": "58a25278",
+  "method": "Source status, image/link references, explicit provenance keywords; not external similarity or rendered-page verification.",
+  "rows": [
+    {
+      "slug": "chemical/chemical-classification",
+      "status": "완료",
+      "blob": "d677a5f737dfb093dce10e0ab3721464d02a9ba9",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "chemical/complete-combustion-cst",
+      "status": "완료",
+      "blob": "fdda55b987c2475ccea6ec57d4cfb3c902d5c444",
+      "images": [],
+      "flags": [
+        "<p><span style=\"display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><mn>100</mn><mrow><mn>1</mn><mo>+</mo><mn>4.773</mn><mo>×</mo><msub><mi>n",
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>n</mi><msub><mi>O</mi><mn>2</mn></msub></msub><mo>=</mo><mi>n</mi><mo>+</mo><mfrac><mi>m</mi><mn>4</mn></mfrac><mo>−</mo><mfrac><mi>l</mi><mn>2</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">n_{O_2} = n + \\frac{",
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>M</mi><mi>O</mi><mi>C</mi><mo>=</mo><mi>L</mi><mi>F</mi><mi>L</mi><mo>×</mo><msub><mi>n</mi><msub><mi>O</mi><mn>2</mn></msub></msub></mrow><annotation encoding=\"application/x-tex\">MOC = LFL \\times n_{O_2}</annotation></semantics><",
+        "<div class=\"industrial-table-scroll\" tabindex=\"0\" aria-label=\"비교 표\"><table><tbody><tr><th>주요 키워드</th><th>정답으로 연결</th></tr><tr><td>Cst</td><td><strong><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><mn>100</mn><m",
+        "<div class=\"industrial-table-scroll\" tabindex=\"0\" aria-label=\"비교 표\"><table><thead><tr><th>주요 키워드</th><th>정답으로 연결</th></tr></thead><tbody><tr><td>에탄올 <code>C₂H₆O</code>의 산소계수</td><td><strong><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>n</mi><msub><mi>O</mi><mn>2</mn></msu",
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>L</mi><mi>F</mi><mi>L</mi><mo>=</mo><mn>0.55</mn><mo>×</mo><msub><mi>C</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><mo separator=\"true\">,</mo><mspace width=\"1em\"></mspace><mi>U</mi><mi>F</mi><mi>L</mi><mo>=</mo><mn>3.5</mn><mo>×</",
+        "<p><span style=\"display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle\"><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>n</mi><msub><mi>O</mi><mn>2</mn></msub></msub><mo>=</mo><mn>6.5</mn><mo>⇒</mo><msub><mi>C</mi><mrow><mi>s</mi><mi>t</mi></mrow></msub><m",
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>L</mi><mi>F</mi><mi>L</mi><mtext> </mtext><mo stretchy=\"false\">[</mo><mtext>vol%</mtext><mo stretchy=\"false\">]</mo><mo>×</mo><mi mathvariant=\"normal\">Δ</mi><msub><mi>H</mi><mi>c</mi></msub><mtext> </mtext><mo stretchy=\"false\">[</m",
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>L</mi><mi>F</mi><mi>L</mi><mo>≈</mo><mfrac><mn>1,100</mn><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>H</mi><mi>c</mi></msub></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">LFL \\approx \\frac{1{,}100}{\\Delta H_c}</"
+      ]
+    },
+    {
+      "slug": "chemical/drying-equipment",
+      "status": "완료",
+      "blob": "99bdfeae533dae8ade09672548606d3aa95a9f8b",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "chemical/dust-explosion-factors",
+      "status": "완료",
+      "blob": "3806544da06fac7c08a04953ce305b4324b9a5a7",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "chemical/fire-classification",
+      "status": "완료",
+      "blob": "73161d5c08b47a475ff8cb37f0111626e77a0c01",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "chemical/flameproof-flange-distance",
+      "status": "통합",
+      "blob": "7cf61bdde0a680508eda7523fcf973c70f69df2b"
+    },
+    {
+      "slug": "chemical/flash-rate",
+      "status": "미시작",
+      "blob": "99d5cec7c5630793fe46ffeaee4ac25b6f0d2bd5"
+    },
+    {
+      "slug": "chemical/gas-mass-volume",
+      "status": "미시작",
+      "blob": "8630b53cb6ff642360d5eee4905aa0fcc549c518"
+    },
+    {
+      "slug": "chemical/ideal-gas-law",
+      "status": "완료",
+      "blob": "79e6bdb56154d3a5304a6aa3712ca0ccb77332ec",
+      "images": [],
+      "flags": [
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>T</mi><mo stretchy=\"false\">(</mo><mi mathvariant=\"normal\">K</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>t</mi><msup><mo stretchy=\"false\">(</mo><mo lspace=\"0em\" rspace=\"0em\">∘</mo></msup><mi mathvariant=\"normal\">C</mi><mo stretchy",
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">b</mi><mi mathvariant=\"normal\">s</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant=\"normal\">g</mi><mi mathvariant=\"normal\">a</mi><mi mathvar",
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><msub><mi>P</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub></mrow><msub><mi>T</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><msub><mi>T",
+        "<div class=\"sample-table-scroll\" tabindex=\"0\" aria-label=\"비교 표\"><table><tbody><tr><th><strong>고정 조건</strong></th><th>관계</th><th>판단 기준</th></tr><tr><td><strong>온도 일정</strong></td><td><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1<",
+        "<ul><li>‘단열 압축 온도’ 챕터는 비열비 <code>k</code>, 단열 과정, <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><msup><mi>V</mi><mi>k</mi></msup><mo>=</mo><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">s</mi><mi ",
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><msub><mi>T</mi><mn>2</mn></msub><msub><mi>T</mi><mn>1</mn></msub></mfrac><mo>=</mo><msup><mrow><mo fence=\"true\">(</mo><mfrac><msub><mi>P</mi><mn>2</mn></msub><msub><mi>P</mi><mn>1</mn></msub></mfrac><mo fence=\"true\">)</mo></mr"
+      ]
+    },
+    {
+      "slug": "chemical/lechatelier-law",
+      "status": "완료",
+      "blob": "35dd01f5b8c0d9270fc537839a5a4768083e417a",
+      "images": [],
+      "flags": [
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">x</mi></mrow></msub><mo>=</mo><mfrac><mn>100</mn><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mi ",
+        "<p>혼합가스의 각 가연성 성분 조성비를 <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">y_i</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"h",
+        "<p><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">y_i</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.625em;vertic",
+        "<p>백분율 <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">p_i</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.625em;ve",
+        "<p>혼합가스의 상한은 <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>L</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">L_i</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.83"
+      ]
+    },
+    {
+      "slug": "chemical/reactive-dangerous-gases",
+      "status": "완료",
+      "blob": "78fa9f1319381957415fa9de64e8e473433ff88c",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "chemical/safety-valve-shutoff-exception",
+      "status": "완료",
+      "blob": "6c5e49dac3a72f8ee3a75f58fb84eb7d8075ad34",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "chemical/spontaneous-combustion",
+      "status": "완료",
+      "blob": "e6f126f51cf2ec210d93acb42d2e4b83cc7b6b6e",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "chemical/toxicity-indices",
+      "status": "완료",
+      "blob": "db840d98682279fa9f28e95335e05ef774aafc71",
+      "images": [],
+      "flags": [
+        "수록 기출처럼 두 물질의 혼합비가 유지되는 경우에는 현재 혼합물의 총농도를 비의 합으로 나누어 허용 총농도를 구함"
+      ]
+    },
+    {
+      "slug": "construction/construction-hazard-plan-documents",
+      "status": "완료",
+      "blob": "0a553df03f42151d272a543f525bd0b065277eaf",
+      "images": [],
+      "flags": [
+        "<p>기출문제는 시행 당시 법령으로 판단하고 실제 업무에는 확인일 기준 현행 원문을 적용함</p>",
+        "- <a href=\"https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029039503\">산업안전보건법 시행령 제42조</a>"
+      ]
+    },
+    {
+      "slug": "construction/demolition-methods",
+      "status": "미시작",
+      "blob": "cf4528b2faabb175f11fd799db739015ec511ca1"
+    }
+  ]
+}

@@ -20,6 +20,11 @@ on:
       - 'public/**fire**'
       - 'scripts/*fire*'
   workflow_dispatch:
+    inputs:
+      legacy_preview:
+        description: 'Run historical pre-consolidation private-preview browser specifications (not current public release QA)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -53,6 +58,7 @@ jobs:
           npm install --prefix /tmp/getpasslab-browser-tools --no-package-lock playwright@1.62.1
           /tmp/getpasslab-browser-tools/node_modules/.bin/playwright install --with-deps chromium
       - name: New certification navigation, image zoom and existing question popups
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.legacy_preview }}
         env:
           QA_PLAYWRIGHT_MODULE: /tmp/getpasslab-browser-tools/node_modules/playwright
           QA_BASE_URL: http://127.0.0.1:4321
@@ -68,6 +74,7 @@ jobs:
           curl -fsS "$QA_BASE_URL/" > /dev/null
           node scripts/qa-fire-safety-level2-launch.cjs
       - name: Existing 73 chapters and 32 technical SVGs at four viewport widths
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.legacy_preview }}
         env:
           QA_PLAYWRIGHT_MODULE: /tmp/getpasslab-browser-tools/node_modules/playwright
           QA_BASE_URL: http://127.0.0.1:4321
@@ -82,6 +89,7 @@ jobs:
           done
           node scripts/qa-fire-safety-level2-bulk.cjs
       - name: Priority five chapters, diagrams, navigation and linked practice
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.legacy_preview }}
         env:
           QA_PLAYWRIGHT_MODULE: /tmp/getpasslab-browser-tools/node_modules/playwright
           QA_BASE_URL: http://127.0.0.1:4321
@@ -96,22 +104,26 @@ jobs:
           done
           node scripts/qa-fire-priority-chapters.cjs
       - name: Whole-panel lessons, enlarged details and practice links
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.legacy_preview }}
         env:
           QA_PLAYWRIGHT_MODULE: /tmp/getpasslab-browser-tools/node_modules/playwright
           QA_SERVE_DIST: 1
           QA_OUTPUT_DIR: qa-results/fire-full-panels
         run: node scripts/qa-fire-full-panels.cjs
       - name: Phase-two practice illustrations and linked questions
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.legacy_preview }}
         env:
           QA_PLAYWRIGHT_MODULE: /tmp/getpasslab-browser-tools/node_modules/playwright
           QA_OUTPUT_DIR: qa-results/fire-practice-phase2
         run: node scripts/qa-fire-practice-phase2.cjs
       - name: Original 22-unit plan coverage and four new chapters
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.legacy_preview }}
         env:
           QA_PLAYWRIGHT_MODULE: /tmp/getpasslab-browser-tools/node_modules/playwright
           QA_OUTPUT_DIR: qa-results/fire-original-plan
         run: node scripts/qa-fire-original-plan.cjs
       - name: Fire chapter practice and full mock exam
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.legacy_preview }}
         env:
           QA_PLAYWRIGHT_MODULE: /tmp/getpasslab-browser-tools/node_modules/playwright
           QA_BASE_URL: http://127.0.0.1:4321
@@ -126,6 +138,7 @@ jobs:
           done
           node scripts/qa-fire-practice.cjs
       - name: Actual published questions, chapter feedback and full exams
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.legacy_preview }}
         env:
           QA_PLAYWRIGHT_MODULE: /tmp/getpasslab-browser-tools/node_modules/playwright
           QA_BASE_URL: http://127.0.0.1:4321
@@ -139,6 +152,27 @@ jobs:
             sleep 1
           done
           node scripts/qa-fire-publication.cjs
+      - name: Build actual public learning release
+        env:
+          SITE_QUESTION_PRACTICE: "false"
+          SITE_ADVERTISING: "false"
+        run: npm run build
+      - name: Validate actual public build and approved holds
+        run: node scripts/check-public-learning-release.mjs
+      - name: Current public fire chapters at four viewport widths
+        env:
+          QA_PLAYWRIGHT_MODULE: /tmp/getpasslab-browser-tools/node_modules/playwright
+          QA_BASE_URL: http://127.0.0.1:4321
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4321 > /tmp/getpasslab-fire-current-preview.log 2>&1 &
+          qa_public_pid=$!
+          trap 'kill "$qa_public_pid" 2>/dev/null || true' EXIT
+          for qa_attempt in $(seq 1 30); do
+            if curl -fsS "$QA_BASE_URL/" > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS "$QA_BASE_URL/" > /dev/null
+          node scripts/qa-fire-current-public.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
