@@ -1,0 +1,112 @@
+{
+  "base": "58a25278",
+  "method": "Source status, image/link references, explicit provenance keywords; not external similarity or rendered-page verification.",
+  "rows": [
+    {
+      "slug": "mechanical/forklift-safety",
+      "status": "완료",
+      "blob": "cf394c8b9528802e31599705759916a5a0373530",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/industrial-robot-safety",
+      "status": "완료",
+      "blob": "bb44ac329891e50367c0b2d558d7371f5186859e",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/machine-safety-six",
+      "status": "미시작",
+      "blob": "ad5e82f69469b4bd5711267d4124383653957ece"
+    },
+    {
+      "slug": "mechanical/machine-tools-safety",
+      "status": "완료",
+      "blob": "e331a8429bf1e4383f87d831acf73b3273d8940d",
+      "images": [
+        "/images/industrial-safety/lathe-motion-illustrated-v3.webp",
+        "/images/industrial-safety/milling-motion-illustrated-v1.webp",
+        "/images/industrial-safety/drill-motion-illustrated-v1.webp",
+        "/images/industrial-safety/planer-motion-illustrated-v1.webp"
+      ],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/mold-safety",
+      "status": "완료",
+      "blob": "3c8891ba75866e3953bed7f6313331887600d845",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/parallel-mesh-opening",
+      "status": "미시작",
+      "blob": "b02051fed16525b2df49a75450899ac45adc9885"
+    },
+    {
+      "slug": "mechanical/press-device-conditions",
+      "status": "완료",
+      "blob": "a3c4e9df6aa1c29225341f1b93c97d8869bccd10",
+      "images": [],
+      "flags": [
+        "<p class=\"fire-source-note\">확인 근거 · <a href=\"https://www.law.go.kr/행정규칙/방호장치안전인증고시\" target=\"_blank\" rel=\"noopener\">방호장치 안전인증 고시 및 별표 1</a></p>"
+      ]
+    },
+    {
+      "slug": "mechanical/press-safety-devices",
+      "status": "완료",
+      "blob": "766ec7653ca0e466e03b8502ece041efe0554d1e",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/press-shear-force",
+      "status": "미시작",
+      "blob": "9f5324da7c32776a5616f0c70a8da53908d97cf9"
+    },
+    {
+      "slug": "mechanical/roller-stopping-distance",
+      "status": "완료",
+      "blob": "5b495f11e3eb8ba9018f9da4351f69911e03009b",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/roller-surface-speed",
+      "status": "통합",
+      "blob": "1e7d112804647b315ef21e58d0007a70e7a26137"
+    },
+    {
+      "slug": "mechanical/safety-factor",
+      "status": "완료",
+      "blob": "7b9cc6881f208d34113818d156049fb6a7de78b1",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/surging-phenomenon",
+      "status": "완료",
+      "blob": "18473deb918444ee0dbac50f13ef3c7c1a0056ac",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/test-types",
+      "status": "완료",
+      "blob": "77a83be10072ba89cbe65de0536a1347df39714c",
+      "images": [],
+      "flags": []
+    },
+    {
+      "slug": "mechanical/wire-rope-twist-types",
+      "status": "완료",
+      "blob": "b67272a333c783b706f889fd72645b9c2cce9515",
+      "images": [
+        "/images/chapters/wire-rope-twist-types/wire-rope-twist-types.svg"
+      ],
+      "flags": []
+    }
+  ]
+}
