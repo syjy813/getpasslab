@@ -20,8 +20,12 @@ for(const file of fs.readdirSync(root,{recursive:true}).filter(f=>f.endsWith('.m
  const route=prefix+file.split(path.sep)[0]+'/'+fields.slug+'/';
  if(fields.status!=='완료'||held(route)||retired(route))continue;
  const body=source.slice(match[0].length);
- const images=[...body.matchAll(/<img\b[^>]*\bsrc=["'](\/images\/[^"']+)["'][^>]*>|!\[[^\]]*\]\((\/images\/[^)\s]+)\)/g)].map(m=>m[1]||m[2]);
- rows.push({route,title:fields.title,subject:file.split(path.sep)[0],order:Number(fields.order),images});
+ // Closed modal placeholders are not reading-surface images; their contents
+ // are checked separately after opening the corresponding zoom control.
+ const readingBody=body.replace(/<dialog\b[^>]*>[\s\S]*?<\/dialog>/gi,'');
+ const images=[...readingBody.matchAll(/<img\b[^>]*\bsrc=["'](\/images\/[^"']+)["'][^>]*>|!\[[^\]]*\]\((\/images\/[^)\s]+)\)/g)].map(m=>m[1]||m[2]);
+ const zoomControls=[...readingBody.matchAll(/<button\b[^>]*\baria-controls=["'](?:fire-bulk-image-dialog|image-dialog)["'][^>]*>/g)].length;
+ rows.push({route,title:fields.title,subject:file.split(path.sep)[0],order:Number(fields.order),images,zoomControls});
 }
 assert.equal(rows.length,18,'approved current public fire chapter count');
 assert.equal(new Set(rows.map(r=>r.route)).size,rows.length);
@@ -53,22 +57,38 @@ const report={base,publicChapters:rows.length,held:[],redirects:[],cases:[],erro
     assert.equal(await page.locator('h1').textContent(),row.title,row.route);
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://getpasslab.co.kr'+row.route);
     assert.equal(await page.locator('[data-open],[data-practice-open],[data-fire-practice-entry],[data-fire-payload],.adfit-placement').count(),0,row.route+': paused features');
-    const imgs=page.locator('article img[src^="/images/"]');
+    console.log('[Fire public case]',width,row.route);
+    const imgs=page.locator('article img[src^="/images/"]:not(dialog img)');
     assert.deepEqual(await imgs.evaluateAll(es=>es.map(e=>e.getAttribute('src'))),row.images,row.route+': source image order');
     for(const img of await imgs.all()){
+     assert(await img.isVisible(),row.route+': reading image unexpectedly hidden: '+await img.getAttribute('src'));
      await img.scrollIntoViewIfNeeded();
      await img.evaluate(e=>e.decode());
      assert(await img.evaluate(e=>e.naturalWidth>0&&e.naturalHeight>0&&!!e.alt),row.route+': image decoded with alt');
     }
-    for(const button of await page.locator('article button[data-fire-src],article button.zoom-button').all()){
-     if(!await button.isVisible())continue;
+    const controls=page.locator('article button[data-fire-src],article button.zoom-button');
+    assert.equal(await controls.count(),row.zoomControls,row.route+': all authored zoom controls present');
+    let zoomCount=0;
+    for(const button of await controls.all()){
+     assert(await button.isVisible(),row.route+': zoom control unexpectedly hidden');
      await button.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+     const expected=await button.evaluate(e=>({src:e.dataset.fireSrc||e.closest('figure').querySelector('img').getAttribute('src'),dialog:e.getAttribute('aria-controls')}));
+     const before=await page.evaluate(()=>({x:scrollX,y:scrollY,style:document.body.getAttribute('style')||''}));
      await button.click();
-     const dialog=page.locator('dialog[open]');
+     const dialog=page.locator('dialog[id="'+expected.dialog+'"][open]');
      await dialog.waitFor();
+     assert.equal(await page.locator('dialog[open]').count(),1,row.route+': one active dialog');
+     const enlarged=dialog.locator('img');
+     assert.equal(await enlarged.count(),1,row.route+': enlarged image count');
+     assert(await enlarged.isVisible(),row.route+': enlarged image hidden');
+     await enlarged.evaluate(e=>e.decode());
+     assert.equal(await enlarged.getAttribute('src'),expected.src,row.route+': zoom shows corresponding image');
+     assert(await enlarged.evaluate(e=>e.naturalWidth>0&&e.naturalHeight>0&&!!e.alt),row.route+': enlarged image decoded with alt');
      await page.keyboard.press('Escape');
      await dialog.waitFor({state:'hidden'});
+     await page.waitForFunction(b=>Math.abs(scrollX-b.x)<=1&&Math.abs(scrollY-b.y)<=1&&(document.body.getAttribute('style')||'')===b.style,before);
      assert(await button.evaluate(e=>e===document.activeElement),row.route+': zoom focus restoration');
+     zoomCount++;
     }
     const layout=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth,math:document.querySelectorAll('.katex-error').length,links:[...document.querySelectorAll('main a[href]')].map(e=>new URL(e.href).pathname)}));
     assert(layout.scroll<=layout.width+1,row.route+': horizontal overflow at '+width);
@@ -81,7 +101,7 @@ const report={base,publicChapters:rows.length,held:[],redirects:[],cases:[],erro
      assert.equal(await link.count(),expected?1:0,row.route+': '+rel);
      if(expected)assert.equal(await link.getAttribute('href'),expected.route,row.route+': '+rel+' order');
     }
-    report.cases.push({route:row.route,width,images:row.images.length,passed:true});
+    report.cases.push({route:row.route,width,images:row.images.length,zoomCount,passed:true});
    }
    await context.close();
   }
