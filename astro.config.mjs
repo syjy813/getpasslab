@@ -1,4 +1,5 @@
 import chapterConsolidations from './src/config/chapterConsolidations.json';
+import retiredFacilityLogoThumbnails from './src/config/retiredFacilityLogoThumbnails.json';
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
@@ -32,6 +33,10 @@ const facilityAssets = {
     'astro:build:done': async ({ dir }) => {
       assertPublicSectorVisuals();
       assertBulkVisuals();
+      // Preserve archival source bytes, but do not publish the branded thumbnails.
+      for (const slug of Object.keys(retiredFacilityLogoThumbnails)) {
+        rmSync(join(fileURLToPath(dir), 'images', 'facility-career', 'list-thumbnails', `${slug}.webp`), { force: true });
+      }
       rmSync(join(fileURLToPath(dir), 'images', 'facility-drafts'), { recursive: true, force: true });
       for (const [number, slug] of Object.entries(facilityAssetArticles)) {
         const file = join(facilityDir, `${slug}.md`);
