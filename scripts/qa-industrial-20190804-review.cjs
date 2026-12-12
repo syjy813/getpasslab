@@ -1,9 +1,10 @@
 const {chromium}=require(process.env.QA_PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const {createHash}=require('node:crypto'),{pathToFileURL}=require('node:url');
+const {createHash}=require('node:crypto');
+const {chapters,checkCurrentQuestionPayload}=require('./current-20190804-review.cjs');
 const audit='docs/audits/2026-10-06-industrial-20190804-full-review';
 const review=JSON.parse(fs.readFileSync(audit+'/review.json'));
-review.chapters=require('./current-20190804-review.cjs').chapters(review.chapters);
+review.chapters=chapters(review.chapters);
 const questions=JSON.parse(fs.readFileSync('src/data/questions/industrial-safety.json')).filter(q=>q.id.startsWith('20190804_')).sort((a,b)=>a.number-b.number);
 const registry=JSON.parse(fs.readFileSync('src/data/question-assets/industrial-safety.json'));
 const { retired, currentQuestions, checkRedirect, openChapter } = require('./current-chapter-consolidations.cjs');
@@ -16,8 +17,7 @@ const save=()=>fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(res
 let browser;
 (async()=>{
  for(const row of review.articles){const route=new URL(row.url).pathname;if(held(route)){await checkHeldHttp(base,route);continue;}const response=await fetch(base+route);assert.equal(response.status,200);assert.equal(hash(Buffer.from(await response.arrayBuffer())),hash(fs.readFileSync('dist'+route+'index.html')));result.exactHtmlMatches++}
- const payload=await fetch(base+review.questionPayload.path);assert.equal(payload.status,200);assert.equal(hash(Buffer.from(await payload.arrayBuffer())),review.questionPayload.sha256);
- const built=(await import(pathToFileURL(path.resolve('dist'+review.questionPayload.path)))).default;for(const q of questions)assert.deepEqual(built.find(row=>row.id===q.id),q);
+ await checkCurrentQuestionPayload(base);
  const images={};for(const row of registry.filter(r=>r.id.startsWith('20190804_'))){const file=fs.readdirSync('dist/_astro').find(f=>f.startsWith(row.id+'.')&&f.endsWith('.png'));assert(file);const url='/_astro/'+file,response=await fetch(base+url);assert.equal(response.status,200);assert.equal(hash(Buffer.from(await response.arrayBuffer())),hash(fs.readFileSync('dist'+url)));images[row.id]={url,width:row.width,height:row.height}}
  browser=await chromium.launch({executablePath:process.env.QA_BROWSER_EXECUTABLE});
  await Promise.all([320,390,1440].map(async width=>{
