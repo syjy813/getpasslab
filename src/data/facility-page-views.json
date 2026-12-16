@@ -14,7 +14,7 @@
     "requestedEndDate": "yesterday",
     "timeZone": "Asia/Seoul"
   },
-  "fetchedAt": "2026-12-15T18:54:46.589Z",
+  "fetchedAt": "2026-12-16T11:21:31.804Z",
   "articleCount": 49,
   "recordedArticleCount": 26,
   "totalArticleViews": 131,
@@ -7563,7 +7563,7 @@
     "hour": 9,
     "minute": 0
   },
-  "sourceCommit": "492bd0de15824d0b9cc2f1d11962fcb4e77c6971",
+  "sourceCommit": "41ee8e1e64480c5a83f784dcf243a4afe2b7101e",
   "certifications": {
     "schemaVersion": 1,
     "source": "GA4 Data API",
@@ -7580,7 +7580,7 @@
       "requestedEndDate": "yesterday",
       "timeZone": "Asia/Seoul"
     },
-    "fetchedAt": "2026-12-15T18:54:46.589Z",
+    "fetchedAt": "2026-12-16T11:21:31.804Z",
     "articleCount": 348,
     "recordedArticleCount": 273,
     "totalArticleViews": 5205,
@@ -61469,6 +61469,6 @@
       "hour": 9,
       "minute": 0
     },
-    "sourceCommit": "492bd0de15824d0b9cc2f1d11962fcb4e77c6971"
+    "sourceCommit": "41ee8e1e64480c5a83f784dcf243a4afe2b7101e"
   }
 }
