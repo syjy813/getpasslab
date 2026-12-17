@@ -6,6 +6,7 @@ const { redirects, retired, checkRedirect }=require('./current-chapter-consolida
 const prefix='/fire-safety-manager-level2/written/fire-safety-practice/';
 const routeFor=slug=>prefix+slug+'/';
 const destinationFor=route=>redirects[route.slice(0,-1)]||route;
+const { checkPanelSteps }=require('./current-fire-panel-qa.cjs');
 const briefs=JSON.parse(fs.readFileSync('docs/audits/2026-10-27-fire-priority-chapters/figure-briefs.json')).figures;
 const chapters=fs.readdirSync('src/content/chapters/fire-safety-manager-level2/fire-safety-practice').map(n=>fs.readFileSync('src/content/chapters/fire-safety-manager-level2/fire-safety-practice/'+n,'utf8')).sort((a,b)=>Number(a.match(/^order: ([\d.]+)/m)[1])-Number(b.match(/^order: ([\d.]+)/m)[1]));
 const slugs=chapters.map(s=>s.match(/^slug: "([^"]+)"/m)[1]).filter(slug=>!retired(routeFor(slug)));
@@ -35,7 +36,7 @@ fs.mkdirSync(dir,{recursive:true});
    await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());
    const image=await img.evaluate(e=>({src:new URL(e.currentSrc).pathname,width:e.getBoundingClientRect().width,alt:e.alt,naturalWidth:e.naturalWidth}));
    assert.equal(image.src,'/images/fire-safety-manager-level2/'+row.file);assert.equal(image.naturalWidth,row.sourceWidth||380);assert(image.alt);
-   if(row.sourceWidth===1536){assert.equal(await page.locator('.fire-panel-step').count(),redirected?2:3,'full-panel detail windows');}else{assert(image.width*22/380>=13,'secondary label size '+image.width);assert(image.width*24/380>=14,'core label size '+image.width);}
+   if(row.sourceWidth===1536){await checkPanelSteps(page,row.chapterId,['FSM2-078','FSM2-079'].includes(row.chapterId)?2:3,assert);}else{assert(image.width*22/380>=13,'secondary label size '+image.width);assert(image.width*24/380>=14,'core label size '+image.width);}
    await figure.screenshot({path:`${dir}/${row.chapterId}-figure-${width}.png`});
    const button=figure.locator('.fire-bulk-zoom');await button.evaluate(e=>e.scrollIntoView({block:'center'}));
    const before=await page.evaluate(()=>({y:scrollY,style:document.body.getAttribute('style')||''}));await button.click();
