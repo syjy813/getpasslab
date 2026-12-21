@@ -26,3 +26,11 @@ article .fire-panel-dialog .fire-panel-artwork{width:1280px;min-width:1280px}
 article .fire-panel-dialog .fire-panel-artwork img{position:absolute;left:0;top:var(--panel-offset);margin:0}
 @media(max-width:767px){article .fire-panel-section+.fire-panel-section{margin-top:24px;padding-top:24px}}
 @media(max-width:767px){article .fire-panel-lesson .fire-panel-overview figcaption strong{font-size:16px}}
+
+/* Consolidated lessons keep figures as standalone blocks instead of legacy lesson wrappers. */
+article .fire-panel-overview figure:has(.fire-panel-artwork){max-width:none;width:100%}
+article .fire-panel-overview figure:has(.fire-panel-artwork) .fire-panel-artwork img{position:absolute;left:0;top:var(--panel-offset);display:block;width:100%;max-width:none;height:auto;margin:0}
+article .fire-panel-overview figcaption strong{font-size:17px;line-height:1.5;font-weight:700}
+@media(max-width:767px){article .fire-panel-overview figcaption strong{font-size:16px}}
+/* Preserve SVG enlargement at 760px while allowing detailed receiver panels to be read. */
+article .fire-original-dialog .fire-bulk-zoom-scroll img[src$=".webp"]{width:1000px;min-width:1000px;max-width:none;height:auto}
