@@ -168,7 +168,7 @@ legalReview: true
 **보일러 종류·용량·연료·관리구역을 먼저 확인하고, 자격표와 비고를 함께 대조하자.** 선임 가능 여부를 판단할 때 가장 정확한 출발점이다.
 
 
-## 공식 확인 링크
+## 참고 자료
 
 - [국가법령정보센터 — 에너지이용 합리화법 시행규칙 제31조의26·제31조의27](https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=116891)
 - [국가법령정보센터 — 별표 3의9 (2025년 10월 1일 개정)](https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=157237517&gubun=)

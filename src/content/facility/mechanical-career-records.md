@@ -186,7 +186,7 @@ legalReview: true
 기계설비유지관리자 등급은 경력의 양을 판단하고, 경력신고는 그 경력의 근거를 확인하는 과정이다. 지금 당장 수첩 발급 대상이 아니더라도, 근무 중인 현장의 담당업무와 공식 서류 발급 가능성부터 확인해 두면 좋다.
 
 
-## 공식 참고 링크
+## 참고 자료
 
 - [국가법령정보센터 — 기계설비법 시행규칙 제8조의3](https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=285589&efYd=20260601)
 - [대한기계설비건설협회 — 최초경력신고·서류·수수료 안내](https://career.kmcca.or.kr/yuji/bbs/selectBoardList.do?bbsId=10000000000000000225&bbsView=HTML)

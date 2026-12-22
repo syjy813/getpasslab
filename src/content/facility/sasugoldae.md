@@ -151,3 +151,10 @@ legalReview: false
 - [[사수골대 ep.3-2 희망편] 골프장 시설관리: 시설팀의 일이 분명한 골프장을 찾습니다](/facility-management/career/sasugoldae-golf-course-hope/)
 - [[사수골대 ep.4-1 절망편] 대학교 시설관리: 방학보다 먼저 봐야 할 당직표와 담당 건물](/facility-management/career/sasugoldae-university-despair/)
 - [[사수골대 ep.4-2 희망편] 대학교 시설관리: 설비 정비와 공사 관리, 내가 쌓을 경력을 고릅니다](/facility-management/career/sasugoldae-university-hope/)
+
+## 참고 자료
+
+기존 자료 확인일: 2026-11-13
+
+- 시설관리 커뮤니티 및 관련 공개 글, 사수골대·호백병마 용례: 현장에서 쓰이는 비공식 별칭을 설명하기 위한 자료입니다. 공식 시설 분류나 업무강도 순위로 사용하지 않습니다.
+- 스포츠센터·수영장·동촌골프클럽·국립한밭대학교 등의 시설관리 채용 공고와 충청북도학생수련원 학생수영장 직원 업무 안내: 조사 당시 개별 시설의 직무분장 사례입니다. 현재 채용하거나 모든 사업장의 업무·급여가 동일하다는 뜻이 아닙니다.

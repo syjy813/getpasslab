@@ -174,3 +174,10 @@ legalReview: false
 다음에는 호병백마의 두 번째 주인공, 병원 시설관리를 살펴본다.
 
 [절망편 함께 읽기](/facility-management/career/hobyeongbaekma-hotel-despair/)
+
+## 참고 자료
+
+기존 자료 확인일: 2026-11-10
+
+- Marriott Careers, Courtyard by Marriott Seoul Times Square Engineering Supervisor(시설 주임급 직무 설명): 해당 호텔의 설비관리·운영 직무 설명을 참고했습니다.
+- 개별 주임급 모집 사례이며 호텔별 신입 교육, 경력 인정 및 업무분장이 동일함을 뜻하지 않습니다. 본문의 성장 경로는 지원 전 확인을 돕는 해설입니다.

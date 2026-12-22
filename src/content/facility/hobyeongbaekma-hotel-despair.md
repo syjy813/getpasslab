@@ -133,3 +133,10 @@ legalReview: false
 희망편에서는 같은 호텔 시설관리가 누군가에게는 의미 있는 첫 직장이 될 수 있는 이유를 살펴본다.
 
 [희망편 이어 읽기](/facility-management/career/hobyeongbaekma-hotel-hope/)
+
+## 참고 자료
+
+기존 자료 확인일: 2026-11-10
+
+- Marriott Careers, Courtyard by Marriott Seoul Times Square Engineering Supervisor(시설 주임급 직무 설명): 해당 호텔의 직무 설명을 참고했습니다.
+- 호텔에서 일어날 수 있는 업무분장 문제는 가상 상황으로 설명했습니다. 개별 호텔의 주임급 설명을 신입 시설직 전체의 업무·교육 조건으로 일반화하지 않습니다.

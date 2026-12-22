@@ -244,3 +244,10 @@ legalReview: false
 대학·대형병원 시설직을 따로 봐야 하는 이유다.
 
 [병원 희망편 보기](/facility-management/career/hobyeongbaekma-hospital-hope/) · [병원 절망편 보기](/facility-management/career/hobyeongbaekma-hospital-despair/)
+
+## 참고 자료
+
+기존 자료 확인일: 2026-11-13
+
+- 서울대학교병원 2026년도 하반기 신규 직원 채용 공고 및 강원대학교병원 2025~2026 업무협력직 채용 공고: 직군·지원자격·채용형태가 나뉘는 개별 사례입니다.
+- 서울아산병원 채용안내(복리후생): 병원에서 안내한 복리후생 제도를 참고했으며 특정 시설직에 적용되는지는 고용형태와 해당 모집공고로 확인해야 합니다.
