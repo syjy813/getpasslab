@@ -205,6 +205,15 @@
   .facility-page .facility-feed > .facility-card:not(.facility-card--text){
     grid-template-columns:minmax(0,1fr) 270px
   }
+  /* Desktop editorial feed typography: Tossfeed reference, 22px heading and 17px summary. */
+  .facility-feed .facility-card:not(.facility-card--text) .facility-card-title{
+    font-size:22px;
+    line-height:1.4
+  }
+  .facility-feed .facility-card:not(.facility-card--text) .facility-card-description{
+    font-size:17px;
+    line-height:27px
+  }
 }
 
 
@@ -308,3 +317,5 @@
 /* The same 4:3 image serves the list and restored article hero. */
 .facility-article-hero{margin:var(--space-6) 0}
 .facility-article-hero img{box-sizing:border-box;display:block;width:100%;max-width:100%;height:auto;aspect-ratio:auto 4/3;object-fit:contain;border:1px solid var(--gray-200);border-radius:var(--radius-lg)}
+
+.facility-article-hero figcaption{margin-top:var(--space-2);font-style:italic}

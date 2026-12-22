@@ -60,7 +60,6 @@ const pageTitle = page === 1 ? metadata.title : `${category.name} ${page}페이�
     <header class="facility-intro facility-category-header">
       <h1 class="gpl-h1">{category.name}</h1>
       <p class="gpl-body">{archive ? category.description : metadata.description}</p>
-      <span class="gpl-caption">총 {articles.length}편{!archive && articles.length > 0 ? ` · ${offset + 1}–${offset + visible.length}번째 글` : ''}</span>
       {archive && <p><a href={withBase(facilityCategoryPath(parent.slug))}>{parent.name} 전체보기 →</a></p>}
     </header>
     <section class="facility-section facility-category-list" aria-label={`${category.name} 콘텐츠`}>

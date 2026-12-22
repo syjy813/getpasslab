@@ -77,3 +77,27 @@ export const facilityCovers: Partial<Record<string, FacilityCover>> = {
   ...legacyFacilityCovers,
   ...editorialFacilityCovers,
 };
+
+// Existing editorial alt text and caption travel with the shared representative image.
+export const editorialCoverMeta: Partial<Record<string, { alt: string; caption: string }>> = {
+  "hvac-map": { alt: "기계실과 여러 층의 중앙 냉난방을 표현한 건물 단면 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
+  "pump-pressure": { alt: "산업용 펌프와 압력계 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
+  "ahu-filter": { alt: "공조기 필터와 송풍기 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
+  "chiller-tower": { alt: "냉동기·냉각탑·순환펌프를 표현한 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
+  "condensation": { alt: "차가운 보온 배관에 물방울이 맺힌 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
+  "entry-job-sample": { alt: "채용 서류와 기계실 모형 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
+  "employer-pay": { alt: "서로 다른 근무시설과 계약 문서를 표현한 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
+  "energy-license-jobs": { alt: "자격 파일과 보일러 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
+  "hvac-building-license": { alt: "두 자격 파일과 냉난방 설비 및 건물 설비 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
+  "recruitment-timing": { alt: "채용 달력과 철도·전력 시설을 표현한 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
+  "highrise-water": { alt: "고층 건물과 지하 급수펌프 장비를 표현한 단면 일러스트", caption: "대표 이미지: 설명을 위해 제작한 일러스트이며 실제 사업장·장비·자격증을 재현한 것이 아니다." },
+  "sump-alarm": { alt: "지하 집수정과 배수펌프 및 경보 장치의 개념 일러스트", caption: "대표 이미지: 설명을 위해 제작한 일러스트이며 실제 사업장·장비·자격증을 재현한 것이 아니다." },
+  "bms-alarms": { alt: "중앙감시실과 설비 상태 화면을 표현한 일러스트", caption: "대표 이미지: 설명을 위해 제작한 일러스트이며 실제 사업장·장비·자격증을 재현한 것이 아니다." },
+  "valve-identification": { alt: "다양한 배관 밸브를 표현한 시설관리 일러스트", caption: "대표 이미지: 설명을 위해 제작한 일러스트이며 실제 사업장·장비·자격증을 재현한 것이 아니다." },
+  "winter-freeze": { alt: "겨울 외부 계량기함과 보온 배관 일러스트", caption: "대표 이미지: 설명을 위해 제작한 일러스트이며 실제 사업장·장비·자격증을 재현한 것이 아니다." },
+  "industrial-safety-jobs": { alt: "안전 자격책과 안전모, 기계설비를 표현한 일러스트", caption: "대표 이미지: 설명을 위해 제작한 일러스트이며 실제 사업장·장비·자격증을 재현한 것이 아니다." },
+  "hazard-license-jobs": { alt: "안전 자격책과 설비 보관함 일러스트", caption: "대표 이미지: 설명을 위해 제작한 일러스트이며 실제 사업장·장비·자격증을 재현한 것이 아니다." },
+  "combined-recruitment": { alt: "여러 채용분야 문서와 물류시설 일러스트", caption: "대표 이미지: 설명을 위해 제작한 일러스트이며 실제 사업장·장비·자격증을 재현한 것이 아니다." },
+  "shifts-calendar": { alt: "교대근무를 표현한 두 시계와 달력 일러스트", caption: "대표 이미지: 설명을 위해 제작한 일러스트이며 실제 사업장·장비·자격증을 재현한 것이 아니다." },
+  "ncs-job-description": { alt: "직무기술서와 설비실 모형 일러스트", caption: "대표 이미지: 설명을 위해 제작한 일러스트이며 실제 사업장·장비·자격증을 재현한 것이 아니다." },
+};

@@ -18,7 +18,7 @@ const picks = ['first-job', 'shifts-and-pay', 'statutory-appointments'];
     <p>어떤 시설에서 일할지, 근무 조건은 어떻게 비교할지<br />첫 출근을 앞두고 궁금한 것부터 찾아보세요.</p>
   </section>
   <section class="facility-section">
-    <div class="facility-section-head"><h2 class="gpl-h2">주제별로 읽기</h2><a href="/facility-management/">전체 {articles.length}편 →</a></div>
+    <div class="facility-section-head"><h2 class="gpl-h2">주제별로 읽기</h2></div>
     <nav class="facility-category-grid" aria-label="매거진 주제">
       {topics.map(topic => <a class="facility-category-link" href={facilityCategoryPath(topic.slug)}>
         <span class="facility-category-icon"><FacilityIcon name={topic.icon} /></span>
