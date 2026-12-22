@@ -96,7 +96,7 @@
 }
 .facility-page .facility-card:is(:hover,:focus-visible){box-shadow:none}
 .facility-card-cover{box-sizing:border-box;display:block;width:100%;overflow:hidden;border:1px solid var(--gray-200);border-radius:var(--radius-lg);background:var(--gray-100);transition:border-color 180ms ease,box-shadow 180ms ease}
-.facility-card-cover img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.facility-card-cover img{display:block;width:100%;height:auto;aspect-ratio:auto 4/3;object-fit:contain}
 .facility-card-content{display:flex;flex:1;flex-direction:column;align-items:start;min-width:0;padding:var(--space-3) 0}
 .facility-card-title{display:block;font-size:var(--fs-h4);font-weight:var(--fw-bold);
   line-height:1.45;color:var(--gray-900);word-break:keep-all;overflow-wrap:anywhere;transition:color 180ms ease}
@@ -171,7 +171,7 @@
   align-items:center;
   gap:var(--space-4)
 }
-.facility-feed .facility-card-cover{aspect-ratio:3/2}
+.facility-feed .facility-card-cover{aspect-ratio:4/3}
 .facility-feed .facility-card-cover img{height:100%}
 .facility-feed .facility-card:not(.facility-card--text) .facility-card-content{padding:0}
 .facility-feed .facility-card:not(.facility-card--text) .facility-card-title{
@@ -304,3 +304,7 @@
 .facility-page .facility-card--lead,
 .facility-category-nav a,
 .facility-empty{background:var(--white)}
+
+/* The same 4:3 image serves the list and restored article hero. */
+.facility-article-hero{margin:var(--space-6) 0}
+.facility-article-hero img{box-sizing:border-box;display:block;width:100%;max-width:100%;height:auto;aspect-ratio:auto 4/3;object-fit:contain;border:1px solid var(--gray-200);border-radius:var(--radius-lg)}
