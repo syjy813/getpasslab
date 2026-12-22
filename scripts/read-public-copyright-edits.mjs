@@ -12,7 +12,21 @@ const referenceRows = JSON.parse(fs.readFileSync('docs/audits/2026-12-22-referen
 // The exact 2026-12-22 source-note edits are reversed only for historical
 // assertions, never for rendered output. A separate current-blob check
 // below rejects changes outside the user-approved editorial delta.
+const followupRows = JSON.parse(fs.readFileSync('docs/audits/2026-12-22-reference-editorial/followup-delta.json','utf8')).files;
+function beforeFollowupEdits(file, bytes) {
+  const row = followupRows[file];
+  if (!row || blob(bytes) !== row.afterBlob) return bytes;
+  let text = bytes.toString('utf8');
+  for (const edit of [...row.replacements].reverse()) {
+    assert.equal(text.split(edit.current).length, 2, file+': exact factual follow-up');
+    text = text.replace(edit.current, edit.previous);
+  }
+  const prior = Buffer.from(text,'utf8');
+  assert.equal(blob(prior),row.beforeBlob,file+': pre-follow-up exact source preserved');
+  return prior;
+}
 function beforeReferenceEditorialEdits(file, bytes) {
+  bytes = beforeFollowupEdits(file, bytes);
   const row = referenceRows[file];
   if (!row || blob(bytes) !== row.afterBlob) return bytes;
   let text = bytes.toString('utf8');
@@ -46,10 +60,16 @@ export function beforePublicCopyrightEdits(file, bytes) {
   return original;
 }
 export function assertPublicCopyrightEdits() {
+  assert.equal(Object.keys(followupRows).length, 4);
+  for (const [file,row] of Object.entries(followupRows)) {
+    const current = fs.readFileSync(file);
+    assert.equal(blob(current),row.afterBlob,file+': exact reviewed follow-up');
+    assert.equal(blob(beforeFollowupEdits(file,current)),row.beforeBlob,file+': historical source');
+  }
   assert.equal(Object.keys(referenceRows).length, 22);
   for (const [file,row] of Object.entries(referenceRows)) {
     const current = fs.readFileSync(file);
-    assert.equal(blob(current), row.afterBlob, file+': exact approved reference edit');
+    assert.equal(blob(beforeFollowupEdits(file,current)), row.afterBlob, file+': exact approved reference edit');
     assert.equal(blob(beforeReferenceEditorialEdits(file, current)), row.beforeBlob, file+': pre-reference source preserved');
   }
   assert.equal(Object.keys(rows).length, 23);
