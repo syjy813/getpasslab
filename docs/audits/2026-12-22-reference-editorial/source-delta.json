@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "scope": "User-approved: 19 series reference notes and 2 heading labels only; preserve original bodies and historical review guards",
+  "scope": "User-approved: 19 series reference notes and 2 heading labels only; preserve original bodies and historical review guards; 2026-12-22 follow-up: one scoped statutory amendment timing correction",
   "files": {
     "src/content/facility/hobyeongbaekma.md": {
       "beforeBlob": "d8474af2e4389adf4938921f43654ee31a82bff5",
@@ -148,6 +148,29 @@
       "kind": "heading",
       "current": "## 참고 자료\n",
       "previous": "## 공식 참고 링크\n"
+    },
+    "src/content/facility/statutory-appointments.md": {
+      "beforeBlob": "4f27d3c4e61a44b0480a37cc72b9ebf9a1b782d3",
+      "afterBlob": "2f49db5f06d66377e11b28bc7facf5508dc2077f",
+      "kind": "replace",
+      "replacements": [
+        {
+          "previous": "updatedAt: '2026-11-05'",
+          "current": "updatedAt: '2026-12-22'"
+        },
+        {
+          "previous": "기계설비법 법률 제21813호 개정문·부칙\n  url: https://law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=013114&lsRvsGubun=all\n  note: 2026-06-16 공포·2026-12-17 시행 예정 · 2026-11-05 재대조",
+          "current": "기계설비법 법률 제21813호 개정법 시행본\n  url: https://www.law.go.kr/LSW/lsInfoP.do?efYd=20261217&lsiSeq=286983\n  note: 2026-06-16 공포·2026-12-17 시행 · 시행일과 개정 내용만 2026-12-22 확인"
+        },
+        {
+          "previous": "한편 [2026년 6월 16일 공포된 기계설비법 법률 제21813호](https://law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=013114&lsRvsGubun=all)는 **2026년 12월 17일 시행 예정**이다. 이 글의 현행 기준일인 11월 5일에는 아직 시행 전이므로, 해당 개정 내용을 현행 선임요건에 섞어 적용해서는 안 된다.",
+          "current": "**2026년 12월 22일 보충:** 6월 16일 공포된 [기계설비법 법률 제21813호](https://www.law.go.kr/LSW/lsInfoP.do?efYd=20261217&lsiSeq=286983)는 12월 17일부터 시행 중이다. 개정법 제16조의2와 제17조는 유지관리 기록과 성능점검을 구분하며, 제19조는 선임된 유지관리자의 업무 수행 책임을 명시한다. 선임 자격·등급은 별도의 시행령·시행규칙 기준과 함께 확인해야 한다."
+        },
+        {
+          "previous": "기계설비법의 2026년 12월 17일 시행 예정 개정은 현행 기준과 구분했다.",
+          "current": "기계설비법 개정법의 시행일과 관련 내용은 2026년 12월 22일 별도로 확인해 보충했다."
+        }
+      ]
     }
   }
 }

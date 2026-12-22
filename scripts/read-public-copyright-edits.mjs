@@ -19,6 +19,11 @@ function beforeReferenceEditorialEdits(file, bytes) {
   if (row.kind === 'append') {
     assert(text.endsWith(row.append), file+': exact approved source-note suffix');
     text = text.slice(0, -row.append.length) + row.previousTrailing;
+  } else if (row.kind === 'replace') {
+    for (const edit of [...row.replacements].reverse()) {
+      assert.equal(text.split(edit.current).length, 2, file+': exact approved statutory edit');
+      text = text.replace(edit.current, edit.previous);
+    }
   } else {
     assert.equal(row.kind, 'heading', file+': known reference edit');
     assert.equal(text.split(row.current).length, 2, file+': exact approved heading');
@@ -41,7 +46,7 @@ export function beforePublicCopyrightEdits(file, bytes) {
   return original;
 }
 export function assertPublicCopyrightEdits() {
-  assert.equal(Object.keys(referenceRows).length, 21);
+  assert.equal(Object.keys(referenceRows).length, 22);
   for (const [file,row] of Object.entries(referenceRows)) {
     const current = fs.readFileSync(file);
     assert.equal(blob(current), row.afterBlob, file+': exact approved reference edit');
