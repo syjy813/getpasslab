@@ -1,0 +1,224 @@
+{
+  "articles": [
+    {
+      "slug": "hvac-map",
+      "route": "/facility-management/practice/hvac-map/",
+      "category": "practice",
+      "title": "기계실 도면 한 장으로 이해하는 건물 냉난방 설비의 흐름",
+      "cover": "/images/facility-editorial-20261222/01-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1637,
+      "sourceCount": 2
+    },
+    {
+      "slug": "pump-pressure",
+      "route": "/facility-management/practice/pump-pressure/",
+      "category": "practice",
+      "title": "펌프 흡입·토출 압력, 기계실 점검일지는 어떻게 읽을까?",
+      "cover": "/images/facility-editorial-20261222/02-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1645,
+      "sourceCount": 3
+    },
+    {
+      "slug": "ahu-filter",
+      "route": "/facility-management/practice/ahu-filter/",
+      "category": "practice",
+      "title": "공조기 필터 차압과 풍량: 필터가 막히면 왜 바람이 약해질까?",
+      "cover": "/images/facility-editorial-20261222/03-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1565,
+      "sourceCount": 3
+    },
+    {
+      "slug": "chiller-tower",
+      "route": "/facility-management/practice/chiller-tower/",
+      "category": "practice",
+      "title": "냉동기·냉각탑·펌프는 왜 한꺼번에 움직일까?",
+      "cover": "/images/facility-editorial-20261222/04-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1562,
+      "sourceCount": 3
+    },
+    {
+      "slug": "condensation",
+      "route": "/facility-management/practice/condensation/",
+      "category": "practice",
+      "title": "냉수배관에 맺힌 물, 결로와 누수는 어떻게 다를까?",
+      "cover": "/images/facility-editorial-20261222/05-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1549,
+      "sourceCount": 3
+    },
+    {
+      "slug": "entry-job-sample",
+      "route": "/facility-management/career/entry-job-sample/",
+      "category": "career",
+      "title": "2026년 12월 기준 최근 30일 수도권 시설관리 채용 5건, 신입은 어떤 조건부터 볼까?",
+      "cover": "/images/facility-editorial-20261222/06-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1572,
+      "sourceCount": 5
+    },
+    {
+      "slug": "employer-pay",
+      "route": "/facility-management/career/employer-pay/",
+      "category": "career",
+      "title": "직영·자회사·용역 시설관리, 실제 채용조건 3건을 비교해 보니",
+      "cover": "/images/facility-editorial-20261222/07-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1546,
+      "sourceCount": 3
+    },
+    {
+      "slug": "energy-license-jobs",
+      "route": "/facility-management/career/energy-license-jobs/",
+      "category": "career",
+      "title": "에너지관리기능사로 지원할 수 있는 시설관리 공고는 어디까지일까?",
+      "cover": "/images/facility-editorial-20261222/08-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1560,
+      "sourceCount": 4
+    },
+    {
+      "slug": "hvac-building-license",
+      "route": "/facility-management/career/hvac-building-license/",
+      "category": "career",
+      "title": "공조냉동기계산업기사와 건축설비기사, 실제 공고에서는 어떻게 다를까?",
+      "cover": "/images/facility-editorial-20261222/09-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1580,
+      "sourceCount": 5
+    },
+    {
+      "slug": "recruitment-timing",
+      "route": "/facility-management/career/recruitment-timing/",
+      "category": "career",
+      "title": "공기업 자회사 시설관리 채용은 언제 나올까? 한전FMS·코레일테크 공고 이력",
+      "cover": "/images/facility-editorial-20261222/10-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1588,
+      "sourceCount": 9
+    },
+    {
+      "slug": "highrise-water",
+      "route": "/facility-management/practice/highrise-water/",
+      "category": "practice",
+      "title": "고층 건물 수도꼭지에서는 어떻게 물이 나올까? 급수펌프와 저수조의 역할",
+      "cover": "/images/facility-editorial-second-20261222/11-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1598,
+      "sourceCount": 3
+    },
+    {
+      "slug": "sump-alarm",
+      "route": "/facility-management/practice/sump-alarm/",
+      "category": "practice",
+      "title": "지하 기계실 집수정 경보가 울리면 무엇을 확인해야 할까?",
+      "cover": "/images/facility-editorial-second-20261222/12-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1616,
+      "sourceCount": 2
+    },
+    {
+      "slug": "bms-alarms",
+      "route": "/facility-management/practice/bms-alarms/",
+      "category": "practice",
+      "title": "건물자동제어 BMS에 경보가 뜰 때, 기록과 실제 조치는 어떻게 구별할까?",
+      "cover": "/images/facility-editorial-second-20261222/13-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1580,
+      "sourceCount": 3
+    },
+    {
+      "slug": "valve-identification",
+      "route": "/facility-management/practice/valve-identification/",
+      "category": "practice",
+      "title": "기계실 밸브 이름이 헷갈릴 때: 배관 도면과 실제 장비를 연결하는 법",
+      "cover": "/images/facility-editorial-second-20261222/14-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1573,
+      "sourceCount": 3
+    },
+    {
+      "slug": "winter-freeze",
+      "route": "/facility-management/practice/winter-freeze/",
+      "category": "practice",
+      "title": "겨울철 건물에서 동파가 발생하기 쉬운 곳과 시설관리 점검 포인트",
+      "cover": "/images/facility-editorial-second-20261222/15-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1645,
+      "sourceCount": 4
+    },
+    {
+      "slug": "industrial-safety-jobs",
+      "route": "/facility-management/career/industrial-safety-jobs/",
+      "category": "career",
+      "title": "산업안전기사로 시설관리 취업을 준비한다면: 실제 채용공고의 세 가지 활용 유형",
+      "cover": "/images/facility-editorial-second-20261222/16-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1616,
+      "sourceCount": 4
+    },
+    {
+      "slug": "hazard-license-jobs",
+      "route": "/facility-management/career/hazard-license-jobs/",
+      "category": "career",
+      "title": "위험물기능사는 시설관리에서 어디에 쓰일까? 청사·수련시설·쇼핑몰 사례",
+      "cover": "/images/facility-editorial-second-20261222/17-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1636,
+      "sourceCount": 5
+    },
+    {
+      "slug": "combined-recruitment",
+      "route": "/facility-management/career/combined-recruitment/",
+      "category": "career",
+      "title": "통합채용 86명이라고 모두 시설기사일까? 우체국시설관리단 공고를 모집단위로 읽기",
+      "cover": "/images/facility-editorial-second-20261222/18-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1580,
+      "sourceCount": 1
+    },
+    {
+      "slug": "shifts-calendar",
+      "route": "/facility-management/career/shifts-calendar/",
+      "category": "career",
+      "title": "4조 2교대와 4조 3교대, 28일 근무표를 직접 비교해 보자",
+      "cover": "/images/facility-editorial-second-20261222/19-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1686,
+      "sourceCount": 3
+    },
+    {
+      "slug": "ncs-job-description",
+      "route": "/facility-management/career/ncs-job-description/",
+      "category": "career",
+      "title": "공공기관 시설관리 채용 NCS 직무기술서는 어떻게 읽어야 할까?",
+      "cover": "/images/facility-editorial-second-20261222/20-cover.webp",
+      "width": 1440,
+      "height": 1080,
+      "bodyChars": 1558,
+      "sourceCount": 2
+    }
+  ]
+}

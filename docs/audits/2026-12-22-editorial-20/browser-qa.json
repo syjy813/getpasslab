@@ -1,0 +1,1182 @@
+[
+  {
+    "width": 390,
+    "slug": "hvac-map",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "01-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "01-hvac-map.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "pump-pressure",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "02-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "02-pump-pressure.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "ahu-filter",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "03-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "03-ahu-filter.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 220
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "chiller-tower",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "04-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "04-chiller-tower.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "condensation",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "05-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "05-condensation.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "entry-job-sample",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "06-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 88
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "employer-pay",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "07-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "energy-license-jobs",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "08-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 88
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "hvac-building-license",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "09-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "recruitment-timing",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "10-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "highrise-water",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "11-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "11-highrise-water.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "sump-alarm",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "12-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "12-sump-alarm.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "bms-alarms",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "13-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "13-bms-alarms.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "valve-identification",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "14-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "14-valve-identification.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "winter-freeze",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "15-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "15-winter-freeze.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "industrial-safety-jobs",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "16-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "hazard-license-jobs",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "17-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "combined-recruitment",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "18-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      },
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "shifts-calendar",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "19-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "19-shifts-calendar-mobile.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "slug": "ncs-job-description",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "20-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      },
+      {
+        "wide": false,
+        "scroll": 80
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 390,
+    "cat": "stories",
+    "count": 37,
+    "actual": 10,
+    "overflow": 0,
+    "pass": true
+  },
+  {
+    "width": 390,
+    "cat": "career",
+    "count": 32,
+    "actual": 10,
+    "overflow": 0,
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "slug": "hvac-map",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "01-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "01-hvac-map.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "pump-pressure",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "02-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "02-pump-pressure.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "ahu-filter",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "03-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "03-ahu-filter.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "chiller-tower",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "04-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "04-chiller-tower.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "condensation",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "05-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "05-condensation.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "entry-job-sample",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "06-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "employer-pay",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "07-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "energy-license-jobs",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "08-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "hvac-building-license",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "09-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "recruitment-timing",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "10-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "highrise-water",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "11-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "11-highrise-water.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "sump-alarm",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "12-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "12-sump-alarm.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "bms-alarms",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "13-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "13-bms-alarms.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "valve-identification",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "14-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "14-valve-identification.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "winter-freeze",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "15-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "15-winter-freeze.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "industrial-safety-jobs",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "16-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "hazard-license-jobs",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "17-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "combined-recruitment",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "18-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      },
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "shifts-calendar",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "19-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      },
+      {
+        "src": "19-shifts-calendar.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "slug": "ncs-job-description",
+    "pass": true,
+    "h1": 1,
+    "overflow": 0,
+    "body": true,
+    "imgs": [
+      {
+        "src": "20-cover.webp",
+        "ok": true,
+        "alt": true,
+        "wide": false
+      }
+    ],
+    "tables": [
+      {
+        "wide": false,
+        "scroll": 0
+      },
+      {
+        "wide": false,
+        "scroll": 0
+      }
+    ],
+    "links": 0,
+    "source": true,
+    "toc": true
+  },
+  {
+    "width": 1440,
+    "cat": "stories",
+    "count": 37,
+    "actual": 10,
+    "overflow": 0,
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "cat": "career",
+    "count": 32,
+    "actual": 10,
+    "overflow": 0,
+    "pass": true
+  }
+]
