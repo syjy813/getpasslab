@@ -6,8 +6,32 @@ const rows = Object.assign({}, ...['a','b','c'].map(part =>
   JSON.parse(fs.readFileSync('docs/audits/2026-12-12-copyright-screen/source-delta-'+part+'.json','utf8')).files));
 const blob = bytes => createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
 
+
+const referenceRows = JSON.parse(fs.readFileSync('docs/audits/2026-12-22-reference-editorial/source-delta.json','utf8')).files;
+
+// The exact 2026-12-22 source-note edits are reversed only for historical
+// assertions, never for rendered output. A separate current-blob check
+// below rejects changes outside the user-approved editorial delta.
+function beforeReferenceEditorialEdits(file, bytes) {
+  const row = referenceRows[file];
+  if (!row || blob(bytes) !== row.afterBlob) return bytes;
+  let text = bytes.toString('utf8');
+  if (row.kind === 'append') {
+    assert(text.endsWith(row.append), file+': exact approved source-note suffix');
+    text = text.slice(0, -row.append.length) + row.previousTrailing;
+  } else {
+    assert.equal(row.kind, 'heading', file+': known reference edit');
+    assert.equal(text.split(row.current).length, 2, file+': exact approved heading');
+    text = text.replace(row.current, row.previous);
+  }
+  const previous = Buffer.from(text, 'utf8');
+  assert.equal(blob(previous), row.beforeBlob, file+': pre-reference source preserved');
+  return previous;
+}
+
 // Only for historical assertions, never for rendering or current content QA.
 export function beforePublicCopyrightEdits(file, bytes) {
+  bytes = beforeReferenceEditorialEdits(file, bytes);
   const row = rows[file];
   if (!row) return bytes;
   const original = Buffer.from(row.before,'base64');
@@ -17,9 +41,15 @@ export function beforePublicCopyrightEdits(file, bytes) {
   return original;
 }
 export function assertPublicCopyrightEdits() {
+  assert.equal(Object.keys(referenceRows).length, 21);
+  for (const [file,row] of Object.entries(referenceRows)) {
+    const current = fs.readFileSync(file);
+    assert.equal(blob(current), row.afterBlob, file+': exact approved reference edit');
+    assert.equal(blob(beforeReferenceEditorialEdits(file, current)), row.beforeBlob, file+': pre-reference source preserved');
+  }
   assert.equal(Object.keys(rows).length, 23);
   for (const [file,row] of Object.entries(rows)) {
-    const bytes=fs.readFileSync(file);
+    const bytes=beforeReferenceEditorialEdits(file,fs.readFileSync(file));
     assert.equal(blob(bytes),row.afterBlob,file+': current reviewed source');
     beforePublicCopyrightEdits(file,bytes);
   }

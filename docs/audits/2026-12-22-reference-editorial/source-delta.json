@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-22",
+  "scope": "User-approved: 19 series reference notes and 2 heading labels only; preserve original bodies and historical review guards",
+  "files": {
+    "src/content/facility/hobyeongbaekma.md": {
+      "beforeBlob": "d8474af2e4389adf4938921f43654ee31a82bff5",
+      "afterBlob": "0d4a4e8ebbdaf9157ff95aa712fbaf161c6929ac",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-06\n\n- 공개 시설관리 커뮤니티 후기: 호텔 시설관리 2개월차 후기, 대학병원 시설 기계팀 장단점, 백화점 일상, 마트 시설관리 후기 등. 현장에서 쓰이는 비공식 표현과 상반된 경험을 살펴보는 데 참고했습니다.\n- 후기는 게시자의 자기 진술이며 근무 사실·대표성을 독립적으로 확인하지 않았습니다. 오래된 경험과 입사 초기 소감도 포함되므로 업종별 공통 근무조건이나 순위로 볼 수 없습니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/hobyeongbaekma-department-store-despair.md": {
+      "beforeBlob": "db643e53c65b0e9d30c83ed3e91d4937021a57ff",
+      "afterBlob": "3f4092f8f4a076f6ec5cd728d1ab30a148a71bd2",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-12\n\n- 국가법령정보센터, 유통산업발전법 제2조·제12조 및 별표(대규모점포의 종류): 백화점의 시설 유형과 관리 업무의 법적 맥락을 참고했습니다.\n- 신세계백화점 공정거래 정책(매장 이동·MD개편·리뉴얼·인테리어 비용 기준), 소년중앙 현대백화점 VMD 책임자 인터뷰: 매장 변경과 폐점 후 작업의 운영 사례입니다. 시설팀 개인의 야간근무 빈도나 직접 시공 의무를 뜻하지는 않습니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/hobyeongbaekma-department-store-hope.md": {
+      "beforeBlob": "694bcae6b0eb6acbbdeed19c7159239c3a836fab",
+      "afterBlob": "c4827745f9831f223b1899b54685da4f590ee6ae",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-12\n\n- 국가법령정보센터, 유통산업발전법 제2조·제12조 및 별표(대규모점포의 종류): 백화점의 구조와 시설관리 업무의 맥락을 참고했습니다.\n- 신세계백화점 공정거래 정책(매장 이동·MD개편·리뉴얼·인테리어 비용 기준), 소년중앙 현대백화점 VMD 책임자 인터뷰: 공간 변경과 폐점 후 작업 사례입니다. 시설직의 실제 직접 공사 범위나 경력 인정은 채용기관별로 다릅니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/hobyeongbaekma-hospital-despair.md": {
+      "beforeBlob": "65104afdfa7adfa7d9e4c9584557b38852506f43",
+      "afterBlob": "32f4d4f8558dda47099c328bb0fcce2effe1b899",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-11\n\n- ALIO, 인천보훈병원 기능직(시설·기계) 직무기술서: 건축물 및 설비 유지관리·비상대응·공사관리 업무가 함께 제시된 개별 공공병원 사례입니다.\n- 국가법령정보센터, 의료법 시행규칙 제34조 및 별표 4: 중환자실·수술실 등의 시설규격을 참고했습니다. 해당 설비의 운전·정비 담당, 인력·근무형태는 병원별 업무분장에 따라 다릅니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/hobyeongbaekma-hospital-hope.md": {
+      "beforeBlob": "f119de879ddbee3bf0912e5c30d6bbf9e08c7c10",
+      "afterBlob": "09fdf2f8b95ab5e8852fcfde17605f0e9479320e",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-11\n\n- ALIO, 병원 전기설비 유지관리 NCS 기반 직무기술서 및 인천보훈병원 기능직(시설·기계) 직무기술서: 시설직의 전기·기계설비 운영·유지관리 업무 사례를 확인한 자료입니다.\n- 국가법령정보센터, 의료법 시행규칙 제34조 및 별표 4: 의료기관의 시설규격을 참고했습니다. 법정 시설규격과 개별 직원의 직접 정비 책임·경력 인정은 별도로 확인해야 합니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/hobyeongbaekma-hospital-large-university.md": {
+      "beforeBlob": "6c65c2247f03d1e51cb2e03b400f43fd2a358d85",
+      "afterBlob": "2178ae9d32b1b44140547f7be65136b58295fb1f",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-13\n\n- 서울대학교병원 2026년도 하반기 신규 직원 채용 공고 및 강원대학교병원 2025~2026 업무협력직 채용 공고: 직군·지원자격·채용형태가 나뉘는 개별 사례입니다.\n- 서울아산병원 채용안내(복리후생): 병원에서 안내한 복리후생 제도를 참고했으며 특정 시설직에 적용되는지는 고용형태와 해당 모집공고로 확인해야 합니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/hobyeongbaekma-hotel-despair.md": {
+      "beforeBlob": "72554d652432cd8e6494123b71104c324485d6d9",
+      "afterBlob": "83cec1e986ac57f1a8ec6cd4640c93096aed76da",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-10\n\n- Marriott Careers, Courtyard by Marriott Seoul Times Square Engineering Supervisor(시설 주임급 직무 설명): 해당 호텔의 직무 설명을 참고했습니다.\n- 호텔에서 일어날 수 있는 업무분장 문제는 가상 상황으로 설명했습니다. 개별 호텔의 주임급 설명을 신입 시설직 전체의 업무·교육 조건으로 일반화하지 않습니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/hobyeongbaekma-hotel-hope.md": {
+      "beforeBlob": "1556e14a0945a7f0d78ce659ddf0ab3cb56b7182",
+      "afterBlob": "adf0c78fe7b804a1a8fe9bef10cc284bdf55ce40",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-10\n\n- Marriott Careers, Courtyard by Marriott Seoul Times Square Engineering Supervisor(시설 주임급 직무 설명): 해당 호텔의 설비관리·운영 직무 설명을 참고했습니다.\n- 개별 주임급 모집 사례이며 호텔별 신입 교육, 경력 인정 및 업무분장이 동일함을 뜻하지 않습니다. 본문의 성장 경로는 지원 전 확인을 돕는 해설입니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/hobyeongbaekma-mart-despair.md": {
+      "beforeBlob": "3b81f1bc22c3cf9344964e630d0cf405874737c4",
+      "afterBlob": "2ca3e68fedee1eb8808a94914cb6fc5bf584680f",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-12\n\n- 국가법령정보센터, 유통산업발전법 및 식품위생법 제7조: 대형마트의 관리와 식품 보존 기준의 법적 맥락을 참고했습니다.\n- 식품의약품안전처 고시, 식품의 기준 및 규격(조사 당시 2026-10-01 시행 기준): 식품 보존과 냉장·냉동설비의 관계를 설명하기 위한 자료입니다. 매장별 설비 담당·조치 권한과 시설직 개인의 직접 책임은 별도로 확인해야 합니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/hobyeongbaekma-mart-hope.md": {
+      "beforeBlob": "06fb8c3aa1c6403469e11d27ec1bdc56617e28f1",
+      "afterBlob": "dfd460a351edd1c0d03c71309b94bb1c7708c1c3",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-12\n\n- 국가법령정보센터, 유통산업발전법·식품위생법 제7조: 대규모점포의 운영 및 식품 보존 기준의 법적 맥락을 참고했습니다.\n- 식품의약품안전처 고시, 식품의 기준 및 규격(조사 당시 2026-10-01 시행 기준): 냉장·냉동 설비와 보존 기준의 관계를 설명하는 자료입니다. 실제 업무분장이나 기술경력 인정은 해당 사업장과 관련 기준을 확인해야 합니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/sasugoldae.md": {
+      "beforeBlob": "f48989e73da34e7dad818a4a2747cae9987f019f",
+      "afterBlob": "3d74e9a0d3a3b0119cdf0b40c28cff645c53f1f6",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-13\n\n- 시설관리 커뮤니티 및 관련 공개 글, 사수골대·호백병마 용례: 현장에서 쓰이는 비공식 별칭을 설명하기 위한 자료입니다. 공식 시설 분류나 업무강도 순위로 사용하지 않습니다.\n- 스포츠센터·수영장·동촌골프클럽·국립한밭대학교 등의 시설관리 채용 공고와 충청북도학생수련원 학생수영장 직원 업무 안내: 조사 당시 개별 시설의 직무분장 사례입니다. 현재 채용하거나 모든 사업장의 업무·급여가 동일하다는 뜻이 아닙니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/sasugoldae-golf-course-despair.md": {
+      "beforeBlob": "fc941e946775119a1597edfb5938738945cbec9f",
+      "afterBlob": "36aa3007ecfc129fe6fc8d808078a954f280b7e7",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-18\n\n- 동촌골프클럽 시설관리직 신입·경력 모집(2026-04-16): 조사 당시 전기·기계·냉난방·영선 등의 업무를 명시한 채용 사례입니다. 2026-11-18 본문을 재확인했습니다.\n- 아난티중앙골프클럽 직원 채용(아이언맨·코스관리, 2026-07-08): 2026-11-13 조사 기록 참고. 11월 18일 재열람은 성공하지 못해 구체적 근무·임금 조건의 근거로 확대하지 않았습니다. 현재 모집 여부는 별도 확인이 필요합니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/sasugoldae-golf-course-hope.md": {
+      "beforeBlob": "22317c521a5defaeda04c87e4423e0236ddfd80b",
+      "afterBlob": "409112227ceb0382c7c9970e869fa37f39c9405c",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-18\n\n- 동촌골프클럽 시설관리직 신입·경력 모집(2026-04-16): 조사 당시 전기·기계·냉난방·영선, 숙식 및 스케줄 근무가 표기된 채용 사례로 2026-11-18 본문을 확인했습니다.\n- 아난티중앙골프클럽 직원 채용(아이언맨·코스관리, 2026-07-08): 2026-11-13 조사 기록을 참고했습니다. 이후 직접 재확인은 되지 않아 휴장 일수·임금 산식 등은 확정하지 않았습니다. 모집 조건은 조사 당시 사례입니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/sasugoldae-sauna-despair.md": {
+      "beforeBlob": "ee636c0876c7774c286969ea9693744a51b2b6db",
+      "afterBlob": "bb2871cd134452dd6f0dbeb9d4b7280dc8ec32a5",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-18\n\n- 공개 작업 기록, 사우나 기계실 스트레이너 청소 외 6건: 2026-11-13 제목과 첫 작업사진만 확인한 자료입니다. 나머지 작업 내용이나 난이도는 확인한 것으로 보지 않습니다.\n- 스포츠센터 시설관리직 직원 모집 공고: 2026-11-18 본문을 확인한 마감 사례입니다. 공고에 나온 업무는 해당 시설의 조건이며 시설직 전체의 업무를 뜻하지 않습니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/sasugoldae-sauna-hope.md": {
+      "beforeBlob": "47261911de38b43a7e699c6854591f49c5dbe507",
+      "afterBlob": "b6220d86a8efeb6cd4a3e90a3a3d4309f6ae87ee",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-18\n\n- 스포츠센터 시설관리직 직원 모집 공고: 2026-11-18 본문 재확인한 마감 사례로, 정해진 근무 및 담당업무를 설명하는 데 활용했습니다.\n- 공개 시설관리 커뮤니티 후기(사우나·수영장 시설관리, 아파트 커뮤니티 시설관리 등)와 작업 기록: 기존 조사 내용을 보조자료로 참고했습니다. 일부 원문은 재접근하지 못했거나 제목·첫 사진만 확인했으며, 후기의 경험과 고용조건을 독립 확인한 것은 아닙니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/sasugoldae-swimming-pool-despair.md": {
+      "beforeBlob": "ac773fcd51df386bd7f3734146ee3d7c6fb5bee8",
+      "afterBlob": "ea99b7d8d27005fb22899bd8a133b291ac0dc20d",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-18\n\n- 용인YMCA 기계실 관리 및 남자탈의실 청소직원 모집: 조사 당시 기계실 관리·청소업무가 함께 표기된 마감 공고입니다.\n- 서부산권 장애인 스포츠센터 전임 직원 채용 공고(2026-03-03) 및 충청북도학생수련원 학생수영장 직원 업무 안내: 시설담당·수상안전·환경관리의 역할을 비교하는 개별 사례입니다. 근무조건과 조직은 시설마다 다르며 현재 채용 안내가 아닙니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/sasugoldae-swimming-pool-hope.md": {
+      "beforeBlob": "fc8f25b3015009ecf90a044e23cb491bce4e9f45",
+      "afterBlob": "768c3f7193bef94813aaf7b51ebf0b2153aa78f9",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-18\n\n- 서부산권 장애인 스포츠센터 전임 직원 채용 공고(2026-03-03): 시설담당과 수영안전요원을 구분한 조사 당시 모집 사례입니다.\n- 충청북도학생수련원 학생수영장 조직도·직원소개: 기계실·냉난방·수질과 수상안전·환경관리 업무 구분을 확인한 자료입니다. 모집 조건과 직원별 실제 업무는 시설별로 다릅니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/sasugoldae-university-despair.md": {
+      "beforeBlob": "0283106cc3f95dc0c0408a52418c7ff6073e52ef",
+      "afterBlob": "a0fbaec4748865a5805b017398c0a00b671c3751",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-18\n\n- 서울대학교 시스템면역의학연구소 시설팀 건축(영선) 채용(2026-04-23), 국립한밭대학교 대학회계 공무직(시설관리원) 채용(2026-07-09): 조사 시점의 개별 직군과 모집 사례입니다. 후자의 첨부파일 세부 근무조건은 확인하지 않았습니다.\n- 서울대학교 시설지원과 업무 안내 및 글로벌학생생활관 시설기사 모집(2026-11-13 기존 조사): 업무분장과 도급 고용 형태 설명 자료입니다. 글로벌학생생활관 공고의 실제 근무표는 확정하지 않았습니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/sasugoldae-university-hope.md": {
+      "beforeBlob": "37933f0b4eb85af2af0406e07d6cfa211f8039a4",
+      "afterBlob": "bc45dc43071076a8efa95fff3b932c8c69cf4376",
+      "kind": "append",
+      "append": "\n\n## 참고 자료\n\n기존 자료 확인일: 2026-11-18\n\n- 서울대학교 시스템면역의학연구소 시설팀 건축(영선) 채용(2026-04-23): 설비 업무가 함께 제시된 당시 마감 채용 사례입니다.\n- 서울대학교 시설지원과 업무 안내: 보수·설계·감독·예산·유지관리 등 업무분장을 살펴보는 자료입니다. 실제 직군의 담당 범위와 경력 인정은 개별 채용기관별로 확인해야 합니다.\n",
+      "previousTrailing": "\n"
+    },
+    "src/content/facility/boiler-inspection-manager.md": {
+      "beforeBlob": "c6148e89504f06b3bb4388a03b9ba4b272fa7e4e",
+      "afterBlob": "17acd62a6db177effd4c529afb5422e83004ff5f",
+      "kind": "heading",
+      "current": "## 참고 자료\n",
+      "previous": "## 공식 확인 링크\n"
+    },
+    "src/content/facility/mechanical-career-records.md": {
+      "beforeBlob": "26e24ce80500c5623afc6d3fd36f68b578ffa2c7",
+      "afterBlob": "507480460051bb58a895d9a8cce6fc0699fa3f0a",
+      "kind": "heading",
+      "current": "## 참고 자료\n",
+      "previous": "## 공식 참고 링크\n"
+    }
+  }
+}
