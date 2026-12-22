@@ -1,3 +1,4 @@
+import { magazineRoute, magazineOutput, textCitations } from './scripts/magazine-output.mjs';
 import chapterConsolidations from './src/config/chapterConsolidations.json';
 import retiredFacilityLogoThumbnails from './src/config/retiredFacilityLogoThumbnails.json';
 import { defineConfig } from 'astro/config';
@@ -13,7 +14,6 @@ import { publicSectorVisuals, assertPublicSectorVisuals } from './scripts/read-p
 import { bodyThumbnailRemovals } from './scripts/read-facility-body-thumbnails.mjs';
 
 const facilityDir = './src/content/facility';
-const publishedFacilityCategories = new Set(readdirSync(facilityDir).filter(file => file.endsWith('.md')).map(file => readFileSync(join(facilityDir, file), 'utf8').split('---')[1] || '').filter(front => /^status:\s*['\"]?published['\"]?\s*$/m.test(front)).map(front => front.match(/^category:\s*['\"]?([a-z-]+)['\"]?\s*$/m)?.[1]).filter(Boolean));
 
 const facilityAssetArticles = {
   '01': 'what-is-facility-management', '02': 'first-job', '03': 'employment-types',
@@ -136,20 +136,20 @@ const redirectSources = Object.keys(permanentRedirects);
 export default defineConfig({
   site: 'https://getpasslab.co.kr',
   compressHTML: true,
-  redirects: permanentRedirects,
+  redirects: {},
   integrations: [facilityAssets, omitQuestionImages, sitemap({
     filter: (page) =>
-      new URL(page).pathname !== '/'
-      && !['career', 'jobs', 'practice', 'qualifications'].some(category => page.endsWith(`/facility-management/${category}/`) && !publishedFacilityCategories.has(category))
+      magazineRoute(new URL(page).pathname)
+      && !['intro','jobs','practice','qualifications'].some(category => page.endsWith(`/facility-management/${category}/`))
       &&       !(process.env.FACILITY_DRAFT_PREVIEW === '1' && page.includes('/facility-management/'))
       && !page.includes('/admin')
       && !page.includes('/fire-safety-manager-level2/practice/')
       && !redirectSources.some(source => page.endsWith(source) || page.endsWith(`${source}/`)),
-  })],
+  }), magazineOutput],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
-      rehypePlugins: [rehypeKatex],
+      rehypePlugins: [rehypeKatex, textCitations],
     }),
   },
 });

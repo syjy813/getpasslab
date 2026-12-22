@@ -1,5 +1,40 @@
 ---
-import { withBase } from '../config/url';
+import { getCollection } from 'astro:content';
+import FacilityIcon from '../components/FacilityIcon.astro';
+import FacilityLayout from '../layouts/FacilityLayout.astro';
+import FacilityCard from '../components/FacilityCard.astro';
+import { FACILITY_CATEGORIES, facilityCategoryPath, facilityNavigationCategorySlug, sortFacilityArticles } from '../config/facility';
 
-return Astro.rewrite(withBase('/facility-management/'));
+const articles = sortFacilityArticles(await getCollection('facilityArticles', entry => entry.data.status === 'published'));
+const topics = FACILITY_CATEGORIES.map(topic => ({
+  ...topic, count: articles.filter(entry => facilityNavigationCategorySlug(entry) === topic.slug).length
+})).filter(topic => topic.count);
+const picks = ['first-job', 'shifts-and-pay', 'statutory-appointments'];
 ---
+<FacilityLayout title="겟패랩 | 시설관리 취업·실무 매거진" description="시설관리 첫 직장 선택부터 교대근무와 급여, 시설별 업무, 법정선임과 현장 실무까지 겟패랩에서 살펴보세요.">
+  <section class="facility-intro">
+    <h1 class="gpl-display">시설관리 취업·실무 매거진</h1>
+    <p>어떤 시설에서 일할지, 근무 조건은 어떻게 비교할지<br />첫 출근을 앞두고 궁금한 것부터 찾아보세요.</p>
+  </section>
+  <section class="facility-section">
+    <div class="facility-section-head"><h2 class="gpl-h2">주제별로 읽기</h2><a href="/facility-management/">전체 {articles.length}편 →</a></div>
+    <nav class="facility-category-grid" aria-label="매거진 주제">
+      {topics.map(topic => <a class="facility-category-link" href={facilityCategoryPath(topic.slug)}>
+        <span class="facility-category-icon"><FacilityIcon name={topic.icon} /></span>
+        <span class="facility-category-copy"><strong>{topic.name}</strong><span>{topic.description}</span><small>{topic.count}편</small></span>
+        <span class="facility-category-arrow" aria-hidden="true">→</span>
+      </a>)}
+    </nav>
+  </section>
+  <section class="facility-section">
+    <div class="facility-section-head"><h2 class="gpl-h2">첫 직장을 고르기 전에</h2></div>
+    <div class="facility-feed">{picks.map(id => {
+      const article = articles.find(entry => entry.id === id);
+      return article && <FacilityCard article={article} />;
+    })}</div>
+  </section>
+  <section class="facility-section">
+    <div class="facility-section-head"><h2 class="gpl-h2">최근 글</h2></div>
+    <div class="facility-feed">{articles.filter(entry => !picks.includes(entry.id)).slice(0,5).map(article => <FacilityCard article={article} />)}</div>
+  </section>
+</FacilityLayout>

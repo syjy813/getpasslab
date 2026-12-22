@@ -34,8 +34,8 @@ const {
   focusMode = false,
   chapterNavigation,
   mobileTopAd = false,
-  ogImagePath = '/og-default.png',
-  ogImageAlt = 'GetPassLab 자격증 핵심요약 학습 서비스',
+  ogImagePath = '/og-facility.png',
+  ogImageAlt = 'GetPassLab 시설관리 취업·실무 매거진',
 } = Astro.props;
 const pathname = Astro.url.pathname;
 const hasContentFooterAd = advertisingEnabled && !focusMode && (
@@ -116,9 +116,6 @@ const serializeJsonLd = (value: Record<string, unknown>) =>
     {jsonLd.map((data) => (
       <script type="application/ld+json" set:html={serializeJsonLd(data)} />
     ))}
-    {!bodyClass?.split(/\s+/).includes('chapter-page') && (
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-    )}
   </head>
   <body class={bodyClass}>
     {!focusMode && <GNB chapterNavigation={chapterNavigation} />}

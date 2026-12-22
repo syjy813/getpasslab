@@ -23,10 +23,10 @@ const articleGroups = availableCategories.map(category => ({
   articles: category.articles.filter(article => article.id !== lead?.id),
 })).filter(category => category.articles.length > 0);
 ---
-<FacilityLayout title="시설관리 매거진 | 취업·시설 사전·법정선임 | 겟패랩(GetPassLab)" description="겟패랩(GetPassLab, 겟패스랩)의 시설관리 매거진입니다. 첫 취업과 자격증 선택, 현장 용어, 법정선임 기준을 정리했습니다. 호병백마·사수골대 시리즈에서 시설별 업무와 근무환경도 비교할 수 있습니다.">
+<FacilityLayout title="시설관리 매거진 | 시설 이야기·취업·자격 | 겟패랩(GetPassLab)" description="겟패랩(GetPassLab, 겟패스랩)의 시설관리 매거진입니다. 첫 취업과 자격증 선택, 현장 용어, 법정선임 기준을 정리했습니다. 호병백마·사수골대 시리즈에서 시설별 업무와 근무환경도 비교할 수 있습니다.">
   <section class="facility-intro">
     
-    <h1 class="gpl-display">시설관리의 모든 것</h1>
+    <h1 class="gpl-display">시설관리 매거진</h1>
     <p>취업부터 법정선임, 실무까지.<br />일을 시작하고 경력을 쌓을 때 필요한 정보를 쉽게 알아보세요.</p>
   </section>
 
@@ -43,7 +43,7 @@ const articleGroups = availableCategories.map(category => ({
       {availableCategories.map(category => (
         <a class="facility-category-link" href={withBase(facilityCategoryPath(category.slug))}>
           <span class="facility-category-icon"><FacilityIcon name={category.icon} /></span>
-          <span class="facility-category-copy"><strong>{category.name}</strong><span>{category.description}</span><small>콘텐츠 {category.articles.length}개</small></span>
+          <span class="facility-category-copy"><strong>{category.name}</strong><span>{category.description}</span><small>{category.articles.length}편</small></span>
           <span class="facility-category-arrow" aria-hidden="true">→</span>
         </a>
       ))}
@@ -65,5 +65,4 @@ const articleGroups = availableCategories.map(category => ({
     </section>
   ))}
 
-  {articles.length === 0 && <section class="facility-section"><div class="facility-empty"><h2 class="gpl-h3">첫 콘텐츠를 준비하고 있습니다</h2><p>그동안 관련 자격증의 이론 학습을 시작해 보세요.</p><a href={withBase('/certifications/')}>자격증 학습하러 가기 →</a></div></section>}
 </FacilityLayout>

@@ -6,7 +6,7 @@ import { getServiceArea } from '../config/services';
 import { FACILITY_CATEGORIES, facilityCategoryPath, facilityNavigationCategorySlug } from '../config/facility';
 import { getCollection } from 'astro:content';
 const certifications = getFeaturedCertifications();
-const isFacility = getServiceArea(Astro.url.pathname) === 'facility';
+const isFacility = true;
 const availableFacilitySlugs = new Set(isFacility ? (await getCollection('facilityArticles', article =>
   article.data.status === 'published' || (import.meta.env.FACILITY_DRAFT_PREVIEW === '1' && article.id !== 'reading-job-postings')
 )).map(facilityNavigationCategorySlug) : []);
@@ -15,7 +15,7 @@ const availableFacilitySlugs = new Set(isFacility ? (await getCollection('facili
   <div class="footer-inner">
     <div>
       <div class="footer-brand">{SITE.name} ({SITE.koreanName})</div>
-      <p class="footer-desc">{isFacility ? '시설관리 취업·법정선임·실무와 자격증 학습을 연결하는 정보 서비스.' : '국가기술자격 합격을 위한 개념·공식·출제 경향 학습 서비스.'}</p>
+      <p class="footer-desc">시설관리 취업과 실무를 다루는 독립 매거진</p>
     </div>
     <div class="footer-col">
       <h4>{isFacility ? '시설 정보' : '학습'}</h4>
@@ -32,9 +32,8 @@ const availableFacilitySlugs = new Set(isFacility ? (await getCollection('facili
     <div class="footer-col">
       <h4>서비스</h4>
       <ul>
-        <li><a href={withBase(isFacility ? '/facility-management/' : '/certifications/')}>홈</a></li>
-        <li><a href={withBase('/facility-management/')}>시설의 모든 것</a></li>
-        <li><a href={withBase('/certifications/')}>자격증의 모든 것</a></li>
+        <li><a href={withBase('/')}>홈</a></li>
+        <li><a href={withBase('/facility-management/')}>시설관리 매거진</a></li>
         <li><a href={withBase('/about/')}>{SITE.koreanName} 소개</a></li>
         <li><a href={withBase('/terms/')}>이용약관</a></li>
         <li><a href={withBase('/privacy/')}>개인정보처리방침</a></li>

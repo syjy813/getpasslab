@@ -1,3 +1,7 @@
+if (!process.argv.includes("--legacy-learning")) {
+  await import("./check-magazine.mjs");
+  process.exit(0);
+}
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
