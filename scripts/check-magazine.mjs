@@ -34,10 +34,5 @@ for (const file of pages) {
     const target = decodeURIComponent(dest.pathname);
     assert(existsSync(join('dist',target,target.endsWith('/')?'index.html':'')),path+' -> '+href);
   }
-  if (process.argv.includes('--production')) {
-    const response = await fetch(url);
-    assert.equal(response.status,200,url);
-    assert.equal(await response.text() === html,true,url);
-  }
 }
 console.log('Magazine release verified:',pages.length,'pages,',articles.length,'articles');

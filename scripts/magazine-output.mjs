@@ -15,7 +15,7 @@ export const magazineOutput = {
           if (!allowed(name)) rmSync(join(root, folder, name), {recursive:true, force:true});
         }
       };
-      const shared = new Set(['index.html','_astro','images','fonts','licenses','ads.txt','robots.txt','og-facility.png','favicon.svg','favicon-approved-v1.png','favicon-96x96.png','favicon-current.svg']);
+      const shared = new Set(['index.html','404.html','_astro','images','fonts','licenses','ads.txt','robots.txt','og-facility.png','favicon.svg','favicon-approved-v1.png','favicon-96x96.png','favicon-current.svg']);
       keep('.', name => shared.has(name) || magazineRoute('/'+name+'/') || /^sitemap-(index|\d+)\.xml$/.test(name));
       keep('images', name => name.startsWith('facility-'));
       const pages = readdirSync(root, {recursive:true}).filter(file => file.endsWith('.html'));

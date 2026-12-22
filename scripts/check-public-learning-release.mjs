@@ -1,5 +1,6 @@
 if (!process.argv.includes("--legacy-learning")) {
-  await import("./check-magazine.mjs");
+  if (process.argv.includes("--production")) await import("./check-magazine-production.mjs");
+  else await import("./check-magazine.mjs");
   process.exit(0);
 }
 import assert from 'node:assert/strict';

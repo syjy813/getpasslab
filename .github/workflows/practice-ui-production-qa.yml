@@ -1,7 +1,7 @@
 name: Practice UI production QA
 on:
   workflow_run:
-    workflows: ['Deploy to GitHub Pages']
+    workflows: ['Deploy magazine to GitHub Pages']
     types: [completed]
 permissions:
   contents: read
@@ -17,5 +17,5 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Verify the paused features on production
+      - name: Verify magazine and retired routes on production
         run: node scripts/check-public-learning-release.mjs --production
