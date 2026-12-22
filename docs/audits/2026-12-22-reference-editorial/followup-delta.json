@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "scope": "Four source-verified practical article improvements: two golf, sauna, swimming pool; retain all historical deltas; current-law annex source correction for two articles",
+  "scope": "Four source-verified practical article improvements: two golf, sauna, swimming pool; retain all historical deltas; current-law annex source correction for two articles; HanFMS spring/fall recruitment attachment correction with historical originals",
   "files": {
     "src/content/facility/sasugoldae-golf-course-despair.md": {
       "beforeBlob": "36aa3007ecfc129fe6fc8d808078a954f280b7e7",
@@ -139,6 +139,56 @@
         {
           "previous": "같은 사업장에 냉동제조시설과 특정가스사용시설 등을 함께 설치할 때의 선임 예외.",
           "current": "동일 설치자의 같은 사업장 내 복합시설 선임 예외. 2026-03-17 개정 별표의 현행 비고 제10호를 2026-12-22 대조."
+        }
+      ]
+    },
+    "src/content/facility/hanfms.md": {
+      "beforeBlob": "8519064a475e1a66bbeccbe43eacd4e3ecccc296",
+      "afterBlob": "78dc006e2b7b13a4c5cc67212c91f28fd2661d00",
+      "replacements": [
+        {
+          "previous": "updatedAt: '2026-11-05'",
+          "current": "updatedAt: '2026-12-22'"
+        },
+        {
+          "previous": "상반기 사업소별 필수 선임요건과 지원 전 확인할 사항",
+          "current": "회차별 사업소 필수 선임요건과 지원 전 확인할 사항"
+        },
+        {
+          "previous": "  note: 2026년 상반기 공고에 한정 · 2026-11-05 재대조",
+          "current": "  note: 부산대학교 게시 상반기 29쪽 회사 명의 공고(PDF 19~20쪽 자격표) · 2026-12-22 재대조\n- title: 하반기 붙임3 모집단위 및 근무지별 자격기준\n  url: https://job3.career.co.kr/ci/202600/tmpfile/kepcofms/1007/02/%EB%B6%99%EC%9E%843.%EB%AA%A8%EC%A7%91%EB%8B%A8%EC%9C%84%20%EB%B0%8F%20%EA%B7%BC%EB%AC%B4%EC%A7%80%EB%B3%84%20%EC%9E%90%EA%B2%A9%EA%B8%B0%EC%A4%80.pdf\n  note: 회사 채용대행 공고에서 연결한 하반기 14쪽 붙임3(12~25쪽 인쇄면) 및 중부대 공고 원문 · 2026-12-22 재대조"
+        },
+        {
+          "previous": "  url: https://job3.career.co.kr/ci/202600/tmpfile/kepcofms/0507/%EB%B6%99%EC%9E%843.%20%EB%AA%A8%EC%A7%91%EB%8B%A8%EC%9C%84%20%EB%B0%8F%20%EA%B7%BC%EB%AC%B4%EC%A7%80%EB%B3%84%20%EC%9E%90%EA%B2%A9%EA%B8%B0%EC%A4%80.pdf",
+          "current": "  url: https://pnuenv.pusan.ac.kr/bbs/pnuenv/684/1502146/download.do"
+        },
+        {
+          "previous": "이 글은 **2026년 상반기 5직급 채용형 인턴 공고의 사업소별 자격표를 중심으로**, 하반기 모집규모와 근무조건까지 함께 살펴본다.",
+          "current": "이 글은 **2026년 상·하반기 5직급 채용형 인턴 공고의 사업소별 자격표와 근무조건을 회차별로 구분해** 비교한다."
+        },
+        {
+          "previous": "2026년 상반기 [붙임3. 모집단위 및 근무지별 자격기준](https://job3.career.co.kr/ci/202600/tmpfile/kepcofms/0507/%EB%B6%99%EC%9E%843.%20%EB%AA%A8%EC%A7%91%EB%8B%A8%EC%9C%84%20%EB%B0%8F%20%EA%B7%BC%EB%AC%B4%EC%A7%80%EB%B3%84%20%EC%9E%90%EA%B2%A9%EA%B8%B0%EC%A4%80.pdf)에 나온 일부 사례다. 표의 모든 항목은 당시 공고에 기재된 내용으로, 현재 동일하게 적용된다는 뜻은 아니다.",
+          "current": "2026년 상반기 원문 공고의 붙임3(인쇄면 19~20쪽) 및 하반기 붙임3(인쇄면 22쪽)을 대조한 사례다. 두 시기의 같은 사업소도 채용하는 시설이나 파트가 다를 수 있어 회차를 구분했다. 표의 조건은 당시 모집 기준이며 현재 동일하게 적용된다는 뜻은 아니다."
+        },
+        {
+          "previous": "| 상반기 모집 사업소 | 필수 조건(요약) | 구분할 점 |\n|---|---|---|\n| **한전아트센터 시설관리 A** | 공조냉동기계기능사 이상 | 해당 자격이 **필수**인 모집 |\n| **한전인재개발원 시설관리 A** | 4조 2교대 근무 가능 | 기계설비 관련 자격증은 **우대** |\n| **동용인지사** | 냉동제조시설 안전관리자 선임 가능 + 특정가스사용시설 안전관리자 선임 가능 | **두 항목 모두 필수** |\n| **이천지사** | 냉동제조시설 안전관리자 + 검사대상기기관리자 + 위험물안전관리자 선임 가능 | **세 항목 모두 필수** |\n| **서수원지사** | 냉동제조시설 안전관리자 + 검사대상기기관리자 + 특정가스사용시설 안전관리자 선임 가능 | **세 항목 모두 필수** |",
+          "current": "| 회차·모집 사업소 | 필수 조건(요약) | 구분할 점 |\n|---|---|---|\n| **상반기 · 한전아트센터 A** | 영선 업무 경험 | 경험이 필수 |\n| **상반기 · 한전인재개발원 C** | 4조 2교대 가능 | 기계설비 자격 우대 |\n| **상반기 · 동용인지사** | 냉동제조시설 및 특정가스사용시설 안전관리자 선임 가능 | 두 조건 모두 |\n| **상반기 · 이천지사** | 냉동제조시설, 검사대상기기, 위험물 안전관리자 선임 가능 | 세 조건 모두 |\n| **하반기 · 한전아트센터 A** | 공조냉동기계기능사 이상 | 자격 필수 |\n| **하반기 · 한전인재개발원 A** | 4조 2교대 가능 | 기계설비 자격 우대 |\n| **하반기 · 서수원지사** | 냉동제조시설, 검사대상기기 및 특정가스사용시설 안전관리자 자격 조건 | 세 조건 모두 |"
+        },
+        {
+          "previous": "근거: 상반기 붙임3 문서 11\\~12쪽(문서 인쇄쪽수 22\\~23쪽)의 사업소별 자격기준. 공통 응시자격은 별도 붙임2도 함께 확인한다.",
+          "current": "근거: 상반기 회사 명의 공고의 인쇄면 19~20쪽과 하반기 붙임3의 인쇄면 22쪽. 공통 응시자격은 붙임2를 함께 확인한다."
+        },
+        {
+          "previous": "상반기 한전인재개발원 시설관리 A는 **4조 2교대 근무 가능자를 필수**로, 기계설비 관련 자격증 보유자를 **우대**로 표시했다.",
+          "current": "상반기 한전인재개발원은 **C 모집단위**에서 4조 2교대 가능자를 필수로, 기계설비 관련 자격을 우대했다. 같은 회차 A의 우대 분야는 전기설비였다. 하반기에는 **A 모집단위**의 우대 분야가 기계설비로 바뀌어 공고를 다시 확인해야 했다."
+        },
+        {
+          "previous": "반면 한전아트센터 시설관리 A는 **공조냉동기계기능사 이상을 필수조건**으로 제시했다.",
+          "current": "한전아트센터 A도 상반기에는 영선 경험이 필수였으나, 하반기에는 공조냉동기계기능사 이상의 자격이 필수였다. 이처럼 사업소와 모집단위 이름이 같아도 회차가 다르면 자격부터 확인하는 것이 안전하다."
+        },
+        {
+          "previous": "<figure><img src=\"/images/facility-drafts/06/03-required-versus-preferred-v2.webp\" alt=\"필수와 우대는 다르다: 필수조건 4조 2교대 근무 가능, 우대사항 기계설비 관련 자격증\" width=\"1440\" height=\"1017\" loading=\"lazy\" decoding=\"async\" /></figure>",
+          "current": "| 한전인재개발원 | 필수 조건 | 우대 분야 |\n|---|---|---|\n| 2026년 상반기 A | 4조 2교대 가능 | 전기설비 |\n| 2026년 상반기 C | 4조 2교대 가능 | 기계설비 |\n| 2026년 하반기 A | 4조 2교대 가능 | 기계설비 |\n\n*2026년 12월 22일 원문 재대조로 모집 회차 표기를 정정했다.*"
         }
       ]
     }

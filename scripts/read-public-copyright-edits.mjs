@@ -60,7 +60,7 @@ export function beforePublicCopyrightEdits(file, bytes) {
   return original;
 }
 export function assertPublicCopyrightEdits() {
-  assert.equal(Object.keys(followupRows).length, 6);
+  assert.equal(Object.keys(followupRows).length, 7);
   for (const [file,row] of Object.entries(followupRows)) {
     const current = fs.readFileSync(file);
     assert.equal(blob(current),row.afterBlob,file+': exact reviewed follow-up');
