@@ -16,8 +16,8 @@ sources:
   url: https://www.camfil.com/en-sg/products/general-ventilation-filters/bag-filters/hi-flo/hi-flo-xls-_-6089
   note: 정격 풍량·권장 최종 차압의 모델별 차이. 수치는 가정.
 - title: Camfil, Standard-Flo 제품 성능표
-  url: https://www.camfil.com/en-eu/products/general-ventilation-filters/bag-filters/standard-flo/standard-flo-_-29742
-  note: 풍량 및 초기 압력손실.
+  url: https://www.camfil.com/en/products/general-ventilation-filters/bag-filters/standard-flo/standard-flo
+  note: 풍량 및 초기 압력손실. 2026-12-22 공식 제품군 성능표를 재확인했다.
 related:
 - what-is-facility-management
 certifications: []

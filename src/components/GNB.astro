@@ -28,9 +28,6 @@ const currentFacilityCategory = (currentArticle ? facilityNavigationCategorySlug
       <img class="gnb-brand-mark" src={withBase('/favicon.svg')} alt="" width="30" height="30" />
       <span>GetPassLab</span>
     </a>
-    <div class="service-switch" role="group" aria-label="매거진 탐색">
-      <a href={withBase('/facility-management/')} data-service-link="facility" aria-current={currentPath === withBase('/facility-management/') ? 'page' : undefined}><span>매거진</span></a>
-    </div>
     <div class="gnb-spacer"></div>
     {isFacility ? (
       <details class="gnb-menu gnb-facility-menu" data-gnb-menu>

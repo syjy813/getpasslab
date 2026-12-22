@@ -4,7 +4,7 @@ description: '호텔 시설관리가 입문자의 첫 직장으로 좋은 기회
 category: career
 status: published
 publishedAt: '2026-11-10'
-updatedAt: '2026-11-10'
+updatedAt: '2026-12-22'
 reviewedAt: '2026-11-10'
 featured: false
 summary:
@@ -12,9 +12,9 @@ summary:
   - '입문자라면 여러 실무를 경험하며 자신의 적성과 관심 분야를 찾아가는 기회가 될 수 있다.'
   - '폭넓은 경험이 실제 기술과 향후 이직 경쟁력으로 이어지려면 교육체계·담당업무·기록이 중요하다.'
 sources:
-  - title: 'Marriott Careers · Courtyard by Marriott Seoul Times Square Engineering Supervisor'
-    url: 'https://careers.marriott.com/engineering-supervisor-%EC%A3%BC%EC%9E%84/job/P1-7561264-0'
-    note: '2026-11-10 재확인한 개별 호텔 주임급 직무 설명. 전반적인 호텔 시설직이나 신입 교육의 표준 조건으로 일반화하지 않음.'
+  - title: 'Marriott Careers · Hotel Careers (Engineering and Facilities)'
+    url: 'https://careers.marriott.com/career-journeys/hotel/'
+    note: '공식 호텔 직군 소개에서 Engineering and Facilities 분류를 확인(2026-12-22). 과거 개별 주임급 직무 설명은 2026-11-10 확인 당시 기록(Job ID 26141736, 게시 ID P1-7561264-0); 2026-12-22 공식 검색 결과에서 내용 재확인했으나 개별 상세 페이지는 404로 현재 모집을 의미하지 않는다. 전반적인 호텔 시설직이나 신입 교육의 표준 조건으로 일반화하지 않음.'
 related:
   - hobyeongbaekma-hotel-despair
   - hobyeongbaekma
@@ -179,5 +179,5 @@ legalReview: false
 
 기존 자료 확인일: 2026-11-10
 
-- Marriott Careers, Courtyard by Marriott Seoul Times Square Engineering Supervisor(시설 주임급 직무 설명): 해당 호텔의 설비관리·운영 직무 설명을 참고했습니다.
+- Marriott Careers, Courtyard by Marriott Seoul Times Square Engineering Supervisor(시설 주임급 직무 설명): 해당 호텔의 과거 설비관리·운영 직무 설명을 참고했습니다. 2026-12-22 동일 게시 ID(P1-7561264-0) 공식 검색 결과에서도 직무 설명을 확인했지만 상세 페이지는 현재 404입니다. 호텔의 공식 직군 소개에서 Engineering and Facilities 분류를 추가 확인했습니다.
 - 개별 주임급 모집 사례이며 호텔별 신입 교육, 경력 인정 및 업무분장이 동일함을 뜻하지 않습니다. 본문의 성장 경로는 지원 전 확인을 돕는 해설입니다.

@@ -53,8 +53,9 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: SITE.name,
-    alternateName: SITE.alternateNames,
+    name: SITE.koreanName,
+    alternateName: [SITE.name, ...SITE.alternateNames.filter(name => name !== SITE.koreanName)],
+    description: SITE.magazineDescription,
     url: SITE.url,
     inLanguage: 'ko-KR',
   },
@@ -102,7 +103,7 @@ const serializeJsonLd = (value: Record<string, unknown>) =>
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href={withBase('/favicon-approved-v1.png?v=20261115')} type="image/png" sizes="96x96" />
     <meta property="og:locale" content="ko_KR" />
-    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:site_name" content={SITE.koreanName} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

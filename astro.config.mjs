@@ -1,4 +1,5 @@
 import { magazineRoute, magazineOutput, textCitations } from './scripts/magazine-output.mjs';
+import { facilitySitemapDates } from './scripts/facility-sitemap-dates.mjs';
 import chapterConsolidations from './src/config/chapterConsolidations.json';
 import retiredFacilityLogoThumbnails from './src/config/retiredFacilityLogoThumbnails.json';
 import { defineConfig } from 'astro/config';
@@ -14,6 +15,7 @@ import { publicSectorVisuals, assertPublicSectorVisuals } from './scripts/read-p
 import { bodyThumbnailRemovals } from './scripts/read-facility-body-thumbnails.mjs';
 
 const facilityDir = './src/content/facility';
+const articleDates = facilitySitemapDates(facilityDir);
 
 const facilityAssetArticles = {
   '01': 'what-is-facility-management', '02': 'first-job', '03': 'employment-types',
@@ -141,10 +143,15 @@ export default defineConfig({
     filter: (page) =>
       magazineRoute(new URL(page).pathname)
       && !['intro','jobs','practice','qualifications'].some(category => page.endsWith(`/facility-management/${category}/`))
+      && !/^\/facility-management\/(stories|career)\/page\/\d+\/$/.test(new URL(page).pathname)
       &&       !(process.env.FACILITY_DRAFT_PREVIEW === '1' && page.includes('/facility-management/'))
       && !page.includes('/admin')
       && !page.includes('/fire-safety-manager-level2/practice/')
       && !redirectSources.some(source => page.endsWith(source) || page.endsWith(`${source}/`)),
+    serialize: item => {
+      const lastmod = articleDates.get(new URL(item.url).pathname);
+      return lastmod ? { ...item, lastmod } : item;
+    },
   }), magazineOutput],
   markdown: {
     processor: unified({

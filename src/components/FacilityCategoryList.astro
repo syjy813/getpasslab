@@ -1,0 +1,85 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FacilityLayout from '../layouts/FacilityLayout.astro';
+import FacilityCard from './FacilityCard.astro';
+import FacilityBreadcrumb from './FacilityBreadcrumb.astro';
+import { sectionFor, facilityCategory, FACILITY_CATEGORIES, facilityCategoryPath, facilityCategoryPagePath, FACILITY_PAGE_SIZE } from '../config/facility';
+import { withBase } from '../config/url';
+import { SITE } from '../config/site';
+interface Props {
+  category: { slug: string; name: string; description: string };
+  articles: CollectionEntry<'facilityArticles'>[];
+  page?: number;
+}
+const { category, articles, page = 1 } = Astro.props;
+const parent = facilityCategory(sectionFor(category.slug));
+const archive = category.slug !== parent.slug;
+const pageCount = archive ? 1 : Math.max(1, Math.ceil(articles.length / FACILITY_PAGE_SIZE));
+const offset = (page - 1) * FACILITY_PAGE_SIZE;
+const visible = archive ? articles : articles.slice(offset, offset + FACILITY_PAGE_SIZE);
+const pagePath = (n: number) => withBase(facilityCategoryPagePath(category.slug, n));
+const breadcrumbs = [{ name: '시설관리 매거진', path: '/facility-management/' },
+  ...(archive ? [{ name: parent.name, path: facilityCategoryPath(parent.slug) }] : []),
+  { name: category.name, path: facilityCategoryPath(category.slug) },
+  ...(page > 1 ? [{ name: `${page} 페이지`, path: facilityCategoryPagePath(category.slug, page) }] : [])];
+const structuredData = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: new URL(withBase(item.path), SITE.url).href })) }];
+const searchMetadata: Record<string, { title: string; description: string }> = {
+  intro: {
+    title: '시설 사전 | 무수기·감단직·시설관리 용어 | 겟패랩',
+    description: '무수기, 감단직, 가에위공, 전기 무제한처럼 시설관리 채용공고와 현장에서 접하는 말을 실제 업무와 선임 조건에 연결해 설명합니다.',
+  },
+  career: {
+    title: '시설관리 취업·자격 | 채용공고·법정선임 | 겟패랩',
+    description: '시설관리 첫 취업 준비부터 실제 채용공고 분석, 고용형태·급여·교대근무, 자격증 활용과 법정선임 기준까지 비교합니다.',
+  },
+  stories: {
+    title: '시설 이야기 | 설비 원리·현장 용어·업무 사례 | 겟패랩',
+    description: '냉난방·급배수 설비의 원리, 점검·민원 사례, 시설관리 현장 용어와 건물·시설별 업무 및 근무환경 이야기를 모았습니다.',
+  },
+  qualifications: {
+    title: '시설관리 법정선임 | 기계설비·냉동·보일러·겸직 | 겟패랩',
+    description: '기계설비유지관리자 등급·경력신고, 보일러·냉동시설·전기 선임 자격, 두 직책을 함께 맡을 때 적용되는 겸직 기준을 확인할 수 있습니다.',
+  },
+  practice: {
+    title: '시설관리 실무 | 아파트 누수 민원 사례 | 겟패랩',
+    description: '아파트 누수 민원의 접수와 현장 확인, 공용·전유부분 구분, 교대 인수인계 등 시설관리 실무를 사례로 알아봅니다.',
+  },
+  jobs: {
+    title: '시설관리 채용공고 분석 | 한전FMS·코레일테크·공공부문 | 겟패랩',
+    description: '한전FMS·우체국시설관리단·코레일테크·캠코FMC의 시설관리 채용공고 사례를 분석합니다. 모집 회차와 사업소별 자격·선임요건, 급여·교대근무·정년을 비교하고 공고를 읽는 기준을 확인하세요.',
+  },
+};
+
+const metadata = searchMetadata[category.slug];
+const pageTitle = page === 1 ? metadata.title : `${category.name} ${page}페이지 | 겟패랩`;
+---
+<FacilityLayout title={pageTitle} description={metadata.description} robots={!archive && page === 1 && articles.length ? 'index, follow' : 'noindex, follow'} structuredData={structuredData}>
+  <div class="facility-category-page">
+    <FacilityBreadcrumb items={archive ? [{ name: parent.name, path: facilityCategoryPath(parent.slug) }, { name: category.name }] :
+      page > 1 ? [{ name: category.name, path: facilityCategoryPath(category.slug) }, { name: `${page} 페이지` }] : [{ name: category.name }]} />
+    <header class="facility-intro facility-category-header">
+      <h1 class="gpl-h1">{category.name}</h1>
+      <p class="gpl-body">{archive ? category.description : metadata.description}</p>
+      <span class="gpl-caption">총 {articles.length}편{!archive && articles.length > 0 ? ` · ${offset + 1}–${offset + visible.length}번째 글` : ''}</span>
+      {archive && <p><a href={withBase(facilityCategoryPath(parent.slug))}>{parent.name} 전체보기 →</a></p>}
+    </header>
+    <section class="facility-section facility-category-list" aria-label={`${category.name} 콘텐츠`}>
+      {visible.length ? <div class="facility-feed">{visible.map(article => <FacilityCard article={article} />)}</div> :
+        <div class="facility-empty"><h2 class="gpl-h3">콘텐츠를 준비하고 있습니다</h2><p>입문 안내를 먼저 살펴보세요.</p><a href={withBase('/facility-management/intro/')}>시설 사전 살펴보기 →</a></div>}
+      {!archive && pageCount > 1 && <nav class="facility-pagination" aria-label="콘텐츠 페이지">
+        {page > 1 ? <a href={pagePath(page - 1)} rel="prev" aria-label="이전 페이지">‹</a> : <span class="is-disabled" aria-hidden="true">‹</span>}
+        {Array.from({ length: pageCount }, (_, i) => i + 1).map(n => n === page ? <span aria-current="page" aria-label={`${n} 페이지`}>{n}</span> : <a href={pagePath(n)} aria-label={`${n} 페이지`}>{n}</a>)}
+        {page < pageCount ? <a href={pagePath(page + 1)} rel="next" aria-label="다음 페이지">›</a> : <span class="is-disabled" aria-hidden="true">›</span>}
+      </nav>}
+    </section>
+    <section class="facility-section" aria-labelledby="related-categories-title"><h2 id="related-categories-title" class="gpl-h2">다른 카테고리 살펴보기</h2><nav aria-label="시설관리 카테고리"><ul class="facility-category-nav">{FACILITY_CATEGORIES.map(item => <li><a href={withBase(facilityCategoryPath(item.slug))} aria-current={item.slug === parent.slug ? 'page' : undefined}>{item.name}</a></li>)}</ul></nav></section>
+  </div>
+</FacilityLayout>
+
+<style>
+.facility-pagination{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:var(--space-6)}
+.facility-pagination :is(a,span){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--gray-200);border-radius:var(--radius-md);text-decoration:none;color:var(--gray-800);font-size:var(--fs-body);font-weight:var(--fw-medium)}
+.facility-pagination a:hover{background:var(--gray-100)}
+.facility-pagination [aria-current="page"]{background:var(--primary-600);border-color:var(--primary-600);color:white;font-weight:var(--fw-bold)}
+.facility-pagination .is-disabled{color:var(--gray-400);background:var(--gray-50)}
+</style>

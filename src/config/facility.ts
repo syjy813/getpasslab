@@ -28,6 +28,9 @@ export const facilityTopic = (article: { id: string; data: { category: string; n
 export const facilityNavigationCategory = (article: { id: string; data: { category: string; navigationCategory?: string } }) =>
   facilityCategory(facilityNavigationCategorySlug(article));
 export const facilityCategoryPath = (slug: string) => `/facility-management/${slug}/`;
+export const FACILITY_PAGE_SIZE = 10;
+export const facilityCategoryPagePath = (slug: string, page: number) =>
+  page === 1 ? facilityCategoryPath(slug) : `${facilityCategoryPath(slug)}page/${page}/`;
 export const facilityArticlePath = (article: { id: string; data: { category: string } }) =>
   `${facilityCategoryPath(article.data.category)}${article.id}/`;
 export const sortFacilityArticles = <T extends { data: { publishedAt: string } }>(articles: T[]) =>

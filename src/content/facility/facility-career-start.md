@@ -4,7 +4,7 @@ description: "40~60대 기계 시설관리 입문자를 위한 첫 취업 가이
 category: career
 status: published
 publishedAt: '2026-11-23'
-updatedAt: '2026-11-23'
+updatedAt: '2026-12-22'
 reviewedAt: '2026-11-23'
 featured: false
 summary:
@@ -27,6 +27,12 @@ sources:
 - title: "Q-Net 국가기술자격 응시자격 조건체계"
   url: "https://www.q-net.or.kr/crf006.do?gId=&gSite=O&id=crf00610&tabIdx=2"
   note: "기능사 취득 후 관련 실무경력 경로와 실무경력 단독 경로 비교"
+- title: "Q-Net 산업기사 응시자격별 안내"
+  url: "https://www.q-net.or.kr/crf006.do?gSite=Q&gradeType=31&id=crf00603&tabIdx=3"
+  note: "2026-12-22 확인. 기능사 취득 후 동일·유사 직무 실무경력 1년 경로."
+- title: "Q-Net 기사 응시자격별 안내"
+  url: "https://www.q-net.or.kr/crf006.do?gSite=null&gradeType=30&id=crf00603&tabIdx=2"
+  note: "2026-12-22 확인. 기능사 취득 후 동일·유사 직무 실무경력 3년 경로."
 related:
 - musugi
 - first-job
@@ -92,6 +98,12 @@ legalReview: true
 | 경력증빙 | 담당 설비와 수행 업무가 적힌 경력확인서를 발급받을 수 있나요? |
 
 면접에서 확인할 다른 조건은 [시설관리 첫 면접 질문 5가지](/facility-management/career/first-job/)에 정리했습니다.
+
+## 첫 자격을 결정하기 전 준비 비용과 시간을 비교한다
+
+가상의 구직자 A는 관련 기능사 시험을 준비하면서 희망 지역의 신입 공고에도 지원할 수 있다. B는 이미 기사 응시자격을 갖췄고 지원하려는 사업장이 기사 자격을 필수로 제시한다. 두 사람에게 동일한 공부 계획을 권하기는 어렵다. A는 첫 취업 가능성을 늘리는 종목과 업무를 우선하고, B는 시험 일정과 입사를 목표로 하는 시점을 나란히 놓고 준비 기간을 계산해 보면 된다.
+
+구직 기간의 생활비와 시험 준비 비용도 따로 적어 보자. 현재 소득이 없는 상태에서 공부를 더 이어갈 경우 필요한 생활비와, 먼저 입사한 뒤 근무 일정에 맞춰 시험을 준비할 때 확보할 수 있는 시간을 비교하면 자신의 조건에 맞는 선택이 보인다. 경력 인정이 불명확한 자리라면 단지 빨리 입사할 수 있다는 사유만으로 고르지 말고, 실제 맡을 설비와 증빙 여부부터 확인하자.
 
 ## 첫 취업부터 기사까지 준비 순서
 

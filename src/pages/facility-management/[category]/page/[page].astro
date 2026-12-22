@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import FacilityCategoryList from '../../../../components/FacilityCategoryList.astro';
+import { FACILITY_CATEGORIES, facilityNavigationCategorySlug, sortFacilityArticles, FACILITY_PAGE_SIZE } from '../../../../config/facility';
+export async function getStaticPaths() {
+  const articles = await getCollection('facilityArticles', article => article.data.status === 'published' || (import.meta.env.FACILITY_DRAFT_PREVIEW === '1' && article.id !== 'reading-job-postings'));
+  return FACILITY_CATEGORIES.flatMap(category => {
+    const items = sortFacilityArticles(articles.filter(article => facilityNavigationCategorySlug(article) === category.slug));
+    return Array.from({ length: Math.max(0, Math.ceil(items.length / FACILITY_PAGE_SIZE) - 1) }, (_, i) => ({
+      params: { category: category.slug, page: String(i + 2) },
+      props: { category, articles: items, page: i + 2 },
+    }));
+  });
+}
+const { category, articles, page } = Astro.props;
+---
+<FacilityCategoryList category={category} articles={articles} page={page} />
