@@ -18,6 +18,7 @@ interface Props {
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
   bodyClass?: string;
   focusMode?: boolean;
+  skipToMain?: boolean;
   chapterNavigation?: ChapterNavigationGroup[];
   mobileTopAd?: boolean;
   ogImagePath?: string;
@@ -32,6 +33,7 @@ const {
   structuredData = [],
   bodyClass,
   focusMode = false,
+  skipToMain = false,
   chapterNavigation,
   mobileTopAd = false,
   ogImagePath = '/og-facility.png',
@@ -118,6 +120,7 @@ const serializeJsonLd = (value: Record<string, unknown>) =>
     ))}
   </head>
   <body class={bodyClass}>
+    {skipToMain && <a class="skip-to-main" href="#main-content">본문 바로가기</a>}
     {!focusMode && <GNB chapterNavigation={chapterNavigation} />}
     {advertisingEnabled && !focusMode && mobileTopAd && (
       <aside class="mobile-top-ad" aria-label="광고" data-mobile-top-ad>
@@ -212,6 +215,8 @@ const serializeJsonLd = (value: Record<string, unknown>) =>
 </html>
 
 <style>
+  .skip-to-main{position:fixed;top:8px;left:8px;z-index:10000;transform:translateY(-200%);padding:12px 16px;border-radius:6px;background:#fff;color:#1b5135;font-weight:700;text-decoration:underline}
+  .skip-to-main:focus{transform:translateY(0);outline:3px solid #18794e;outline-offset:2px}
   .footer-ad{box-sizing:border-box;display:flex;width:100%;padding-top:var(--space-8);flex-direction:column;align-items:center}
   .footer-ad[hidden]{display:none}
   .footer-ad-label{margin-bottom:var(--space-2);font-size:var(--fs-label);line-height:1;color:var(--gray-600)}

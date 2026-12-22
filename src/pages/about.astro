@@ -14,13 +14,14 @@ const structuredData = {
 ---
 
 <BaseLayout
+  skipToMain={true}
   title="겟패랩(GetPassLab) 소개 · 콘텐츠 작성 및 검수 기준"
   description="시설관리 취업·실무 매거진 겟패랩의 편집 기준과 오류 제보 방법을 소개합니다."
   structuredData={structuredData}
 >
-  <main class="policy-page">
-    <nav class="breadcrumb" style="margin-bottom:var(--space-6)">
-      <a href={withBase('/')}>홈</a><span class="sep">/</span>
+  <main id="main-content" tabindex="-1" class="policy-page">
+    <nav class="breadcrumb" aria-label="현재 위치" style="margin-bottom:var(--space-6)">
+      <a href={withBase('/')}>홈</a><span class="sep" aria-hidden="true">/</span>
       <span class="current">GetPassLab 소개</span>
     </nav>
 

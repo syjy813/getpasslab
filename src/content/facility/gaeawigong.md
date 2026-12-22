@@ -4,7 +4,7 @@ description: "가에위공의 뜻과 네 자격이 함께 나오는 채용공고
 category: intro
 status: published
 publishedAt: '2026-11-24'
-updatedAt: '2026-11-25'
+updatedAt: '2026-12-22'
 reviewedAt: '2026-11-25'
 summary:
 - "가에위공은 가스·에너지관리·위험물·공조냉동기계 네 자격 분야를 묶어 부르는 커뮤니티 약칭이다."
@@ -36,8 +36,8 @@ sources:
   url: "https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=141318"
   note: "고압가스 안전관리 책임자와 안전관리원의 직무 제한."
 - title: "고압가스 안전관리법 시행령 별표 3 비고 제10호"
-  url: "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=164716703"
-  note: "같은 사업장에 냉동제조시설과 특정가스사용시설 등을 함께 설치할 때의 선임 예외."
+  url: "https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=162238181"
+  note: "동일 설치자의 같은 사업장 내 복합시설 선임 예외. 2026-03-17 개정 별표의 현행 비고 제10호를 2026-12-22 대조."
 related:
 - musugi
 - facility-career-start

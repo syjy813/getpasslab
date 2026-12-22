@@ -4,7 +4,7 @@ description: "소방·전기·고압가스·보일러·기계설비 법정선임
 category: qualifications
 status: published
 publishedAt: '2026-11-24'
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-22'
 reviewedAt: '2026-11-24'
 summary:
 - "특급·1급 소방안전관리대상물에서는 전기·가스 등 다른 법정 안전관리자와 소방안전관리자를 원칙적으로 겸할 수 없다."
@@ -27,8 +27,8 @@ sources:
   url: "https://law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=141318"
   note: "시행 2026년 6월 9일. 안전관리 책임자·안전관리원의 직무 제한."
 - title: "고압가스 안전관리법 시행령 별표 3 비고 제10호"
-  url: "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=164716703"
-  note: "같은 사업장에 냉동제조시설과 특정가스사용시설 등이 있을 때의 선임 예외."
+  url: "https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=162238181"
+  note: "동일 설치자의 같은 사업장 내 복합시설 선임 예외. 2026-03-17 개정 별표의 현행 비고 제10호를 2026-12-22 대조."
 - title: "도시가스사업법 제29조"
   url: "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029922237"
   note: "도시가스사업자와 특정가스사용시설 사용자의 안전관리자 선임 근거."
@@ -79,7 +79,7 @@ legalReview: true
 
 ## 사업장에 따라 선임 예외가 있다
 
-같은 사업장에 냉동제조시설과 도시가스사업법상 특정가스사용시설을 설치했다면 특정가스사용시설의 안전관리자를 따로 두지 않아도 되는 경우가 있다. 근거는 고압가스법 시행령 별표 3 비고 제10호다.
+같은 설치자가 동일 사업장에 냉동제조시설과 도시가스사업법상 특정가스사용시설을 설치했다면 특정가스사용시설의 안전관리자를 따로 두지 않아도 되는 경우가 있다. 근거는 고압가스법 시행령 별표 3 비고 제10호다.
 
 [기업규제완화법 제30조제2항](https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1027585349)은 일정 중소기업자 등이 조문에 열거된 전기안전관리자 등을 채용하면 소방안전관리자도 채용한 것으로 보는 규정이다. 소방안전관리업무 전담 대상물은 여기서 제외된다. 현장에서 이 규정을 근거로 든다면 사업장이 조문의 적용 대상인지, 함께 맡는 직책이 열거된 직책인지, 실제 선임에 필요한 자격과 신고 절차가 무엇인지까지 확인한다.
 

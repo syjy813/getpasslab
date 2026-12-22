@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "scope": "Four source-verified practical article improvements: two golf, sauna, swimming pool; retain all historical deltas",
+  "scope": "Four source-verified practical article improvements: two golf, sauna, swimming pool; retain all historical deltas; current-law annex source correction for two articles",
   "files": {
     "src/content/facility/sasugoldae-golf-course-despair.md": {
       "beforeBlob": "36aa3007ecfc129fe6fc8d808078a954f280b7e7",
@@ -99,6 +99,46 @@
         {
           "previous": "related:\n",
           "current": "- title: 고용24 강릉관광개발공사 북부 수영장 시설관리(일시사역근로자)\n  url: https://m.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=KJ21162612160010\n  note: 2026-12-16 등록, 2026-12-22 본문 확인. 주40시간과 기간제 조건 및 자격 표기 확인.\n- title: 고용24 강릉관광개발공사 북부 수영장 시설난방(일시사역근로자)\n  url: https://m.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=KJ21162612160009\n  note: 2026-12-16 등록, 2026-12-22 본문 확인. 주16시간, 에너지관리기능사 필수 및 기간제 조건 확인.\nrelated:\n"
+        }
+      ]
+    },
+    "src/content/facility/statutory-appointment-overlap.md": {
+      "beforeBlob": "2ae379e752cf428b587757b0bd60a419658f2fae",
+      "afterBlob": "f9a57a29e4f539a0cf4daef1d4837d70f3af2bb6",
+      "replacements": [
+        {
+          "previous": "updatedAt: '2026-11-24'",
+          "current": "updatedAt: '2026-12-22'"
+        },
+        {
+          "previous": "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=164716703",
+          "current": "https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=162238181"
+        },
+        {
+          "previous": "같은 사업장에 냉동제조시설과 도시가스사업법상 특정가스사용시설을 설치했다면",
+          "current": "같은 설치자가 동일 사업장에 냉동제조시설과 도시가스사업법상 특정가스사용시설을 설치했다면"
+        },
+        {
+          "previous": "같은 사업장에 냉동제조시설과 특정가스사용시설 등이 있을 때의 선임 예외.",
+          "current": "동일 설치자의 같은 사업장 내 복합시설 선임 예외. 2026-03-17 개정 별표의 현행 비고 제10호를 2026-12-22 대조."
+        }
+      ]
+    },
+    "src/content/facility/gaeawigong.md": {
+      "beforeBlob": "f2eca31696c0db7a04d31ca74a601de060a29f51",
+      "afterBlob": "cf0f8b0b71cf6fa301c1d5c4505b2b3717cf8cf9",
+      "replacements": [
+        {
+          "previous": "updatedAt: '2026-11-25'",
+          "current": "updatedAt: '2026-12-22'"
+        },
+        {
+          "previous": "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=164716703",
+          "current": "https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=162238181"
+        },
+        {
+          "previous": "같은 사업장에 냉동제조시설과 특정가스사용시설 등을 함께 설치할 때의 선임 예외.",
+          "current": "동일 설치자의 같은 사업장 내 복합시설 선임 예외. 2026-03-17 개정 별표의 현행 비고 제10호를 2026-12-22 대조."
         }
       ]
     }
