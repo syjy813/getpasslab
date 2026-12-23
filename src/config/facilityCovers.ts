@@ -29,7 +29,7 @@ export const legacyFacilityCovers: Partial<Record<string, FacilityCover>> = {
   'postal-facilities': ['/images/facility-drafts/07/01-postal-facilities-hero.webp', 1440, 1080],
   'korailtech': ['/images/facility-drafts/08/01-korailtech-hero.webp', 1440, 1080],
   'kamcofmc': ['/images/facility-drafts/09/01-camcofmc-hero.webp', 1440, 1080],
-  'statutory-appointments': ['/images/facility-drafts/10/01-statutory-appointments-hero.webp', 1440, 1080],
+  'statutory-appointments': ['/images/facility-editorial-20261223/statutory-appointments.webp', 1440, 1080],
   'mechanical-maintainer-levels': ['/images/facility-drafts/11/01-maintainer-grades-hero.webp', 1440, 1080],
   'mechanical-career-records': ['/images/facility-drafts/12/01-career-reporting-hero.webp', 1440, 1080],
   'boiler-inspection-manager': ['/images/facility-drafts/13/01-boiler-manager-hero-v2.webp', 1440, 1080],
