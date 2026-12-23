@@ -1,3 +1,4 @@
+import { parse } from 'parse5';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -36,6 +37,7 @@ const INTERNAL_COPY_RULES = [
 ];
 
 const errors = [];
+const strikeOnly = process.argv.includes('--facility-strike-only');
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -110,9 +112,9 @@ async function chapterSlugs() {
 
 const files = await walk(DIST_DIR);
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
-const knownSlugs = await chapterSlugs();
+const knownSlugs = strikeOnly ? new Set() : await chapterSlugs();
 
-for (const file of files) {
+for (const file of strikeOnly ? [] : files) {
   const relative = path.relative(DIST_DIR, file).replaceAll(path.sep, '/');
   if (relative.toLowerCase().startsWith('admin/computer-literacy')) {
     errors.push(`${relative}: production 빌드에 컴활 2급 전용 경로 또는 자산 포함`);
@@ -134,6 +136,22 @@ for (const file of htmlFiles) {
 
   const html = await readFile(file, 'utf8');
   const text = visibleText(html);
+
+  // Inspect rendered elements, not escaped text, scripts or HTML attributes.
+  if (publicPath.startsWith('/facility-management/')) {
+    const visit = (node) => {
+      if (['del', 's'].includes(node.tagName) &&
+          !node.attrs?.some(({ name, value }) => name === 'data-intentional-strike' && value === 'true')) {
+        const extract = (n) => n.nodeName === '#text' ? n.value : (n.childNodes ?? []).map(extract).join('');
+        errors.push(`${publicPath}: 승인되지 않은 취소선 (${extract(node).slice(0, 160)})`);
+      }
+      for (const child of node.childNodes ?? []) visit(child);
+    };
+    visit(parse(html));
+  }
+
+
+  if (strikeOnly) continue;
 
   const ids = uniqueMatches(text, INTERNAL_QUESTION_ID);
   if (ids.length > 0) {
