@@ -1,3 +1,4 @@
+import { parse } from 'parse5';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -134,6 +135,20 @@ for (const file of htmlFiles) {
 
   const html = await readFile(file, 'utf8');
   const text = visibleText(html);
+
+  // Inspect rendered elements, not escaped text, scripts or HTML attributes.
+  if (publicPath.startsWith('/facility-management/')) {
+    const visit = (node) => {
+      if (['del', 's'].includes(node.tagName) &&
+          !node.attrs?.some(({ name, value }) => name === 'data-intentional-strike' && value === 'true')) {
+        const extract = (n) => n.nodeName === '#text' ? n.value : (n.childNodes ?? []).map(extract).join('');
+        errors.push(`${publicPath}: 승인되지 않은 취소선 (${extract(node).slice(0, 160)})`);
+      }
+      for (const child of node.childNodes ?? []) visit(child);
+    };
+    visit(parse(html));
+  }
+
 
   const ids = uniqueMatches(text, INTERNAL_QUESTION_ID);
   if (ids.length > 0) {
