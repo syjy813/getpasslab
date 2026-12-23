@@ -185,7 +185,7 @@ legalReview: false
 
 <figure><img src="/images/facility-drafts/09/05-application-checklist.webp" alt="캠코FMC 지원 전 확인 1/2: 공고 회차 연도·차수와 접수 마감, 실제 사업소 시설과 담당 설비·업무, 직위·등급 시설기사와 기사 자격 구분" width="1440" height="990" loading="lazy" decoding="async" /></figure>
 
-<figure><img src="/images/facility-drafts/09/05-application-checklist-part-2.webp" alt="캠코FMC 지원 전 확인 2/2: 자격·경력 및·또는와 기준일, 법정선임 사업소별 추가 선임요건, 급여·근무표 포함 수당·교대·휴게" width="1440" height="990" loading="lazy" decoding="async" /></figure>
+<figure><img src="/images/facility-drafts/09/05-application-checklist-part-2.webp" alt="캠코FMC 지원 전 확인 2/2: 자격·경력의 ‘및·또는’ 구분과 기준일, 법정선임 사업소별 추가 선임요건, 급여·근무표 포함 수당·교대·휴게" width="1440" height="990" loading="lazy" decoding="async" /></figure>
 
 1. **공고 회차** — 해당 연도·차수와 접수 마감일은 언제인지
 2. **사업소와 실제 업무** — 기계·전기·소방·영선·통신 중 무엇을 맡는지

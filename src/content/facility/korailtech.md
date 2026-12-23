@@ -9,7 +9,7 @@ reviewedAt: '2026-11-05'
 featured: false
 summary:
 - ‘시설직’이라는 이름만 보고 건물 기계실 업무라고 판단하면 곤란하다. 철도 토목과 건물설비 등 세부 직무·담당 구역을 따로 확인해야 한다.
-- 2026년 제1차 공무직 시설 분야는 55명 모집에 502명이 지원했다. 약 9.1대 1은 시설 *전체*의 단순 지원 경쟁률이지 지역·직무별 경쟁률이 아니다.
+- 2026년 제1차 공무직 시설 분야는 55명 모집에 502명이 지원했다. 약 9.1대 1은 시설 전체의 단순 지원 경쟁률이지 지역·직무별 경쟁률이 아니다.
 - 2027년 제1차 공고는 시설(토목) 만 63세, 시설(토목 외) 만 65세로 정년 기준을 구분했다. 자격·경력·시용평가·실제 근무조건은 해당 회차 별첨을 확인해야 한다.
 sources:
 - title: 코레일테크 2026년 제1차 서류접수 결과
@@ -171,7 +171,7 @@ legalReview: false
 
 <figure><img src="/images/facility-drafts/08/05-application-checklist.webp" alt="코레일테크 지원 전 1/2: 모집 회차 공고명·게시일·마감일, 세부 직무 토목·토목 외 업무, 사업소·근무지 담당 구역·이동 가능성" width="1440" height="990" loading="lazy" decoding="async" /></figure>
 
-<figure><img src="/images/facility-drafts/08/05-application-checklist-part-2.webp" alt="코레일테크 지원 전 2/2: 자격·경력 또는·및과 제출증빙, 전형·시용 검증 절차·12주 평가, 급여·정년 해당 직무 실제 조건" width="1440" height="990" loading="lazy" decoding="async" /></figure>
+<figure><img src="/images/facility-drafts/08/05-application-checklist-part-2.webp" alt="코레일테크 지원 전 2/2: 자격·경력의 ‘또는·및’ 구분과 제출 증빙, 전형·시용 검증 절차·12주 평가, 급여·정년 해당 직무 실제 조건" width="1440" height="990" loading="lazy" decoding="async" /></figure>
 
 공무직이라는 이름 하나만으로 좋은 첫 직장인지 결정할 수는 없다.
 

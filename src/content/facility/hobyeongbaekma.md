@@ -156,7 +156,7 @@ legalReview: false
 
 **[호병백마 ep.1-1 절망편] 호텔 시설관리로 취업했는데, 왜 객실 청소까지?**
 
-[호텔 시설관리 절망편 보러가기](/facility-management/career/hobyeongbaekma-hotel-despair/)
+[호텔 시설관리 절망편 보러 가기](/facility-management/career/hobyeongbaekma-hotel-despair/)
 
 ## 참고 자료
 

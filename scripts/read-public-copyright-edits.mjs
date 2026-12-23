@@ -13,7 +13,22 @@ const referenceRows = JSON.parse(fs.readFileSync('docs/audits/2026-12-22-referen
 // assertions, never for rendered output. A separate current-blob check
 // below rejects changes outside the user-approved editorial delta.
 const followupRows = JSON.parse(fs.readFileSync('docs/audits/2026-12-22-reference-editorial/followup-delta.json','utf8')).files;
+// Rewind the exact approved copyediting delta only for historical assertions.
+const copyproofRows = JSON.parse(fs.readFileSync('docs/audits/2026-12-23-live-copyproof/source-delta.json','utf8')).files;
+function beforeCopyproofEdits(file, bytes) {
+  const row = copyproofRows[file];
+  if (!row || blob(bytes) !== row.afterBlob) return bytes;
+  let previous = bytes;
+  for (const edit of [...row.replacements].reverse()) {
+    const current = Buffer.from(edit.current, 'utf8');
+    assert(previous.subarray(edit.offset, edit.offset + current.length).equals(current), file+': exact copyproof span');
+    previous = Buffer.concat([previous.subarray(0, edit.offset), Buffer.from(edit.previous, 'utf8'), previous.subarray(edit.offset + current.length)]);
+  }
+  assert.equal(blob(previous), row.beforeBlob, file+': exact pre-copyproof source preserved');
+  return previous;
+}
 function beforeFollowupEdits(file, bytes) {
+  bytes = beforeCopyproofEdits(file, bytes);
   const row = followupRows[file];
   if (!row || blob(bytes) !== row.afterBlob) return bytes;
   let text = bytes.toString('utf8');
@@ -60,9 +75,15 @@ export function beforePublicCopyrightEdits(file, bytes) {
   return original;
 }
 export function assertPublicCopyrightEdits() {
+  assert.equal(Object.keys(copyproofRows).length, 37);
+  for (const [file,row] of Object.entries(copyproofRows)) {
+    const current = fs.readFileSync(file);
+    assert.equal(blob(current), row.afterBlob, file+': exact approved copyproof source');
+    assert.equal(blob(beforeCopyproofEdits(file, current)), row.beforeBlob, file+': pre-copyproof source');
+  }
   assert.equal(Object.keys(followupRows).length, 7);
   for (const [file,row] of Object.entries(followupRows)) {
-    const current = fs.readFileSync(file);
+    const current = beforeCopyproofEdits(file, fs.readFileSync(file));
     assert.equal(blob(current),row.afterBlob,file+': exact reviewed follow-up');
     assert.equal(blob(beforeFollowupEdits(file,current)),row.beforeBlob,file+': historical source');
   }

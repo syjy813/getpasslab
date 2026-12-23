@@ -102,11 +102,11 @@ legalReview: true
 
 | 보일러 용량 | 대표적으로 제시된 자격 |
 |---|---|
-| **10t/h 이하** | 에너지관리기능사·산업기사·기사·기능장 |
-| **10t/h 초과\~30t/h 이하** | 에너지관리산업기사·기사·기능장 |
-| **30t/h 초과** | 에너지관리기사·기능장 |
+| **10 t/h 이하** | 에너지관리기능사·산업기사·기사·기능장 |
+| **10 t/h 초과\~30 t/h 이하** | 에너지관리산업기사·기사·기능장 |
+| **30 t/h 초과** | 에너지관리기사·기능장 |
 
-<figure><img src="/images/facility-drafts/10/03-boiler-qualification-ranges.webp" alt="보일러 기본 자격 구간: 10t/h 이하 에너지관리기능사 이상, 10 초과~30 이하 단위 t/h · 산업기사 이상, 30t/h 초과 에너지관리기사·기능장" width="1440" height="1036" loading="lazy" decoding="async" /></figure>
+<figure><img src="/images/facility-drafts/10/03-boiler-qualification-ranges.webp" alt="보일러 기본 자격 구간: 10 t/h 이하 에너지관리기능사 이상, 10 초과~30 이하 단위 t/h · 산업기사 이상, 30 t/h 초과 에너지관리기사·기능장" width="1440" height="1036" loading="lazy" decoding="async" /></figure>
 
 **여기서 멈추면 아직 절반만 읽은 셈이다.**
 
