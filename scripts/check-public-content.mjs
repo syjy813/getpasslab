@@ -37,6 +37,7 @@ const INTERNAL_COPY_RULES = [
 ];
 
 const errors = [];
+const strikeOnly = process.argv.includes('--facility-strike-only');
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -111,9 +112,9 @@ async function chapterSlugs() {
 
 const files = await walk(DIST_DIR);
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
-const knownSlugs = await chapterSlugs();
+const knownSlugs = strikeOnly ? new Set() : await chapterSlugs();
 
-for (const file of files) {
+for (const file of strikeOnly ? [] : files) {
   const relative = path.relative(DIST_DIR, file).replaceAll(path.sep, '/');
   if (relative.toLowerCase().startsWith('admin/computer-literacy')) {
     errors.push(`${relative}: production 빌드에 컴활 2급 전용 경로 또는 자산 포함`);
@@ -149,6 +150,8 @@ for (const file of htmlFiles) {
     visit(parse(html));
   }
 
+
+  if (strikeOnly) continue;
 
   const ids = uniqueMatches(text, INTERNAL_QUESTION_ID);
   if (ids.length > 0) {
