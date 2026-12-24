@@ -52,6 +52,7 @@ export const legacyFacilityCovers: Partial<Record<string, FacilityCover>> = {
   'electric-license-appointment-comparison': ['/images/facility-legacy-4x3/electric-license-appointment-comparison.webp', 1440, 1080],
 };
 const editorialFacilityCovers: Partial<Record<string, FacilityCover>> = {
+  'gas-license-vs-user-safety-training': ['/images/facility-editorial-20261224/gas-license-vs-user-safety-training.webp', 1440, 1080],
   'pump-motor-nameplate': ['/images/facility-editorial-20261223/pump-motor-nameplate.webp', 1440, 1080],
   'hvac-map': ['/images/facility-editorial-20261222/01-cover.webp', 1440, 1080],
   'pump-pressure': ['/images/facility-editorial-20261222/02-cover.webp', 1440, 1080],
@@ -81,6 +82,7 @@ export const facilityCovers: Partial<Record<string, FacilityCover>> = {
 
 // Existing editorial alt text and caption travel with the shared representative image.
 export const editorialCoverMeta: Partial<Record<string, { alt: string; caption: string }>> = {
+  'gas-license-vs-user-safety-training': { alt: '가스기능사 자격증과 사용시설안전관리자 교육 이수증을 도시가스 사용시설 계량기와 비교한 개념 일러스트', caption: '대표 이미지: 자격 취득 경로를 비교하기 위한 개념 일러스트이며 실제 자격증·이수증 또는 가스설비 설치 도면이 아니다.' },
   'pump-motor-nameplate': { alt: '기계실 원심펌프와 전동기 명판의 가상 유량·양정·출력·전압·전류·회전수 예시', caption: '대표 이미지: 가상 명판을 설명하기 위한 일러스트. 실제 장비나 운전 조건을 재현한 것이 아니며 운전 중에는 회전부에 보호덮개가 필요하다.' },
   "hvac-map": { alt: "기계실과 여러 층의 중앙 냉난방을 표현한 건물 단면 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
   "pump-pressure": { alt: "산업용 펌프와 압력계 일러스트", caption: "대표 이미지: 설명을 위한 자체 제작 일러스트이며 실제 사업장·장비 도면이 아니다." },
