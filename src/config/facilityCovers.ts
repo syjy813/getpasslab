@@ -52,6 +52,7 @@ export const legacyFacilityCovers: Partial<Record<string, FacilityCover>> = {
   'electric-license-appointment-comparison': ['/images/facility-legacy-4x3/electric-license-appointment-comparison.webp', 1440, 1080],
 };
 const editorialFacilityCovers: Partial<Record<string, FacilityCover>> = {
+  'electrical-safety-assistant-jobs': ['/images/facility-editorial-20261226/electrical-safety-assistant-jobs.webp', 1440, 1080],
   'strainer-vs-filter': ['/images/facility-editorial-20261225/strainer-vs-filter.webp', 1440, 1080],
   'gas-license-vs-user-safety-training': ['/images/facility-editorial-20261224/gas-license-vs-user-safety-training.webp', 1440, 1080],
   'pump-motor-nameplate': ['/images/facility-editorial-20261223/pump-motor-nameplate.webp', 1440, 1080],
@@ -83,6 +84,7 @@ export const facilityCovers: Partial<Record<string, FacilityCover>> = {
 
 // Existing editorial alt text and caption travel with the shared representative image.
 export const editorialCoverMeta: Partial<Record<string, { alt: string; caption: string }>> = {
+  'electrical-safety-assistant-jobs': { alt: '전기안전관리자와 보조원이 닫힌 전기설비 앞에서 점검일지를 확인하는 개념 일러스트', caption: '대표 이미지: 전기안전관리 업무의 설명을 위한 개념 일러스트이며 실제 자격증·점검일지 또는 설비 도면이 아니다.' },
   'strainer-vs-filter': { alt: '배관용 Y형 스트레이너의 금속망과 공조기 주름형 에어필터를 비교한 그림', caption: '대표 이미지: 두 여과장치의 구조와 제거 대상을 비교한 개념 일러스트. 분리된 스크린은 구조 설명용으로 실제 운전·분해 절차 또는 증기 배관 설치 도면이 아니다.' },
   'gas-license-vs-user-safety-training': { alt: '가스기능사 자격증과 사용시설안전관리자 교육 이수증을 도시가스 사용시설 계량기와 비교한 개념 일러스트', caption: '대표 이미지: 자격 취득 경로를 비교하기 위한 개념 일러스트이며 실제 자격증·이수증 또는 가스설비 설치 도면이 아니다.' },
   'pump-motor-nameplate': { alt: '기계실 원심펌프와 전동기 명판의 가상 유량·양정·출력·전압·전류·회전수 예시', caption: '대표 이미지: 가상 명판을 설명하기 위한 일러스트. 실제 장비나 운전 조건을 재현한 것이 아니며 운전 중에는 회전부에 보호덮개가 필요하다.' },
