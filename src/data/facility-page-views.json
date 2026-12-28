@@ -10,14 +10,14 @@
   ],
   "period": {
     "startDate": "2026-07-30",
-    "endDate": "2026-12-26",
+    "endDate": "2026-12-27",
     "requestedEndDate": "yesterday",
     "timeZone": "Asia/Seoul"
   },
-  "fetchedAt": "2026-12-27T04:52:33.417Z",
-  "articleCount": 73,
+  "fetchedAt": "2026-12-28T05:19:54.776Z",
+  "articleCount": 74,
   "recordedArticleCount": 44,
-  "totalArticleViews": 241,
+  "totalArticleViews": 249,
   "articles": {
     "/facility-management/practice/ahu-filter/": {
       "views": 2,
@@ -48,7 +48,7 @@
       "category": "stories"
     },
     "/facility-management/qualifications/boiler-inspection-manager/": {
-      "views": 8,
+      "views": 9,
       "recorded": true,
       "title": "에너지관리기능사로 보일러 선임이 가능할까?｜검사대상기기관리자 기준",
       "publishedAt": "2026-11-05",
@@ -97,7 +97,7 @@
       "category": "stories"
     },
     "/facility-management/qualifications/electrical-safety-assistant-jobs/": {
-      "views": 2,
+      "views": 8,
       "recorded": true,
       "title": "전기안전관리 보조원 채용, 전기기능사만 있어도 지원할 수 있을까?",
       "publishedAt": "2026-12-26",
@@ -188,7 +188,7 @@
       "category": "stories"
     },
     "/facility-management/qualifications/gas-license-vs-user-safety-training/": {
-      "views": 2,
+      "views": 3,
       "recorded": true,
       "title": "가스기능사와 가스사용시설안전관리자 양성교육, 시설관리 취업에는 무엇이 다를까?",
       "publishedAt": "2026-12-24",
@@ -354,6 +354,13 @@
       "title": "공공기관 시설관리 채용 NCS 직무기술서는 어떻게 읽어야 할까?",
       "publishedAt": "2026-12-22",
       "category": "career"
+    },
+    "/facility-management/practice/outsourced-maintenance-records/": {
+      "views": 0,
+      "recorded": false,
+      "title": "외주 정비 전후 시설관리자가 남겨야 할 기록",
+      "publishedAt": "2026-12-28",
+      "category": "stories"
     },
     "/facility-management/jobs/postal-facilities/": {
       "views": 0,
@@ -682,7 +689,8 @@
       "2026-12-23",
       "2026-12-24",
       "2026-12-25",
-      "2026-12-26"
+      "2026-12-26",
+      "2026-12-27"
     ],
     "totals": [
       0,
@@ -834,7 +842,8 @@
       20,
       16,
       15,
-      3
+      3,
+      8
     ],
     "articles": {
       "/facility-management/practice/ahu-filter/": [
@@ -987,6 +996,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/practice/apartment-water-leak/": [
@@ -1119,6 +1129,7 @@
         0,
         0,
         2,
+        0,
         0,
         0,
         0,
@@ -1291,6 +1302,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/practice/bms-alarms/": [
@@ -1439,6 +1451,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -1595,7 +1608,8 @@
         0,
         0,
         0,
-        0
+        0,
+        1
       ],
       "/facility-management/practice/chiller-tower/": [
         null,
@@ -1743,6 +1757,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -1899,6 +1914,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/practice/condensation/": [
@@ -2051,6 +2067,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/intro/daegonggong/": [
@@ -2176,6 +2193,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -2355,6 +2373,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/intro/electric-unlimited/": [
@@ -2503,6 +2522,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -2659,7 +2679,8 @@
         null,
         null,
         null,
-        2
+        2,
+        6
       ],
       "/facility-management/qualifications/electrical-safety-manager-dismissal/": [
         null,
@@ -2789,6 +2810,7 @@
         null,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -2963,6 +2985,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/employer-pay/": [
@@ -3115,6 +3138,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/employment-types/": [
@@ -3248,6 +3272,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -3419,6 +3444,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/entry-job-sample/": [
@@ -3567,6 +3593,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -3723,6 +3750,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/facility-utility-factory-maintenance/": [
@@ -3849,6 +3877,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -4027,6 +4056,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/first-job/": [
@@ -4170,6 +4200,7 @@
         0,
         1,
         1,
+        0,
         0,
         0,
         0,
@@ -4331,6 +4362,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/intro/gamdan-work/": [
@@ -4456,6 +4488,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -4635,7 +4668,8 @@
         null,
         2,
         0,
-        0
+        0,
+        1
       ],
       "/facility-management/jobs/hanfms/": [
         null,
@@ -4787,6 +4821,7 @@
         0,
         0,
         1,
+        0,
         0
       ],
       "/facility-management/career/hazard-license-jobs/": [
@@ -4935,6 +4970,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -5091,6 +5127,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma-department-store-despair/": [
@@ -5243,6 +5280,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma-department-store-hope/": [
@@ -5352,6 +5390,7 @@
         null,
         null,
         1,
+        0,
         0,
         0,
         0,
@@ -5547,6 +5586,7 @@
         7,
         5,
         6,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma-hospital-hope/": [
@@ -5690,6 +5730,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -5851,6 +5892,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma-hotel-despair/": [
@@ -5994,6 +6036,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -6155,6 +6198,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma-mart-despair/": [
@@ -6263,6 +6307,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -6459,6 +6504,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/hobyeongbaekma/": [
@@ -6602,6 +6648,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -6763,6 +6810,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/practice/hvac-map/": [
@@ -6915,6 +6963,7 @@
         0,
         0,
         1,
+        0,
         0
       ],
       "/facility-management/career/industrial-safety-jobs/": [
@@ -7063,6 +7112,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -7219,6 +7269,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/jobs/korailtech/": [
@@ -7320,6 +7371,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -7523,6 +7575,7 @@
         0,
         1,
         1,
+        0,
         0
       ],
       "/facility-management/qualifications/mechanical-maintainer-grace-period/": [
@@ -7675,7 +7728,8 @@
         3,
         0,
         0,
-        1
+        1,
+        0
       ],
       "/facility-management/qualifications/mechanical-maintainer-levels/": [
         null,
@@ -7827,6 +7881,7 @@
         3,
         1,
         0,
+        0,
         0
       ],
       "/facility-management/intro/musugi/": [
@@ -7946,6 +8001,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -8131,7 +8187,161 @@
         0,
         0,
         0,
+        0,
         0
+      ],
+      "/facility-management/practice/outsourced-maintenance-records/": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "/facility-management/jobs/postal-facilities/": [
         null,
@@ -8232,6 +8442,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -8435,6 +8646,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/practice/pump-motor-nameplate/": [
@@ -8587,6 +8799,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/practice/pump-pressure/": [
@@ -8735,6 +8948,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -8891,6 +9105,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/qualifications/refrigeration-safety-manager/": [
@@ -9043,6 +9258,7 @@
         0,
         2,
         0,
+        0,
         0
       ],
       "/facility-management/career/sasugoldae-golf-course-despair/": [
@@ -9186,6 +9402,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -9347,6 +9564,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/sasugoldae-sauna-despair/": [
@@ -9499,6 +9717,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/sasugoldae-sauna-hope/": [
@@ -9613,6 +9832,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -9803,6 +10023,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/sasugoldae-swimming-pool-hope/": [
@@ -9917,6 +10138,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -10107,6 +10329,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/sasugoldae-university-hope/": [
@@ -10221,6 +10444,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -10411,6 +10635,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/career/shifts-and-pay/": [
@@ -10548,6 +10773,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -10715,6 +10941,7 @@
         7,
         5,
         3,
+        0,
         0
       ],
       "/facility-management/qualifications/statutory-appointment-overlap/": [
@@ -10864,6 +11091,7 @@
         0,
         0,
         2,
+        0,
         0,
         0,
         0,
@@ -11019,6 +11247,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/practice/strainer-vs-filter/": [
@@ -11171,6 +11400,7 @@
         null,
         null,
         1,
+        0,
         0
       ],
       "/facility-management/practice/sump-alarm/": [
@@ -11319,6 +11549,7 @@
         null,
         null,
         null,
+        0,
         0,
         0,
         0,
@@ -11475,6 +11706,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/stories/wastewater-treatment-facilities/": [
@@ -11618,6 +11850,7 @@
         0,
         0,
         1,
+        0,
         0,
         0,
         0,
@@ -11779,6 +12012,7 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "/facility-management/practice/winter-freeze/": [
@@ -11931,6 +12165,7 @@
         0,
         0,
         2,
+        0,
         0
       ]
     }
@@ -11940,7 +12175,7 @@
     "hour": 9,
     "minute": 0
   },
-  "sourceCommit": "a642f70711bc0a668c6e5bb22c2fe6a28473bbac",
+  "sourceCommit": "eda61890568917b1fee6e16750b29effd280fada",
   "certifications": {
     "schemaVersion": 1,
     "source": "GA4 Data API",
@@ -11953,11 +12188,11 @@
     ],
     "period": {
       "startDate": "2026-07-30",
-      "endDate": "2026-12-26",
+      "endDate": "2026-12-27",
       "requestedEndDate": "yesterday",
       "timeZone": "Asia/Seoul"
     },
-    "fetchedAt": "2026-12-27T04:52:33.417Z",
+    "fetchedAt": "2026-12-28T05:19:54.776Z",
     "articleCount": 348,
     "recordedArticleCount": 279,
     "totalArticleViews": 5492,
@@ -16638,7 +16873,8 @@
         "2026-12-23",
         "2026-12-24",
         "2026-12-25",
-        "2026-12-26"
+        "2026-12-26",
+        "2026-12-27"
       ],
       "totals": [
         26,
@@ -16790,10 +17026,12 @@
         0,
         0,
         0,
+        0,
         0
       ],
       "articles": {
         "/computer-literacy/written/computer-basics/ai-machine-learning-deep-learning/": [
+          0,
           0,
           0,
           0,
@@ -17095,6 +17333,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/bits-bytes-data-units/": [
@@ -17229,6 +17468,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -17399,9 +17639,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/boot-failure-causes/": [
+          0,
           0,
           0,
           0,
@@ -17703,6 +17945,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/camera-microphone-permissions/": [
@@ -17810,6 +18053,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -18007,6 +18251,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/compiler-interpreter/": [
@@ -18119,6 +18364,7 @@
           0,
           1,
           1,
+          0,
           0,
           0,
           0,
@@ -18311,6 +18557,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/computer-development/": [
@@ -18463,9 +18710,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/cookies-cache-history/": [
+          0,
           0,
           0,
           0,
@@ -18767,9 +19016,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/data-information-informatization/": [
+          0,
           0,
           0,
           0,
@@ -19071,6 +19322,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/disk-format-file-systems/": [
@@ -19138,6 +19390,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -19375,6 +19628,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/domain-name-hierarchy/": [
@@ -19511,6 +19765,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -19679,9 +19934,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/email-address-reply-forward/": [
+          0,
           0,
           0,
           0,
@@ -19983,6 +20240,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/file-explorer-hierarchy/": [
@@ -20129,6 +20387,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -20287,9 +20546,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/ftp-file-transfer/": [
+          0,
           0,
           0,
           0,
@@ -20591,6 +20852,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/hdmi-interface/": [
@@ -20743,9 +21005,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/html-css-javascript/": [
+          0,
           0,
           0,
           0,
@@ -21047,6 +21311,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/information-society-challenges/": [
@@ -21183,6 +21448,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -21351,9 +21617,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/internet-communication-services/": [
+          0,
           0,
           0,
           0,
@@ -21655,6 +21923,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/intranet-extranet/": [
@@ -21807,9 +22076,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/iot-information-flow/": [
+          0,
           0,
           0,
           0,
@@ -22111,6 +22382,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/ipv4-ipv6-addresses/": [
@@ -22257,6 +22529,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -22415,9 +22688,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/kiosk-information-terminals/": [
+          0,
           0,
           0,
           0,
@@ -22719,6 +22994,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/location-based-services/": [
@@ -22871,9 +23147,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/malware-prevention/": [
+          0,
           0,
           0,
           0,
@@ -23175,6 +23453,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/morphing-animation/": [
@@ -23303,6 +23582,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -23479,9 +23759,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/multimedia-integration/": [
+          0,
           0,
           0,
           0,
@@ -23783,6 +24065,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/network-scope-types/": [
@@ -23935,9 +24218,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/notepad-features/": [
+          0,
           0,
           0,
           0,
@@ -24239,6 +24524,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/parity-bit/": [
@@ -24391,9 +24677,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/pc-maintenance-backup/": [
+          0,
           0,
           0,
           0,
@@ -24695,6 +24983,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/plug-and-play-hot-swap/": [
@@ -24798,6 +25087,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -24999,6 +25289,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/printer-installation-default/": [
@@ -25106,6 +25397,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -25303,6 +25595,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/processing-time-units/": [
@@ -25455,9 +25748,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/programs-and-windows-features/": [
+          0,
           0,
           0,
           0,
@@ -25759,6 +26054,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/recycle-bin-recovery/": [
@@ -25911,9 +26207,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/remote-assistance-consent/": [
+          0,
           0,
           0,
           0,
@@ -26215,9 +26513,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/security-cia-threats/": [
+          0,
           0,
           0,
           0,
@@ -26519,6 +26819,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/sleep-hibernate-shutdown/": [
@@ -26647,6 +26948,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -26823,9 +27125,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/software-release-versions/": [
+          0,
           0,
           0,
           0,
@@ -27127,9 +27431,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/sound-input-output/": [
+          0,
           0,
           0,
           0,
@@ -27431,6 +27737,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/storage-capacity-conversion/": [
@@ -27565,6 +27872,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -27735,9 +28043,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/system-about-information/": [
+          0,
           0,
           0,
           0,
@@ -28039,6 +28349,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/usb-interface/": [
@@ -28191,6 +28502,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/user-accounts-uac/": [
@@ -28258,6 +28570,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -28495,9 +28808,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/virtual-reality/": [
+          0,
           0,
           0,
           0,
@@ -28799,9 +29114,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/wav-midi-audio/": [
+          0,
           0,
           0,
           0,
@@ -29103,9 +29420,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/windows-accessories/": [
+          0,
           0,
           0,
           0,
@@ -29407,6 +29726,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/windows-file-printer-sharing/": [
@@ -29559,9 +29879,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/computer-basics/windows-registry/": [
+          0,
           0,
           0,
           0,
@@ -29863,6 +30185,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/spreadsheets/excel-interface-view/": [
@@ -29970,6 +30293,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -30167,6 +30491,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/computer-literacy/written/spreadsheets/operator-precedence/": [
@@ -30302,6 +30627,7 @@
           0,
           2,
           1,
+          0,
           0,
           0,
           0,
@@ -30471,6 +30797,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/energy-management/written/thermal-equipment/boiler-auxiliary-equipment/": [
@@ -30613,6 +30940,7 @@
           0,
           1,
           1,
+          0,
           0,
           0,
           0,
@@ -30775,6 +31103,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/energy-management/written/thermal-equipment/boiler-efficiency-heat-balance/": [
@@ -30917,6 +31246,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -31079,6 +31409,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/energy-management/written/thermal-equipment/boiler-operation-basics/": [
@@ -31231,6 +31562,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/energy-management/written/thermal-equipment/boiler-operation-maintenance/": [
@@ -31373,6 +31705,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -31535,6 +31868,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/energy-management/written/thermal-equipment/boiler-protection-devices/": [
@@ -31679,6 +32013,7 @@
           2,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -31839,6 +32174,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/energy-management/written/thermal-equipment/boiler-water-treatment/": [
@@ -31954,6 +32290,7 @@
           0,
           2,
           2,
+          0,
           0,
           0,
           0,
@@ -32143,6 +32480,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/energy-management/written/thermal-equipment/burners-furnaces-atomization/": [
@@ -32285,6 +32623,7 @@
           0,
           1,
           3,
+          0,
           0,
           0,
           0,
@@ -32447,6 +32786,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/energy-management/written/thermal-equipment/environmental-pollution-control/": [
@@ -32585,6 +32925,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -32751,6 +33092,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/energy-management/written/thermal-equipment/heating-systems/": [
@@ -32893,6 +33235,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -33055,6 +33398,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/energy-management/written/thermal-equipment/steam-traps-condensate/": [
@@ -33207,9 +33551,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-practice/adult-cpr-compressions/": [
+          0,
           0,
           0,
           0,
@@ -33511,9 +33857,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-practice/bleeding-shock-first-aid/": [
+          0,
           0,
           0,
           0,
@@ -33815,9 +34163,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-practice/fire-drill-plan-execute-evaluate/": [
+          0,
           0,
           0,
           0,
@@ -34119,9 +34469,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-practice/fire-emergency-plan-contents/": [
+          0,
           0,
           0,
           0,
@@ -34423,6 +34775,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-practice/gas-system-pretest-safety/": [
@@ -34575,9 +34928,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-practice/inspection-form-results-defects/": [
+          0,
           0,
           0,
           0,
@@ -34879,6 +35234,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-practice/pitot-nozzle-pressure-test/": [
@@ -34973,6 +35329,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -35183,6 +35540,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-practice/pump-control-panels-states/": [
@@ -35331,6 +35689,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -35487,9 +35846,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-practice/receiver-backup-power-test/": [
+          0,
           0,
           0,
           0,
@@ -35791,9 +36152,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-practice/vulnerable-evacuees-assistance/": [
+          0,
           0,
           0,
           0,
@@ -36095,6 +36458,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/auditorium-guide-light-count/": [
@@ -36247,9 +36611,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/basic-fire-law-terms-organization/": [
+          0,
           0,
           0,
           0,
@@ -36551,6 +36917,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/building-area-height-floors/": [
@@ -36643,6 +37010,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -36855,6 +37223,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/conduction-convection-radiation/": [
@@ -37007,9 +37376,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/designated-quantity-multiples/": [
+          0,
           0,
           0,
           0,
@@ -37311,9 +37682,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/detector-wiring-end-resistor-transmitter/": [
+          0,
           0,
           0,
           0,
@@ -37615,9 +37988,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/escape-stairs-special-stairs/": [
+          0,
           0,
           0,
           0,
@@ -37919,9 +38294,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/exit-guide-light-types-wiring/": [
+          0,
           0,
           0,
           0,
@@ -38223,9 +38600,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/extinguishing-agents-properties/": [
+          0,
           0,
           0,
           0,
@@ -38527,9 +38906,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/fire-compartments-doors-egress/": [
+          0,
           0,
           0,
           0,
@@ -38831,6 +39212,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/fire-pumps-piping-components/": [
@@ -38983,9 +39365,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/fire-safety-investigation-orders/": [
+          0,
           0,
           0,
           0,
@@ -39287,9 +39671,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/hazardous-material-manager-deputy/": [
+          0,
           0,
           0,
           0,
@@ -39591,9 +39977,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/hot-work-permit-fire-watch/": [
+          0,
           0,
           0,
           0,
@@ -39895,6 +40283,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/management-target-grades/": [
@@ -40029,6 +40418,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -40199,9 +40589,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/outdoor-hydrant-water-performance/": [
+          0,
           0,
           0,
           0,
@@ -40503,6 +40895,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/self-inspection-types-schedule/": [
@@ -40645,6 +41038,7 @@
           0,
           1,
           2,
+          0,
           0,
           0,
           0,
@@ -40807,6 +41201,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/sprinkler-head-water-performance/": [
@@ -40927,6 +41322,7 @@
           0,
           1,
           1,
+          0,
           0,
           0,
           0,
@@ -41111,6 +41507,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/stored-pressure-extinguisher-gauge/": [
@@ -41263,6 +41660,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/fire-safety-manager-level2/written/fire-safety-theory/windowless-floor-openings/": [
@@ -41396,6 +41794,7 @@
           2,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -41567,6 +41966,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/acetylene-dissolved-storage/": [
@@ -41703,6 +42103,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -41871,6 +42272,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/bleve/": [
@@ -42023,6 +42425,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/calcium-carbide-reaction-storage/": [
@@ -42094,6 +42497,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -42327,6 +42731,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/co2-extinguisher/": [
@@ -42447,6 +42852,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -42631,6 +43037,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/complete-combustion-cst/": [
@@ -42696,6 +43103,7 @@
           0,
           1,
           1,
+          0,
           0,
           0,
           0,
@@ -42935,6 +43343,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/drying-equipment/": [
@@ -43080,6 +43489,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -43239,6 +43649,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/endothermic-substances/": [
@@ -43371,6 +43782,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -43543,6 +43955,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/fire-classification/": [
@@ -43692,6 +44105,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -43847,6 +44261,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/heat-exchanger-inspection/": [
@@ -43933,6 +44348,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -44151,6 +44567,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/lechatelier-law/": [
@@ -44303,9 +44720,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/mixed-solution-concentration/": [
+          0,
           0,
           0,
           0,
@@ -44607,6 +45026,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/reactive-dangerous-gases/": [
@@ -44759,6 +45179,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/reactor-classification/": [
@@ -44845,6 +45266,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -45063,6 +45485,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/safety-valve-shutoff-exception/": [
@@ -45206,6 +45629,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -45367,6 +45791,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/surging-phenomenon/": [
@@ -45519,6 +45944,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/theoretical-air/": [
@@ -45544,6 +45970,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -45823,6 +46250,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/chemical/vessel-charge-amount/": [
@@ -45959,6 +46387,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -46127,6 +46556,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/clam-shell/": [
@@ -46248,6 +46678,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -46431,6 +46862,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/construction-illuminance/": [
@@ -46583,6 +47015,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/demolition-safety-measures/": [
@@ -46686,6 +47119,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -46887,6 +47321,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/euler-buckling-load/": [
@@ -47008,6 +47443,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -47191,6 +47627,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/excavator-operation-safety/": [
@@ -47317,6 +47754,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -47495,6 +47933,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/formwork-removal/": [
@@ -47565,6 +48004,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -47799,6 +48239,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/hanging-scaffold-safety-factor/": [
@@ -47937,6 +48378,7 @@
           1,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -48103,6 +48545,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/pile-driver-stability/": [
@@ -48178,6 +48621,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -48407,6 +48851,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/safety-handrail-structure/": [
@@ -48554,6 +48999,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -48711,6 +49157,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/shore-safety-standard/": [
@@ -48863,6 +49310,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/soil-collapse-prevention/": [
@@ -48984,6 +49432,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -49167,9 +49616,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/soil-test-types/": [
+          0,
           0,
           0,
           0,
@@ -49471,6 +49922,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/steel-pipe-scaffold/": [
@@ -49623,6 +50075,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/temporary-structure-defects/": [
@@ -49650,6 +50103,7 @@
           0,
           2,
           1,
+          0,
           0,
           0,
           0,
@@ -49927,6 +50381,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/tower-crane-wind-limits/": [
@@ -50079,6 +50534,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/tunnel-blasting/": [
@@ -50200,6 +50656,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -50383,6 +50840,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/construction/tunnel-survey-monitoring/": [
@@ -50504,6 +50962,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -50687,6 +51146,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/breaker-types/": [
@@ -50823,6 +51283,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -50991,6 +51452,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/combined-resistance/": [
@@ -51077,6 +51539,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -51295,6 +51758,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/explosion-proof-basics/": [
@@ -51433,6 +51897,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -51599,6 +52064,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/explosion-proof-fittings/": [
@@ -51693,6 +52159,7 @@
           0,
           2,
           1,
+          0,
           0,
           0,
           0,
@@ -51903,6 +52370,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/explosion-zones/": [
@@ -52023,6 +52491,7 @@
           0,
           0,
           4,
+          0,
           0,
           0,
           0,
@@ -52207,6 +52676,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/grounding-types/": [
@@ -52359,6 +52829,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/insulation-temperature/": [
@@ -52478,6 +52949,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -52663,6 +53135,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/leakage-vulnerable-points/": [
@@ -52815,6 +53288,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/lightning-arrester-conditions/": [
@@ -52951,6 +53425,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -53119,6 +53594,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/low-voltage-insulation/": [
@@ -53253,6 +53729,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -53423,6 +53900,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/ohms-law/": [
@@ -53447,6 +53925,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -53727,6 +54206,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/power-formula/": [
@@ -53840,6 +54320,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -54031,6 +54512,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/shock-prevention/": [
@@ -54183,6 +54665,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/static-energy/": [
@@ -54317,6 +54800,7 @@
           1,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -54487,6 +54971,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/step-touch-voltage/": [
@@ -54623,6 +55108,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -54791,6 +55277,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/vf-danger-energy/": [
@@ -54943,6 +55430,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/welder-duty-cycle/": [
@@ -55068,6 +55556,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -55247,6 +55736,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/electrical/welder-shock-protector/": [
@@ -55399,6 +55889,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/anthropometry-design/": [
@@ -55543,6 +56034,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -55703,6 +56195,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/availability/": [
@@ -55813,6 +56306,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -56007,6 +56501,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/ecrs-principle/": [
@@ -56159,6 +56654,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/eta-event-tree/": [
@@ -56296,6 +56792,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -56463,6 +56960,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/fta-symbols/": [
@@ -56612,6 +57110,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -56767,6 +57266,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/information-entropy/": [
@@ -56899,6 +57399,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -57071,6 +57572,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/maintenance-types/": [
@@ -57207,6 +57709,7 @@
           1,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -57375,6 +57878,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/mil-std-882b-frequency/": [
@@ -57527,9 +58031,11 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/msd-risk-factors/": [
+          0,
           0,
           0,
           0,
@@ -57831,6 +58337,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/noise-loudness-scales/": [
@@ -57969,6 +58476,7 @@
           1,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -58135,6 +58643,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/point-source-illuminance/": [
@@ -58245,6 +58754,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -58439,6 +58949,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/safety-assessment-basic-principles/": [
@@ -58591,6 +59102,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/safety-improvement-plan-items/": [
@@ -58725,6 +59237,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -58895,6 +59408,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/system-analysis-techniques/": [
@@ -59047,6 +59561,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/system-lifecycle/": [
@@ -59185,6 +59700,7 @@
           1,
           1,
           2,
+          0,
           0,
           0,
           0,
@@ -59351,6 +59867,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/therp-human-error/": [
@@ -59488,6 +60005,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -59655,6 +60173,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/vdt-contrast/": [
@@ -59726,6 +60245,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -59959,6 +60479,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/weber-fechner-law/": [
@@ -60091,6 +60612,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -60263,6 +60785,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/ergonomics/z-score/": [
@@ -60298,6 +60821,7 @@
           0,
           0,
           11,
+          0,
           0,
           0,
           0,
@@ -60567,6 +61091,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/boiler-safety-devices/": [
@@ -60710,6 +61235,7 @@
           2,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -60871,6 +61397,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/conveyor-safety/": [
@@ -60998,6 +61525,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -61175,6 +61703,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/crane-rope-load/": [
@@ -61292,6 +61821,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -61479,6 +62009,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/equipment-safety-three/": [
@@ -61628,6 +62159,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -61783,6 +62315,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/forklift-safety/": [
@@ -61920,6 +62453,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -62087,6 +62621,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/grinder-rotation-speed/": [
@@ -62239,6 +62774,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/hand-pull-device-structure/": [
@@ -62331,6 +62867,7 @@
           0,
           1,
           1,
+          0,
           0,
           0,
           0,
@@ -62543,6 +63080,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/industrial-robot-safety/": [
@@ -62657,6 +63195,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -62847,6 +63386,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/mold-safety/": [
@@ -62999,6 +63539,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/overload-prevention-device/": [
@@ -63117,6 +63658,7 @@
           0,
           1,
           2,
+          0,
           0,
           0,
           0,
@@ -63303,6 +63845,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/press-safety-devices/": [
@@ -63455,6 +63998,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/roller-stop-rope-standard/": [
@@ -63581,6 +64125,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -63759,6 +64304,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/safety-certification-8/": [
@@ -63868,6 +64414,7 @@
           0,
           0,
           2,
+          0,
           0,
           0,
           0,
@@ -64063,6 +64610,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/shaper-structure/": [
@@ -64215,6 +64763,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/sling-wire-tension/": [
@@ -64328,6 +64877,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -64519,6 +65069,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/vibration-diagnosis/": [
@@ -64671,6 +65222,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/mechanical/welding-defects/": [
@@ -64737,6 +65289,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -64975,6 +65528,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/accident-analysis-tools/": [
@@ -65127,6 +65681,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/accident-occurrence-theories/": [
@@ -65243,6 +65798,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -65431,6 +65987,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/accident-ratio-law/": [
@@ -65568,6 +66125,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -65735,6 +66293,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/davis-motivation/": [
@@ -65838,6 +66397,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -66039,6 +66599,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/heinrich-domino-theory/": [
@@ -66187,6 +66748,7 @@
           1,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -66343,6 +66905,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/human-error-by-process/": [
@@ -66463,6 +67026,7 @@
           0,
           0,
           4,
+          0,
           0,
           0,
           0,
@@ -66647,6 +67211,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/industrial-accident-insurance/": [
@@ -66715,6 +67280,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -66951,6 +67517,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/learning-theories/": [
@@ -67080,6 +67647,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -67255,6 +67823,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/maslow-needs/": [
@@ -67375,6 +67944,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -67559,6 +68129,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/motivation-theories/": [
@@ -67711,6 +68282,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/product-liability-defects/": [
@@ -67792,6 +68364,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -68015,6 +68588,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/risk-reduction-priority/": [
@@ -68145,6 +68719,7 @@
           2,
           1,
           1,
+          0,
           0,
           0,
           0,
@@ -68319,6 +68894,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/safety-education-stages/": [
@@ -68471,6 +69047,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/safety-inspection-types/": [
@@ -68603,6 +69180,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -68775,6 +69353,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/safety-manager-appointment/": [
@@ -68895,6 +69474,7 @@
           0,
           0,
           3,
+          0,
           0,
           0,
           0,
@@ -69079,6 +69659,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/serious-accident-criteria/": [
@@ -69204,6 +69785,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -69383,6 +69965,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "/industrial-safety/written/safety-management/social-behavior-types/": [
@@ -69518,6 +70101,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -69687,6 +70271,7 @@
           0,
           0,
           0,
+          0,
           0
         ]
       }
@@ -69696,6 +70281,6 @@
       "hour": 9,
       "minute": 0
     },
-    "sourceCommit": "a642f70711bc0a668c6e5bb22c2fe6a28473bbac"
+    "sourceCommit": "eda61890568917b1fee6e16750b29effd280fada"
   }
 }
