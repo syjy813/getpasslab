@@ -52,6 +52,7 @@ export const legacyFacilityCovers: Partial<Record<string, FacilityCover>> = {
   'electric-license-appointment-comparison': ['/images/facility-legacy-4x3/electric-license-appointment-comparison.webp', 1440, 1080],
 };
 const editorialFacilityCovers: Partial<Record<string, FacilityCover>> = {
+  'payslip-reading': ['/images/facility-editorial-20261229/payslip-reading.webp', 1440, 1080],
   'outsourced-maintenance-records': ['/images/facility-editorial-20261228/outsourced-maintenance-records.webp', 1440, 1080],
   'electrical-safety-assistant-jobs': ['/images/facility-editorial-20261226/electrical-safety-assistant-jobs.webp', 1440, 1080],
   'strainer-vs-filter': ['/images/facility-editorial-20261225/strainer-vs-filter.webp', 1440, 1080],
@@ -85,6 +86,7 @@ export const facilityCovers: Partial<Record<string, FacilityCover>> = {
 
 // Existing editorial alt text and caption travel with the shared representative image.
 export const editorialCoverMeta: Partial<Record<string, { alt: string; caption: string }>> = {
+  'payslip-reading': { alt: '급여명세서의 기본급과 수당 항목을 근무표 및 계산기와 함께 비교하는 모습', caption: '대표 이미지: 임금명세서 항목의 이해를 돕기 위한 개념 일러스트이며 실제 사업장 급여명세서나 근무표가 아니다.' },
   'outsourced-maintenance-records': { alt: '기계실에서 순환펌프 정비 결과와 장비별 점검 기록을 확인하는 시설관리 직원', caption: '대표 이미지: 외주 정비 기록 업무를 설명하기 위한 개념 일러스트이며 실제 사업장·장비·정비보고서를 재현한 것이 아니다.' },
   'electrical-safety-assistant-jobs': { alt: '전기안전관리자와 보조원이 닫힌 전기설비 앞에서 점검일지를 확인하는 개념 일러스트', caption: '대표 이미지: 전기안전관리 업무의 설명을 위한 개념 일러스트이며 실제 자격증·점검일지 또는 설비 도면이 아니다.' },
   'strainer-vs-filter': { alt: '배관용 Y형 스트레이너의 금속망과 공조기 주름형 에어필터를 비교한 그림', caption: '대표 이미지: 두 여과장치의 구조와 제거 대상을 비교한 개념 일러스트. 분리된 스크린은 구조 설명용으로 실제 운전·분해 절차 또는 증기 배관 설치 도면이 아니다.' },
