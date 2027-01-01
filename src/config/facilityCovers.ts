@@ -52,6 +52,7 @@ export const legacyFacilityCovers: Partial<Record<string, FacilityCover>> = {
   'electric-license-appointment-comparison': ['/images/facility-legacy-4x3/electric-license-appointment-comparison.webp', 1440, 1080],
 };
 const editorialFacilityCovers: Partial<Record<string, FacilityCover>> = {
+  'night-patrol-shift-handover': ['/images/facility-editorial-20270101/night-patrol-shift-handover.webp', 1440, 1080],
   'course-based-hvac-training': ['/images/facility-editorial-20261231/course-based-hvac-training.webp', 1440, 1080],
   'compressed-air-system': ['/images/facility-editorial-20261230/compressed-air-system.webp', 1440, 1080],
   'payslip-reading': ['/images/facility-editorial-20261229/payslip-reading.webp', 1440, 1080],
@@ -88,6 +89,7 @@ export const facilityCovers: Partial<Record<string, FacilityCover>> = {
 
 // Existing editorial alt text and caption travel with the shared representative image.
 export const editorialCoverMeta: Partial<Record<string, { alt: string; caption: string }>> = {
+  'night-patrol-shift-handover': { alt: '야간 기계실 점검 내용을 기록하고 다음 근무자에게 전달하는 시설관리 직원과 인수인계 일지', caption: '대표 이미지: 야간 순찰 및 인수인계 기록을 설명하기 위한 개념 일러스트이며 실제 사업장, 설비 배관도 또는 법정 서식이 아니다.' },
   'course-based-hvac-training': { alt: '실습실 교육용 배관 부품과 공조냉동 교재를 보며 도면을 확인하는 훈련생', caption: '대표 이미지: 훈련 현장의 학습 과정을 설명하기 위한 개념 일러스트이며 실제 교육기관·교재·장비 도면을 재현한 것이 아니다.' },
   'compressed-air-system': { alt: '공장 압축공기 설비의 압축기, 저장탱크, 드라이어와 생산설비를 연결한 공급 계통', caption: '대표 이미지: 압축공기 공급 계통의 개념 일러스트. 냉각기·수분분리기는 압축기 패키지에 포함될 수 있으며 실제 배관 설계도나 안전장치 배치도는 아니다.' },
   'payslip-reading': { alt: '급여명세서의 기본급과 수당 항목을 근무표 및 계산기와 함께 비교하는 모습', caption: '대표 이미지: 임금명세서 항목의 이해를 돕기 위한 개념 일러스트이며 실제 사업장 급여명세서나 근무표가 아니다.' },
