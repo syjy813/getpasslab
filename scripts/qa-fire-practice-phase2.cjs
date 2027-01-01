@@ -25,7 +25,7 @@ const report={result:'RUNNING',cases:[],svg:[],errors:[],limitations:['Chromium 
     assert.equal((await page.goto(base+route)).status(),200);await page.evaluate(()=>document.fonts.ready);
     assert.equal(await page.locator('h1').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal page overflow');
     const combined=['FSM2-035','FSM2-040'].includes(r.id);
-    const figures=page.locator('.fire-practice-lesson figure');
+    const figures=page.locator(combined?'article figure':'.fire-practice-lesson figure');
     assert.equal(await figures.count(),combined?2:1);
     const figure=figures.filter({has:page.locator('img[src="/images/fire-safety-manager-level2/'+r.asset+'"]')});
     assert.equal(await figure.count(),1,'original practice diagram retained');

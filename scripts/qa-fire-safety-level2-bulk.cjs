@@ -21,6 +21,17 @@ reviews.find(r=>r.chapterId==='FSM2-040').visuals=[
   {file:'preaction-water-supply-v2.svg',sourceWidth:640,zoomWidth:1000},
   {file:'preaction-full-panel-v2.webp',sourceWidth:1536,zoomWidth:1000}
 ];
+// Explicit merged figure order, retaining the previously approved asset identifiers.
+const mergedVisuals = {
+ 'FSM2-001':[{file:'appointment-timeline-v1.svg'}],
+ 'FSM2-016':[{file:'combustion-triangle-v1.svg'},{file:'flammability-range-v1.svg'},{file:'gas-detector-heights-v1.svg'}],
+ 'FSM2-033':[{file:'pump-system-overview-v2.svg',sourceWidth:380,zoomWidth:760},{file:'circulation-relief-section-v1.svg',sourceWidth:380,zoomWidth:760},{file:'pressure-chamber-parts-v1.svg',sourceWidth:380,zoomWidth:760}],
+ 'FSM2-042':[{file:'gas-discharge-methods-v2.svg',sourceWidth:380,zoomWidth:760},{file:'gas-pretest-safety-stages-v1.svg',sourceWidth:380,zoomWidth:760},{file:'gas-actuation-feedback-v1.svg',sourceWidth:380,zoomWidth:760}],
+ 'FSM2-047':[{file:'receiver-normal-major-v2.svg',sourceWidth:380,zoomWidth:760},{file:'receiver-operation-full-panel-v2.webp',sourceWidth:1536,zoomWidth:1000},{file:'receiver-transmitter-full-panel-v2.webp',sourceWidth:1536,zoomWidth:1000}],
+ 'FSM2-056':[{file:'apartment-evacuation-decision-v1.svg'}]
+};
+for(const [id,visuals] of Object.entries(mergedVisuals)){const row=reviews.find(r=>r.chapterId===id);assert(row,id);row.visuals=visuals;}
+const {checkPanelSteps}=require('./current-fire-panel-qa.cjs');
 const report={base,cases:[],errors:[],limitations:['Chromium emulation; physical iOS/Android and Safari not tested'],startedAt:new Date().toISOString()};fs.mkdirSync(dir,{recursive:true});
 (async()=>{const browser=await chromium.launch({headless:true,...(process.env.QA_CHROMIUM_EXECUTABLE?{executablePath:process.env.QA_CHROMIUM_EXECUTABLE}:{}),args:JSON.parse(process.env.QA_CHROMIUM_ARGS||'["--no-sandbox","--disable-dev-shm-usage","--use-gl=angle","--use-angle=swiftshader"]')});
 try{
@@ -37,11 +48,15 @@ try{
  const ordered=[...reviews,...originalPlan.filter(r=>r.work==='new').map(r=>({chapterId:r.id,order:r.order,route:r.route})),...[{chapterId:'FSM2-075',order:56.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/receiver-operation-auto-reset/'},{chapterId:'FSM2-076',order:56.2,route:'/fire-safety-manager-level2/written/fire-safety-practice/detector-transmitter-signal-reading/'},{chapterId:'FSM2-077',order:50.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/pump-manual-auto-reading/'},{chapterId:'FSM2-078',order:51.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/pump-test-piping-valves/'},{chapterId:'FSM2-079',order:54.1,route:'/fire-safety-manager-level2/written/fire-safety-practice/preaction-panel-state-reading/'}],{chapterId:'FSM2-037',order:40,route:'/fire-safety-manager-level2/written/fire-safety-theory/sprinkler-types-operation/'}].filter(r=>r.route.split('/')[3]===row.route.split('/')[3]&&!retired(r.route)).sort((a,b)=>a.order-b.order);const index=ordered.findIndex(r=>r.chapterId===row.chapterId);
  for(const [rel,expected]of [['prev',ordered[index-1]],['next',ordered[index+1]]]){const link=page.locator(`.chapter-mobile-link[rel="${rel}"]`);assert.equal(await link.count(),expected?1:0,row.chapterId+' '+rel);if(expected)assert.equal(await link.getAttribute('href'),expected.route,row.chapterId+' '+rel+' order')}
  assert.equal(await page.locator('[data-open],[data-practice-open]').count(),0);
- assert.equal(await page.locator('article figure').count(),row.visuals.length);
+ assert.equal(await page.locator('article figure').count(),row.visuals.length,row.chapterId+' figure inventory');
  const images=[];let hierarchy;
  for(let i=0;i<row.visuals.length;i++){
  const fig=page.locator('article figure').nth(i);const img=fig.locator('img');await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());
- const detail=await img.evaluate(e=>({src:new URL(e.currentSrc).pathname,w:e.getBoundingClientRect().width,nw:e.naturalWidth,nh:e.naturalHeight,alt:e.alt}));assert.equal(detail.src,'/images/fire-safety-manager-level2/'+row.visuals[i].file);assert.equal(detail.nw,row.visuals[i].sourceWidth||320);assert(detail.alt);if(!row.visuals[i].sourceWidth)assert(detail.w*20/320>=14,'smallest label size '+detail.w);else if(row.visuals[i].sourceWidth>=640)assert(await page.locator('.fire-panel-step').count()>=2,'whole panel has numbered explanations');
+ const detail=await img.evaluate(e=>({src:new URL(e.currentSrc).pathname,w:e.getBoundingClientRect().width,nw:e.naturalWidth,nh:e.naturalHeight,alt:e.alt}));assert.equal(detail.src,'/images/fire-safety-manager-level2/'+row.visuals[i].file);assert.equal(detail.nw,row.visuals[i].sourceWidth||320);assert(detail.alt);if(!row.visuals[i].sourceWidth)assert(detail.w*20/320>=14,'smallest label size '+detail.w);else if(row.visuals[i].sourceWidth>=640){
+ if(row.chapterId==='FSM2-034')await checkPanelSteps(page,'FSM2-034',2,assert);
+ else if(row.chapterId==='FSM2-047')await checkPanelSteps(page,i===1?'FSM2-075':'FSM2-076',3,assert);
+ else assert(await page.locator('.fire-panel-step').count()>=2,'whole panel has numbered explanations');
+ }
  const button=fig.locator('button');await button.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));const before=await page.evaluate(()=>({x:scrollX,y:scrollY,style:document.body.getAttribute('style')||''}));await button.click();
  await page.waitForFunction(()=>document.getElementById('fire-bulk-image-dialog').open);assert.equal(await page.locator('#fire-bulk-image-dialog img').evaluate(e=>e.getBoundingClientRect().width),row.visuals[i].zoomWidth||(row.visuals[i].sourceWidth?1280:640));
  const close=(Number(row.chapterId.slice(-3))+i)%3===0?'button':(Number(row.chapterId.slice(-3))+i)%3===1?'escape':'backdrop';if(close==='button')await page.locator('[data-fire-close]').click();else if(close==='escape')await page.keyboard.press('Escape');else await page.mouse.click(1,1);
@@ -94,63 +109,20 @@ try{
  await qualification.screenshot({path:`${dir}/${row.chapterId}-qualification-table-${width}.png`});
  }
  if(row.chapterId==='FSM2-001'){
- const table=page.locator('.sample-table-scroll').first();
- assert.equal(await page.locator('link[href="/styles/fire-bulk-visual.css?v=fire-grade-copy-20261022"]').count(),1,'versioned grade stylesheet');
- assert.deepEqual(await table.locator('.fire-grade-conditions').evaluateAll(es=>es.map(e=>e.children.length)),[3,4,5,2]);
- assert.equal(await page.getByRole('heading',{name:'조건에 붙는 단서',exact:true}).count(),0);
- assert.equal(await page.getByRole('heading',{name:'시험 포인트',exact:true}).count(),1);
- const points=page.locator('.fire-grade-exam-points');assert.equal(await points.locator('li').count(),3);
- assert.equal(await table.locator('p.fire-grade-prerequisite').count(),3);
- assert.deepEqual(await table.locator('tbody th[scope="row"]').allTextContents(),['특급','1급','2급','3급']);
- assert.deepEqual(await points.locator('li>strong').allTextContents(),['지하층 포함 여부','설비별 등급이 겹치는 경우','가연성 가스 저장·취급량']);
- const nativeText=await page.locator('article').innerText();assert(!/비아파트|지상층만 셈|면적과 별도 대상을 함께 확인/.test(nativeText));
- if(width<768)for(let i=0;i<4;i++){
-   const gradeRow=table.locator('tbody tr').nth(i);
-   await gradeRow.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
-   await gradeRow.screenshot({path:`${dir}/${row.chapterId}-grade-row-${i}-${width}.png`});
+ const article=page.locator('article'), tables=article.locator('.sample-table-scroll');
+ assert.equal(await tables.count(),4,'merged grade, qualification, assistant and deadline tables');
+ assert.deepEqual(await tables.nth(0).locator('tbody th[scope="row"]').allTextContents(),['특급','1급','2급','3급']);
+ assert.deepEqual(await tables.nth(0).locator('td ul').evaluateAll(es=>es.map(e=>e.children.length)),[3,4,5,2]);
+ const qualifications=[['소방기술사 또는 소방시설관리사','그 밖의 법정 자격과 경력 조합','특급 시험 합격'],['소방설비기사 또는 소방설비산업기사','소방공무원 7년 이상','1급 시험 합격'],['위험물기능장, 위험물산업기사 또는 위험물기능사','소방공무원 3년 이상','2급 시험 합격'],['소방공무원 1년 이상','3급 시험 합격']];
+ for(let i=0;i<qualifications.length;i++)assert.deepEqual(await tables.nth(1).locator('tbody tr').nth(i).locator('td li').allTextContents(),qualifications[i],'retained qualification criteria');
+ const text=await article.innerText();
+ for(const phrase of ['아파트 300~599세대 1명, 600~899세대 2명, 900~1,199세대 3명','30일 이내 선임','14일 이내 신고','6개월 이내','2년마다 1회 이상'])assert(text.includes(phrase),'retained criterion: '+phrase);
+ assert.equal(await article.locator('del,s').count(),0,'no accidental range strikethrough');
+ for(const name of ['대상물의 등급 조건','관리자 자격과 선임 가능 범위','보조자의 대상과 필요 인원','신고·게시·실무교육의 기준일']){
+  const h=article.getByRole('heading',{name,exact:true,level:2});assert(await h.isVisible(),name);
+  assert.equal(await h.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(239, 246, 255)',name+' heading hierarchy');
  }
- const lists=await table.locator('td ul').evaluateAll(es=>es.map(e=>({style:getComputedStyle(e).listStyleType,items:[...e.children].map(li=>({top:li.getBoundingClientRect().top,bottom:li.getBoundingClientRect().bottom}))})));
- assert(lists.every(list=>list.style==='none' && list.items.every((item,i)=>i===0 || item.top>=list.items[i-1].bottom)),'condition lines retained without bullets');
- hierarchy=await page.locator('.fire-grade-lesson').evaluate(root=>{
-   const sections=[...root.querySelectorAll(':scope>.fire-grade-section')];
-   const rect=e=>e.getBoundingClientRect();
-   const gap=(a,b)=>rect(b).top-rect(a).bottom;
-   const intro=sections[0].querySelector(':scope>p');
-   const table=sections[0].querySelector('table');
-   const note=sections[0].querySelector('.fire-grade-scope-note');
-   const heading=sections[1].querySelector('h2');
-   const box=sections[1].querySelector('.fire-grade-exam-points');
-   return {sections:sections.length,titleToBody:gap(sections[0].querySelector('h2'),intro),bodyToTable:gap(intro,table),tableToNote:gap(table,note),sectionGap:gap(note,heading),divider:getComputedStyle(sections[1]).borderTopWidth,titleToBox:gap(heading,box),pointTextGaps:[...box.querySelectorAll('li')].map(li=>gap(li.querySelector('strong'),li.querySelector('p'))),boxPadding:parseFloat(getComputedStyle(box).paddingTop),tableFont:parseFloat(getComputedStyle(table).fontSize)};
- });
- const close=(actual,expected,label)=>assert(Math.abs(actual-expected)<1,label+': '+actual+' vs '+expected);
- assert.equal(hierarchy.sections,2);assert.equal(hierarchy.divider,'1px');
- for(const [key,value]of Object.entries({titleToBody:16,bodyToTable:16,tableToNote:8,titleToBox:16,sectionGap:width<768?32:48,boxPadding:width<768?16:24,tableFont:14}))close(hierarchy[key],value,key+' '+width);
- for(const value of hierarchy.pointTextGaps)close(value,8,'point title/body gap');
- const footer=await page.locator('.fire-grade-lesson').evaluate(root=>{
-   const article=root.parentElement,entry=article.querySelector(':scope>[data-fire-practice-entry]');
-   const heading=entry.querySelector('h2'),cards=entry.querySelector('.fire-actions');
-   const ad=article.querySelector(':scope>.adfit-placement');
-   const related=article.querySelector(':scope>h2:has(+.related-list)'),list=related.nextElementSibling;
-   const gap=(a,b)=>b.getBoundingClientRect().top-a.getBoundingClientRect().bottom;
-   return {adToPractice:gap(ad,heading),practiceDivider:getComputedStyle(entry).borderTopWidth,practiceTitleToCards:gap(heading,cards),practiceToRelated:gap(entry,related),relatedDivider:getComputedStyle(related,'::after').height,relatedDividerOffset:getComputedStyle(related,'::after').top,relatedTitleToList:gap(related,list)};
- });
- hierarchy.footer=footer;
- assert.equal(footer.practiceDivider,'1px');assert.equal(footer.relatedDivider,'1px');
- close(parseFloat(footer.relatedDividerOffset),width<768?-16:-24,'related divider position');
- for(const key of ['adToPractice','practiceToRelated'])close(footer[key],width<768?32:48,key+' '+width);
- for(const key of ['practiceTitleToCards','relatedTitleToList'])close(footer[key],16,key+' '+width);
- for(const [name,label]of [['문제 풀기','practice-boundary'],['관련 챕터','related-boundary']]){
-   await page.getByRole('heading',{name,exact:true}).evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
-   await page.screenshot({path:`${dir}/${row.chapterId}-${label}-${width}.png`});
- }
-
- await page.getByRole('heading',{name:'시험 포인트',exact:true}).evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
- await page.screenshot({path:`${dir}/${row.chapterId}-section-boundary-${width}.png`});
-
- for(const [target,label]of [[table,'table'],[points,'exam-points']]){
-   await target.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
-   await target.screenshot({path:`${dir}/${row.chapterId}-${label}-${width}.png`});
- }
+ for(let i=0;i<4;i++)await tables.nth(i).screenshot({path:`${dir}/FSM2-001-table-${i}-${width}.png`});
  }
  if([13,34,35,36,43,44,45,60].includes(Number(row.chapterId.slice(-3)))){await page.evaluate(()=>scrollTo(0,0));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));await page.screenshot({path:`${dir}/${row.chapterId}-${width}.png`,fullPage:true});}
  report.cases.push({chapterId:row.chapterId,width,route:row.route,status:response.status(),overflow:false,images,...(hierarchy?{hierarchy}:{})});
