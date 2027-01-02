@@ -52,6 +52,7 @@ export const legacyFacilityCovers: Partial<Record<string, FacilityCover>> = {
   'electric-license-appointment-comparison': ['/images/facility-legacy-4x3/electric-license-appointment-comparison.webp', 1440, 1080],
 };
 const editorialFacilityCovers: Partial<Record<string, FacilityCover>> = {
+  'training-completion-job-eligibility': ['/images/facility-editorial-20270102/training-completion-job-eligibility.webp', 1440, 1080],
   'night-patrol-shift-handover': ['/images/facility-editorial-20270101/night-patrol-shift-handover.webp', 1440, 1080],
   'course-based-hvac-training': ['/images/facility-editorial-20261231/course-based-hvac-training.webp', 1440, 1080],
   'compressed-air-system': ['/images/facility-editorial-20261230/compressed-air-system.webp', 1440, 1080],
@@ -89,6 +90,7 @@ export const facilityCovers: Partial<Record<string, FacilityCover>> = {
 
 // Existing editorial alt text and caption travel with the shared representative image.
 export const editorialCoverMeta: Partial<Record<string, { alt: string; caption: string }>> = {
+  'training-completion-job-eligibility': { alt: '원서 마감일과 훈련 수료일, 자격취득일, 입사일이 표시된 달력과 자격증', caption: '대표 이미지: 지원 일정과 증빙의 차이를 설명하기 위한 개념 일러스트이며 달력 날짜와 증명서는 가상의 예시이다.' },
   'night-patrol-shift-handover': { alt: '야간 기계실 점검 내용을 기록하고 다음 근무자에게 전달하는 시설관리 직원과 인수인계 일지', caption: '대표 이미지: 야간 순찰 및 인수인계 기록을 설명하기 위한 개념 일러스트이며 실제 사업장, 설비 배관도 또는 법정 서식이 아니다.' },
   'course-based-hvac-training': { alt: '실습실 교육용 배관 부품과 공조냉동 교재를 보며 도면을 확인하는 훈련생', caption: '대표 이미지: 훈련 현장의 학습 과정을 설명하기 위한 개념 일러스트이며 실제 교육기관·교재·장비 도면을 재현한 것이 아니다.' },
   'compressed-air-system': { alt: '공장 압축공기 설비의 압축기, 저장탱크, 드라이어와 생산설비를 연결한 공급 계통', caption: '대표 이미지: 압축공기 공급 계통의 개념 일러스트. 냉각기·수분분리기는 압축기 패키지에 포함될 수 있으며 실제 배관 설계도나 안전장치 배치도는 아니다.' },
